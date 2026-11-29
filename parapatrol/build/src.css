@@ -683,3 +683,9 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 .pp.pp .pp-pill__link:hover { text-decoration: underline !important; text-underline-offset: 2px; }
 .pp.pp .pp-pill__go { font-weight: 900; font-size: 1.15em; line-height: 1; margin-left: 1px; }
 .pp.pp .pp-pill:has(.pp-pill__link):hover { filter: brightness(.97); }
+
+/* buy now, pay later pill under the payment icons */
+.pp .pp-bnpl { margin: 12px auto 0; display: flex; width: fit-content; max-width: 100%; align-items: center; justify-content: center; gap: 10px; padding: 10px 18px; border-radius: 999px; background: #F3F8FB; border: 1.5px solid #D6E7EE; color: #1F2A5A; font-weight: 800; font-size: 15px; line-height: 1.25; text-align: left; }
+.pp .pp-bnpl svg { flex-shrink: 0; color: #5A31F4; }
+@media (max-width: 639px) { .pp .pp-bnpl { font-size: 13px; padding: 8px 14px; gap: 8px; } }
+.pp.pp .pp-bnpl, .pp.pp .pp-bnpl span { font-weight: 800 !important; color: #1F2A5A !important; }
