@@ -150,7 +150,8 @@
             "note": "If you’ve seen worms, see your pharmacist or GP first. Para Patrol™ is for the everyday tummy support in between.",
             "media_pos": 0,
             "header_image": "shopify://shop_images/pp-mc-comparison-v2.jpg",
-            "band": "white"
+            "band": "white",
+            "hide_table": true
           }
         },
         "label": {

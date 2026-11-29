@@ -60,6 +60,7 @@
             {%- assign cmp_i = b.media_pos | minus: 1 -%}{%- assign cmp_m = product.media[cmp_i] -%}
             {%- if cmp_m -%}<div class="mt-6 rounded-3xl overflow-hidden bg-white">{{ cmp_m.preview_image | image_url: width: 1200 | image_tag: alt: cmp_m.alt, loading: 'lazy', sizes: '(min-width: 860px) 788px, calc(100vw - 32px)', widths: '400,600,800,1200', class: 'w-full h-auto' }}</div>{%- endif -%}
           {%- endif -%}
+          {%- unless b.hide_table -%}
           <div class="mt-6 rounded-3xl bg-white overflow-hidden shadow-soft">
             <table class="w-full text-left text-[14px] sm:text-[15px]">
               <thead><tr><th class="p-3 sm:p-4 w-[30%]"><span class="sr-only">Compare</span></th><th class="p-3 sm:p-4 font-extrabold text-muted">{{ b.col_a }}</th><th class="p-3 sm:p-4 bg-primary text-white font-extrabold">{{ b.col_b }}</th></tr></thead>
@@ -70,6 +71,7 @@
               </tbody>
             </table>
           </div>
+          {%- endunless -%}
           {%- if b.note != blank -%}<p class="mt-5 rounded-2xl border-2 border-primary bg-white px-5 py-4 text-center font-bold text-[16px] sm:text-[17px] text-ink">{{ b.note }}</p>{%- endif -%}
         </div>
       </section>
@@ -762,6 +764,7 @@
       { "type": "text", "id": "col_a", "label": "Column 1" },
       { "type": "text", "id": "col_b", "label": "Column 2" },
       { "type": "image_picker", "id": "header_image", "label": "Header image" },
+      { "type": "checkbox", "id": "hide_table", "label": "Hide the comparison table", "default": false },
       { "type": "number", "id": "media_pos", "label": "Header image: product image number", "info": "e.g. 3 = the third product image. 0 hides it." },
       { "type": "textarea", "id": "rows", "label": "Rows", "info": "row label | column 1 | column 2" },
       { "type": "textarea", "id": "note", "label": "Line under the table" }
