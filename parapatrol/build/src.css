@@ -809,3 +809,4 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 @media (max-width: 639px) { .pp .pp-docpanel .pp-gut__doc { flex-direction: column; align-items: flex-start; } }
 .pp.pp .pp-pill__btn { text-decoration: none !important; }
 .pp.pp .pp-pill__btn:hover { text-decoration: underline !important; text-underline-offset: 2px; }
+.pp [data-pp-bundle-slide][hidden], .pp [data-pp-dot-nav][hidden] { display: none !important; }

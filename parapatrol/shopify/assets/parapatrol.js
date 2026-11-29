@@ -380,32 +380,60 @@
       if (g.__ppBound) return; g.__ppBound = true;
       var track = $('[data-pp-gallery-track]', g);
       var thumbs = $$('[data-pp-thumb]', g);
-      var dots = $$('[data-pp-dot-nav]', g);
       if (!track) return;
-      function setActive(i) {
-        thumbs.forEach(function (t, j) {
-          ['ring-2', 'ring-primary', 'ring-offset-2'].forEach(function (c) { t.classList.toggle(c, i === j); });
-          if (i === j) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+      var dotWrap = (function () { var d = $('[data-pp-dot-nav]', g); return d ? d.parentNode : null; })();
+      function slides() { return Array.prototype.filter.call(track.children, function (c) { return !c.hidden; }); }
+      function current() { return slides()[Math.round(track.scrollLeft / track.clientWidth)] || null; }
+      function setActive(el) {
+        var id = el && el.getAttribute('data-media-id');
+        thumbs.forEach(function (t) {
+          var on = !!id && t.getAttribute('data-media-id') === id;
+          ['ring-2', 'ring-primary', 'ring-offset-2'].forEach(function (c) { t.classList.toggle(c, on); });
+          if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
         });
-        dots.forEach(function (d, j) { d.classList.toggle('bg-primary', i === j); d.classList.toggle('bg-line', i !== j); });
+        var i = slides().indexOf(el);
+        $$('[data-pp-dot-nav]', g).forEach(function (d, j) { d.classList.toggle('bg-primary', i === j); d.classList.toggle('bg-line', i !== j); });
       }
-      function go(i) {
-        i = Math.max(0, Math.min(track.children.length - 1, i));
-        track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
-        setActive(i);
+      function rebuildDots() {
+        if (!dotWrap) return;
+        var n = slides().length, have = $$('[data-pp-dot-nav]', g).length;
+        for (; have < n; have++) { var s = document.createElement('span'); s.setAttribute('data-pp-dot-nav', ''); s.className = 'w-2 h-2 rounded-full bg-line'; dotWrap.appendChild(s); }
+        $$('[data-pp-dot-nav]', g).forEach(function (d, j) { d.hidden = j >= n; });
       }
+      function goEl(el, smooth) {
+        if (!el) return;
+        track.scrollTo({ left: el.offsetLeft - track.firstElementChild.offsetLeft, behavior: smooth === false ? 'auto' : 'smooth' });
+        setActive(el);
+      }
+      function go(i) { var v = slides(); goEl(v[Math.max(0, Math.min(v.length - 1, i))]); }
+      // show the picked bundle's image: bundle-only slides appear as slide 2, others are just scrolled to
+      g.__ppShowMedia = function (id) {
+        var target = id ? track.querySelector('[data-media-id="' + id + '"]') : null;
+        $$('[data-pp-bundle-slide]', track).forEach(function (s) { if (s !== target) s.hidden = true; });
+        if (target && target.hasAttribute('data-pp-bundle-slide')) {
+          var first = slides()[0];
+          if (first && first.nextSibling !== target) track.insertBefore(target, first.nextSibling);
+          target.hidden = false;
+          var im = target.querySelector('img'); if (im) im.loading = 'eager';
+        }
+        rebuildDots();
+        if (target) goEl(target);
+      };
       g.__ppGo = go;
-      thumbs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+      thumbs.forEach(function (t) {
+        t.addEventListener('click', function () { goEl(track.querySelector('[data-media-id="' + t.getAttribute('data-media-id') + '"]')); });
+      });
       var timer;
       track.addEventListener('scroll', function () {
         clearTimeout(timer);
-        timer = setTimeout(function () { setActive(Math.round(track.scrollLeft / track.clientWidth)); }, 60);
+        timer = setTimeout(function () { setActive(current()); }, 60);
       }, { passive: true });
       track.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        go(Math.round(track.scrollLeft / track.clientWidth) + (e.key === 'ArrowRight' ? 1 : -1));
+        go(slides().indexOf(current()) + (e.key === 'ArrowRight' ? 1 : -1));
       });
+      rebuildDots();
     });
   }
 
@@ -732,10 +760,20 @@
   document.addEventListener('change', function (e) {
     var r = e.target;
     if (!r.matches || !r.matches('[data-pp-hero-box] [data-pp-tier]') || !r.checked) return;
-    var n = parseInt(r.getAttribute('data-media-slide'), 10);
     var g = document.querySelector('[data-pp-gallery]');
-    if (isNaN(n) || n < 0 || !g || !g.__ppGo) return;
-    g.__ppGo(n);
+    var id = r.getAttribute('data-media-id');
+    if (!g || !g.__ppShowMedia || !id) return;
+    g.__ppShowMedia(id);
+  });
+  // clicking the bundle that's already selected (no change event) still shows its image
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('[data-pp-hero-box] [data-pp-tier-card]');
+    if (!card) return;
+    setTimeout(function () {
+      var r = card.querySelector('[data-pp-tier]');
+      var g = document.querySelector('[data-pp-gallery]');
+      if (r && r.checked && g && g.__ppShowMedia && r.getAttribute('data-media-id')) g.__ppShowMedia(r.getAttribute('data-media-id'));
+    }, 0);
   });
 
   /* ---------------- final bundle offer: pick that bundle in the hero buy box and add it (gifts included) ---------------- */

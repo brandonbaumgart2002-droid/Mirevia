@@ -44,6 +44,22 @@
   assign free_ship = section.settings.free_shipping | times: 100
   assign badges = section.settings.badges | split: ','
   assign images = product.media | where: 'media_type', 'image'
+  comment
+    Bundle-only images: the image set on each variant listed in 'gallery_bundle_only' stays out of the
+    gallery and only appears (as slide 2) when that bundle is picked.
+  endcomment
+  assign bundle_only_ids = ''
+  assign bo_titles = section.settings.gallery_bundle_only | split: ','
+  for v in product.variants
+    if v.featured_media
+      for t in bo_titles
+        assign tt = t | strip
+        if tt != blank and tt == v.title
+          assign bundle_only_ids = bundle_only_ids | append: ',' | append: v.featured_media.id | append: ','
+        endif
+      endfor
+    endif
+  endfor
   assign rating = product.metafields.reviews.rating.value
 -%}
 
@@ -64,7 +80,18 @@
                 assign priority = true
               endif
             -%}
-            {%- render 'parapatrol-media', image: media.preview_image, label: 'product image', alt: media_alt, class: 'shrink-0 w-full aspect-square rounded-3xl', sizes: '(min-width: 1152px) 560px, (min-width: 1024px) 48vw, calc(100vw - 32px)', loading: loading, priority: priority, fit: 'contain' -%}
+            {%- liquid
+              assign mkey = ',' | append: media.id | append: ','
+              assign slide_class = 'shrink-0 w-full aspect-square rounded-3xl'
+              assign slide_attrs = 'data-media-id="' | append: media.id | append: '"'
+              if bundle_only_ids contains mkey
+                assign slide_class = slide_class | append: ' pp-slide--bundle'
+                assign slide_attrs = slide_attrs | append: ' data-pp-bundle-slide hidden'
+                assign loading = 'lazy'
+                assign priority = false
+              endif
+            -%}
+            {%- render 'parapatrol-media', image: media.preview_image, label: 'product image', alt: media_alt, class: slide_class, attrs: slide_attrs, sizes: '(min-width: 1152px) 560px, (min-width: 1024px) 48vw, calc(100vw - 32px)', loading: loading, priority: priority, fit: 'contain' -%}
           {%- endfor -%}
         {%- else -%}
           {%- render 'parapatrol-media', label: section.settings.ph_1, alt: 'ParaPatrol bottle on a white background', class: 'shrink-0 w-full aspect-square rounded-3xl' -%}
@@ -74,7 +101,8 @@
         {%- endif -%}
       </div>
       {%- liquid
-        assign slide_count = images.size | at_most: 12
+        assign bo_count = bundle_only_ids | split: ',' | compact | size
+        assign slide_count = images.size | at_most: 12 | minus: bo_count
         if images.size == 0
           assign slide_count = 4
         endif
@@ -86,7 +114,9 @@
         <div class="max-sm:hidden sm:grid grid-cols-4 gap-3 mt-3" role="group" aria-label="Choose image">
           {%- if images.size > 0 -%}
             {%- for media in images limit: 12 -%}
-              <button type="button" data-pp-thumb class="disable-global-button-styling block overflow-hidden aspect-square rounded-2xl bg-mint{% if forloop.first %} ring-2 ring-primary ring-offset-2{% endif %}" aria-label="Show image {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {%- assign mkey = ',' | append: media.id | append: ',' -%}
+              {%- if bundle_only_ids contains mkey -%}{%- continue -%}{%- endif -%}
+              <button type="button" data-media-id="{{ media.id }}" data-pp-thumb class="disable-global-button-styling block overflow-hidden aspect-square rounded-2xl bg-mint{% if forloop.first %} ring-2 ring-primary ring-offset-2{% endif %}" aria-label="Show image {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}>
                 {{- media.preview_image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', class: 'w-full h-full object-cover' -}}
               </button>
             {%- endfor -%}
@@ -538,6 +568,7 @@
     { "type": "image_picker", "id": "rv_avatar", "label": "Reviewer photo (optional)", "info": "Without a photo, the first letter of the name shows in a circle." },
     { "type": "text", "id": "bnpl_text", "label": "Guarantee card: buy now, pay later line", "info": "Shows under the payment icons. Blank hides it." },
     { "type": "textarea", "id": "gcard_items", "label": "Guarantee card: icon row", "info": "icon | text, 3 lines. Payment icons show under it." },
+    { "type": "text", "id": "gallery_bundle_only", "label": "Bundle-only gallery images", "default": "2 Bottles, 4 Bottles", "info": "Bundle names whose image is hidden from the gallery and only shown when that bundle is picked. Comma separated." },
     { "type": "checkbox", "id": "show_bundle_price", "label": "Show the selected bundle price under the title", "info": "Follows the bundle picked in the buy box, so the price is visible on the first screen on mobile.", "default": true },
     { "type": "checkbox", "id": "show_hero_price", "label": "Show price under the title", "info": "Off: the expert line below shows as a larger badge in its place. Prices still show in the buy box.", "default": true },
     { "type": "text", "id": "authority", "label": "Expert line under the price", "info": "Links to the Expert section. Only use if a real practitioner recommends it. Clear to hide.", "default": "Paediatrician recommended" },

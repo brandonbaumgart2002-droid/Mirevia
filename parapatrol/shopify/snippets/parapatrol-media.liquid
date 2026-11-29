@@ -3,7 +3,8 @@
   Params: image (image object, optional), label (placeholder text), alt, class, sizes, loading,
   fit ('contain' keeps the whole image, e.g. gallery images with text; default 'cover'),
   priority (true on the LCP image: adds fetchpriority="high"),
-  asset (optional: a square image in the theme's assets folder, used when no image is chosen)
+  asset (optional: a square image in the theme's assets folder, used when no image is chosen),
+  attrs (optional: extra HTML attributes on the wrapper, e.g. data-media-id)
 {%- endcomment -%}
 {%- liquid
   assign pp_alt = alt | default: label
@@ -18,7 +19,7 @@
   endif
 -%}
 {%- if image != blank -%}
-  <div class="media-fill overflow-hidden bg-mint {{ class }}">
+  <div class="media-fill overflow-hidden bg-mint {{ class }}"{% if attrs != blank %} {{ attrs }}{% endif %}>
     {{- image | image_url: width: 1600 | image_tag: alt: pp_alt, loading: pp_loading, fetchpriority: pp_priority, sizes: sizes, widths: '375, 550, 750, 1100, 1500', class: pp_img_class -}}
   </div>
 {%- elsif asset != blank -%}
