@@ -793,3 +793,19 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 @media (max-width: 639px) { .pp.pp .pp-gut__body { text-align: left; } .pp.pp .pp-gut__body p { font-size: 15.5px !important; } }
 @media (max-width: 639px) { .pp .pp-gut__doc { flex-direction: column; align-items: flex-start; gap: 12px; } .pp .pp-gut__docimg { width: 84px; height: 84px; border-radius: 999px; } }
 .pp.pp .pp-gut__src { margin-top: 16px !important; }
+
+/* 'Paediatrician reviewed' pill toggle + expandable doctor card */
+.pp.pp .pp-pill__btn { display: inline-flex; align-items: center; gap: inherit; padding: 0; margin: 0; border: 0; background: transparent !important; color: inherit !important; font: inherit; cursor: pointer; }
+.pp .pp-pill__chev { display: inline-block; font-weight: 900; font-size: 1.15em; line-height: 1; transition: transform .2s; }
+.pp .pp-pill__btn[aria-expanded="true"] .pp-pill__chev { transform: rotate(90deg); }
+.pp .pp-docpanel { margin-top: 10px; padding: 12px; border-radius: 18px; background: #FBE3EA; border: 1.5px solid #F2C3D2; }
+.pp .pp-docpanel[hidden] { display: none; }
+.pp .pp-docpanel .pp-gut__doc { margin: 0; padding: 12px; gap: 14px; box-shadow: none; flex-direction: row; align-items: center; }
+.pp .pp-docpanel .pp-gut__docimg { width: 72px; height: 72px; border-radius: 999px; }
+.pp.pp .pp-docpanel .pp-gut__docq { margin-top: 0; font-size: 14px; }
+.pp.pp .pp-docpanel .pp-gut__docname { margin-top: 6px; font-size: 15px; }
+.pp .pp-docpanel .pp-gut__doctitle { font-size: 12.5px; }
+.pp.pp .pp-docpanel__more { display: inline-block; margin: 10px 4px 2px; font-weight: 800 !important; font-size: 14px; color: #C73862 !important; text-decoration: underline !important; text-underline-offset: 3px; }
+@media (max-width: 639px) { .pp .pp-docpanel .pp-gut__doc { flex-direction: column; align-items: flex-start; } }
+.pp.pp .pp-pill__btn { text-decoration: none !important; }
+.pp.pp .pp-pill__btn:hover { text-decoration: underline !important; text-underline-offset: 2px; }

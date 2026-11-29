@@ -704,6 +704,30 @@
     });
   }
 
+  /* ---------------- 'Paediatrician reviewed' pill: expands the doctor card ---------------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-pp-doc-toggle]');
+    if (!btn) return;
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!panel) return;
+    var slot = panel.querySelector('[data-pp-doc-slot]');
+    if (slot && !slot.childElementCount) {
+      var src = document.querySelector('.pp-gut__doc');
+      if (src) {
+        var c = src.cloneNode(true);
+        c.classList.remove('mt-6');
+        var lab = c.querySelector('.pp-gut__doclabel'); if (lab) lab.parentNode.removeChild(lab);
+        slot.appendChild(c);
+      } else {
+        var more = panel.querySelector('.pp-docpanel__more');
+        if (more) more.textContent = 'Read about kids\u2019 gut health \u2193';
+      }
+    }
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  });
+
   /* ---------------- picking a bundle shows what's in it in the gallery ---------------- */
   document.addEventListener('change', function (e) {
     var r = e.target;

@@ -167,9 +167,15 @@
 
         {%- if section.settings.pill_1 != blank or section.settings.pill_2 != blank -%}
           <ul class="mt-2 flex flex-wrap gap-1.5" role="list" aria-label="Formula credentials">
-            {%- if section.settings.pill_1 != blank -%}<li class="pp-pill pp-pill--blush"><span aria-hidden="true">✦</span> {{ section.settings.pill_1 }}</li>{%- endif -%}
+            {%- if section.settings.pill_1 != blank -%}<li class="pp-pill pp-pill--blush"><button type="button" class="disable-global-button-styling pp-pill__link pp-pill__btn" aria-expanded="false" aria-controls="pp-docpanel-{{ section.id }}" data-pp-doc-toggle><span aria-hidden="true">✦</span> {{ section.settings.pill_1 }} <span class="pp-pill__chev" aria-hidden="true">›</span></button></li>{%- endif -%}
             {%- if section.settings.pill_2 != blank -%}<li class="pp-pill pp-pill--mint">{%- if section.settings.coa_url != blank -%}<a href="{{ section.settings.coa_url }}" target="_blank" rel="noopener" {% render 'parapatrol-coa-attrs' %} class="pp-pill__link"><span aria-hidden="true">+</span> {{ section.settings.pill_2 }} <span class="pp-pill__go" aria-hidden="true">›</span><span class="sr-only"> (view the certificate of analysis)</span></a>{%- else -%}<span aria-hidden="true">+</span> {{ section.settings.pill_2 }}{%- endif -%}</li>{%- endif -%}
           </ul>
+          {%- if section.settings.pill_1 != blank -%}
+            <div id="pp-docpanel-{{ section.id }}" class="pp-docpanel" data-pp-doc-panel hidden>
+              <div class="pp-docpanel__card" data-pp-doc-slot></div>
+              <a href="#pp-gut" class="pp-docpanel__more" data-pp-scroll>{{ section.settings.doc_more_label | default: 'Read more about kids’ gut health' }} &darr;</a>
+            </div>
+          {%- endif -%}
         {%- endif -%}
         <h1 id="pp-title-{{ section.id }}" class="pp-title mt-2 font-display text-ink leading-[1.02]">
           {{- product.title -}}
@@ -515,6 +521,7 @@
     { "type": "text", "id": "eyebrow", "label": "Small line above the headline" },
     { "type": "text", "id": "rating_text", "label": "Text next to the stars", "info": "e.g. 500+ Trusted Parent reviews. Blank shows the live review count." },
     { "type": "text", "id": "pill_1", "label": "Credential pill 1 (blush)", "info": "e.g. Paediatrician Reviewed Formula. Blank hides it." },
+    { "type": "text", "id": "doc_more_label", "label": "Credential pill 1: read-more link", "default": "Read more about kids’ gut health", "info": "Pill 1 opens the paediatrician card from the 'Kids' gut health' block; this link scrolls down to that section." },
     { "type": "text", "id": "pill_2", "label": "Credential pill 2 (mint)", "info": "e.g. 3rd-Party Lab Tested. Blank hides it." },
     { "type": "textarea", "id": "benefit_list", "label": "Benefit ticks", "info": "benefit outcome | feature, one per line. Replaces the icon grid." },
     { "type": "textarea", "id": "benefit_grid", "label": "Benefit icon grid", "info": "icon | text, one per line. Icons: kid, no-alcohol, no-sugar, berry, guarantee, leaf, heart, shield, check. Replaces the badge pills." },

@@ -525,7 +525,7 @@
     {%- when 'gut' -%}
       {%- assign g_tiles = b.tiles | newline_to_br | split: '<br />' -%}
       {%- assign g_habits = b.habits | newline_to_br | split: '<br />' -%}
-      <section data-pp-band="{{ b.band | default: 'auto' }}" class="pp-gut py-12 lg:py-16" {{ block.shopify_attributes }} aria-labelledby="pp-gut-{{ block.id }}">
+      <section id="pp-gut" data-pp-band="{{ b.band | default: 'auto' }}" class="pp-gut py-12 lg:py-16 scroll-mt-24" {{ block.shopify_attributes }} aria-labelledby="pp-gut-{{ block.id }}">
         <div class="max-w-[980px] mx-auto px-4">
           <div class="text-center max-w-[720px] mx-auto">
             {%- if b.eyebrow != blank -%}<p class="text-[12px] font-extrabold uppercase tracking-[.14em] text-mintdeep">{{ b.eyebrow }}</p>{%- endif -%}
