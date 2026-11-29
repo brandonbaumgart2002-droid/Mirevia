@@ -787,3 +787,7 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 @media (max-width: 639px) { .pp.pp .pp-gut__docq { font-size: 14px; } .pp.pp .pp-gut__docname { font-size: 16px; } }
 .pp.pp .pp-gut__src, .pp.pp .pp-gut__src p { font-size: 13px !important; line-height: 1.5 !important; color: #4A5568 !important; text-align: center !important; margin: 0 !important; }
 .pp.pp .pp-gut__src a { color: #1F7F66 !important; font-weight: 700 !important; text-decoration: underline !important; text-underline-offset: 2px; }
+.pp.pp .pp-gut__body { max-width: 720px; margin-left: auto; margin-right: auto; text-align: center; }
+.pp.pp .pp-gut__body p { margin: 0 0 12px !important; font-size: 16.5px !important; line-height: 1.6 !important; color: #1F2A5A !important; }
+.pp.pp .pp-gut__body p:last-child { margin-bottom: 0 !important; }
+@media (max-width: 639px) { .pp.pp .pp-gut__body { text-align: left; } .pp.pp .pp-gut__body p { font-size: 15.5px !important; } }

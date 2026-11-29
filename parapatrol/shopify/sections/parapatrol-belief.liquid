@@ -532,6 +532,8 @@
             <h2 id="pp-gut-{{ block.id }}" class="pp-gut__h mt-1 font-display text-ink">{%- assign gh = b.heading | escape | split: '*' -%}{%- for part in gh -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<em class="pp-accent">{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}{%- endfor -%}</h2>
             {%- if b.intro != blank -%}<p class="mt-3 text-[16px] sm:text-[17px] text-ink">{{ b.intro }}</p>{%- endif -%}
           </div>
+          {%- if b.body != blank -%}<div class="pp-gut__body mt-6">{{ b.body }}</div>{%- endif -%}
+          {%- if b.body == blank -%}
           <ul class="pp-gut__grid mt-7" role="list">
             {%- for l in g_tiles -%}{%- assign f = l | strip | split: '|' -%}{%- if f.size >= 3 -%}
               <li class="pp-gut__tile">
@@ -541,6 +543,7 @@
               </li>
             {%- endif -%}{%- endfor -%}
           </ul>
+          {%- endif -%}
           {%- if b.doc_image != blank or request.design_mode -%}
             <figure class="pp-gut__doc mt-6">
               {%- if b.doc_image != blank -%}
@@ -967,6 +970,7 @@
       { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
       { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap words in *stars* to highlight them." },
       { "type": "textarea", "id": "intro", "label": "Intro" },
+      { "type": "richtext", "id": "body", "label": "Body text", "info": "Shows as paragraphs. When filled, the fact tiles below are hidden." },
       { "type": "textarea", "id": "tiles", "label": "Fact tiles", "info": "emoji | title | text, one per line." },
       { "type": "header", "content": "Paediatrician card" },
       { "type": "paragraph", "content": "Shows once a photo is added." },

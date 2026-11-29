@@ -312,7 +312,8 @@
             "sources": "<p>Want to read more? See the Royal Children’s Hospital Melbourne’s <a href=\"https://www.rch.org.au/kidsinfo/fact_sheets/Constipation/\" target=\"_blank\" rel=\"noopener\">kids’ tummy and toilet fact sheet</a> and <a href=\"https://www.healthdirect.gov.au/constipation-in-children\" target=\"_blank\" rel=\"noopener\">healthdirect</a>.</p>",
             "doc_name": "Dr. James Whitmore",
             "doc_title": "Paediatrician",
-            "doc_label": "Reviewed by a paediatrician"
+            "doc_label": "Reviewed by a paediatrician",
+            "body": "<p>A healthy gut microbiome helps your child’s immune system develop and learn how to respond. It’s also where food is broken down and the nutrients growing bodies need every day are absorbed.</p><p>Your child’s gut microbiome starts forming at birth and is largely shaped by the toddler years, so the habits you build early really count. Variety and fibre from fruit, veg, beans and wholegrains feed the good bacteria, while antibiotics, though sometimes needed, can disrupt them.</p>"
           }
         }
       },
