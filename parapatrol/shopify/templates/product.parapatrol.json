@@ -105,7 +105,9 @@
         "bnpl_text": "Or buy now, pay later — now featuring Shop Pay Installments",
         "rv_name": "Jessica M.",
         "rv_stars": 5,
-        "rv_text": "My kids are so picky when it comes to anything that tastes like medicine, so I was honestly surprised by how easy Para Patrol was to give them! The raspberry flavour is really pleasant, and they don’t even complain when I add it to their juice. No funny faces, no arguments, and no fighting to get them to take it. Such a relief!"
+        "rv_text": "My kids are so picky when it comes to anything that tastes like medicine, so I was honestly surprised by how easy Para Patrol was to give them! The raspberry flavour is really pleasant, and they don’t even complain when I add it to their juice. No funny faces, no arguments, and no fighting to get them to take it. Such a relief!",
+        "rv_show_stars": false,
+        "rv_avatar": "shopify://shop_images/pp-review-jessica-m.jpg"
       }
     },
     "belief": {
