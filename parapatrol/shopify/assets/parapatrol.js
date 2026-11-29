@@ -394,6 +394,7 @@
         track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
         setActive(i);
       }
+      g.__ppGo = go;
       thumbs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
       var timer;
       track.addEventListener('scroll', function () {
@@ -702,6 +703,16 @@
       o.observe(sec);
     });
   }
+
+  /* ---------------- picking a bundle shows what's in it in the gallery ---------------- */
+  document.addEventListener('change', function (e) {
+    var r = e.target;
+    if (!r.matches || !r.matches('[data-pp-hero-box] [data-pp-tier]') || !r.checked) return;
+    var n = parseInt(r.getAttribute('data-media-slide'), 10);
+    var g = document.querySelector('[data-pp-gallery]');
+    if (isNaN(n) || n < 0 || !g || !g.__ppGo) return;
+    g.__ppGo(n);
+  });
 
   /* ---------------- final bundle offer: pick that bundle in the hero buy box and add it (gifts included) ---------------- */
   document.addEventListener('click', function (e) {

@@ -121,9 +121,22 @@
               endif
               assign img = 'pp-tier-' | append: n | append: '.png'
               assign ti = forloop.index
+              assign slide = -1
+              if variant.featured_media
+                assign gi = 0
+                for m in product.media
+                  if m.media_type == 'image'
+                    if m.id == variant.featured_media.id
+                      assign slide = gi
+                      break
+                    endif
+                    assign gi = gi | plus: 1
+                  endif
+                endfor
+              endif
             -%}
             <label class="pp-tier pp-tier--row{% if badge != '' %} pp-tier--badged{% endif %}" data-pp-tier-card>
-              <input type="radio" name="pp-tier-{{ uid }}" value="{{ variant.id }}" class="sr-only" data-pp-tier data-price="{{ variant.price | money | escape }}" data-was="{% if save_pct > 0 %}{{ was | money | escape }}{% endif %}" data-save="{{ save_pct }}" data-day="{{ variant.price | divided_by: days | money | escape }}"{% if variant.id == v.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              <input type="radio" name="pp-tier-{{ uid }}" value="{{ variant.id }}" class="sr-only" data-pp-tier data-media-slide="{{ slide }}" data-price="{{ variant.price | money | escape }}" data-was="{% if save_pct > 0 %}{{ was | money | escape }}{% endif %}" data-save="{{ save_pct }}" data-day="{{ variant.price | divided_by: days | money | escape }}"{% if variant.id == v.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
               {%- if badge != '' -%}<span class="pp-tier__badge{% if badge == 'Best value' %} pp-tier__badge--value{% endif %}">{{ badge }}</span>{%- endif -%}
               <span class="pp-tier__main">
                 <img src="{{ img | asset_url }}" alt="" width="200" height="200" loading="lazy" class="pp-tier__img">
