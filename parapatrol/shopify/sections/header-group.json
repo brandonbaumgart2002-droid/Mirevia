@@ -14,11 +14,11 @@
     "parapatrol_announcement": {
       "type": "parapatrol-announcement",
       "settings": {
-        "text": "!Black Friday | Up to 45% off bundles | Free shipping on all orders | 30-day money-back guarantee",
+        "text": "!Black Friday | Up to 52% off bundles | Free shipping on all orders | 30-day money-back guarantee",
         "speed": 28,
         "style": "primary",
         "sale_title": "🎉 Black Friday 🎉",
-        "sale_message": "<p>Up to <strong>45% off</strong> + <strong>free gifts</strong> with bundles</p>",
+        "sale_message": "<p>Up to <strong>52% off</strong> + <strong>free gifts</strong> with bundles</p>",
         "sale_timer_label": "Ends in",
         "sale_end_date": "2026-11-27",
         "sale_end_time": "23:59",
