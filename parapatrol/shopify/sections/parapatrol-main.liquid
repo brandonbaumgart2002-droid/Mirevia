@@ -317,6 +317,24 @@
             {%- endif -%}
           </div>
         {%- endif -%}
+        {%- if section.settings.rv_text != blank -%}
+          {%- assign rv_name = section.settings.rv_name | default: 'Verified customer' -%}
+          <figure class="pp-rvtile" aria-label="Customer review from {{ rv_name | escape }}">
+            {%- if section.settings.rv_avatar != blank -%}
+              {{ section.settings.rv_avatar | image_url: width: 120 | image_tag: class: 'pp-rvtile__av', alt: '', loading: 'lazy', width: 52, height: 52 }}
+            {%- else -%}
+              <span class="pp-rvtile__av pp-rvtile__av--init" aria-hidden="true">{{ rv_name | slice: 0 }}</span>
+            {%- endif -%}
+            <div class="pp-rvtile__main">
+              <div class="pp-rvtile__bubble">
+                <p class="pp-rvtile__name">{{ rv_name }} <span class="pp-rvtile__stars" role="img" aria-label="{{ section.settings.rv_stars }} out of 5 stars">{%- for i in (1..5) -%}<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path fill="{% if i <= section.settings.rv_stars %}#F5B301{% else %}#D8DCE3{% endif %}" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>{%- endfor -%}</span></p>
+                <blockquote class="pp-rvtile__text">{{ section.settings.rv_text }}</blockquote>
+                <span class="pp-rvtile__react" aria-hidden="true"><span class="pp-rvtile__r pp-rvtile__r--like"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="#fff" d="M2 10h4v11H2zM8 21h9.3a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 18.7 10H14l.8-4.2A1.6 1.6 0 0 0 12 4.6L8 10z"/></svg></span><span class="pp-rvtile__r pp-rvtile__r--love"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="#fff" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span></span>
+              </div>
+              <p class="pp-rvtile__acts" aria-hidden="true"><span>Like</span> · <span>Reply</span></p>
+            </div>
+          </figure>
+        {%- endif -%}
         {%- if section.settings.mandatory != blank -%}<p class="mt-3 text-center text-[13px] font-bold text-ink">{{ section.settings.mandatory }}</p>{%- endif -%}
 
         {%- comment -%} Quick questions (mighty&co style): a plain list under the buy box. "question | answer" per line. {%- endcomment -%}
@@ -473,6 +491,11 @@
     { "type": "text", "id": "rating_avatars", "label": "Customer photos beside the stars", "info": "Up to 3 built-in image files, comma separated. Blank hides them." },
     { "type": "text", "id": "gcard_title", "label": "Guarantee card under the buy box: title", "info": "Blank hides the card." },
     { "type": "text", "id": "gcard_text", "label": "Guarantee card: text" },
+    { "type": "header", "content": "Review tile under the guarantee card" },
+    { "type": "text", "id": "rv_name", "label": "Reviewer name" },
+    { "type": "range", "id": "rv_stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+    { "type": "textarea", "id": "rv_text", "label": "Review text", "info": "Blank hides the tile." },
+    { "type": "image_picker", "id": "rv_avatar", "label": "Reviewer photo (optional)", "info": "Without a photo, the first letter of the name shows in a circle." },
     { "type": "text", "id": "bnpl_text", "label": "Guarantee card: buy now, pay later line", "info": "Shows under the payment icons. Blank hides it." },
     { "type": "textarea", "id": "gcard_items", "label": "Guarantee card: icon row", "info": "icon | text, 3 lines. Payment icons show under it." },
     { "type": "checkbox", "id": "show_hero_price", "label": "Show price under the title", "info": "Off: the expert line below shows as a larger badge in its place. Prices still show in the buy box.", "default": true },

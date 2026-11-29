@@ -689,3 +689,21 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 .pp .pp-bnpl svg { flex-shrink: 0; color: #5A31F4; }
 @media (max-width: 639px) { .pp .pp-bnpl { font-size: 13px; padding: 8px 14px; gap: 8px; } }
 .pp.pp .pp-bnpl, .pp.pp .pp-bnpl span { font-weight: 800 !important; color: #1F2A5A !important; }
+
+/* review tile under the guarantee card (comment style) */
+.pp .pp-rvtile { margin: 16px 0 0; display: flex; gap: 10px; align-items: flex-start; }
+.pp .pp-rvtile__av { width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; object-fit: cover; }
+.pp .pp-rvtile__av--init { display: inline-flex; align-items: center; justify-content: center; background: #FBE3EA; color: #C73862; font-family: Nunito, sans-serif; font-weight: 900; font-size: 20px; }
+.pp .pp-rvtile__main { flex: 1; min-width: 0; }
+.pp .pp-rvtile__bubble { position: relative; background: #F0F2F5; border-radius: 18px; padding: 10px 14px 12px; }
+.pp.pp .pp-rvtile__name { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; font-weight: 800 !important; font-size: 15px; color: #1F2A5A; }
+.pp .pp-rvtile__stars { display: inline-flex; gap: 1px; }
+.pp.pp .pp-rvtile__text { margin: 4px 0 0; padding: 0; border: 0; font-size: 15px; line-height: 1.45; color: #1c1e21; font-style: normal; quotes: none; }
+.pp.pp .pp-rvtile__text::before, .pp.pp .pp-rvtile__text::after { content: none; }
+.pp .pp-rvtile__react { position: absolute; right: 10px; bottom: -12px; display: inline-flex; padding: 2px; background: #fff; border-radius: 999px; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.pp .pp-rvtile__r { width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff; }
+.pp .pp-rvtile__r + .pp-rvtile__r { margin-left: -6px; }
+.pp .pp-rvtile__r--like { background: #1877F2; }
+.pp .pp-rvtile__r--love { background: #F33E58; }
+.pp.pp .pp-rvtile__acts { margin: 4px 0 0 14px; font-size: 13px; font-weight: 700 !important; color: #65676B; }
+@media (max-width: 639px) { .pp.pp .pp-rvtile__text { font-size: 14px; } .pp .pp-rvtile__av { width: 38px; height: 38px; font-size: 17px; } }
