@@ -559,6 +559,7 @@
               </figcaption>
             </figure>
           {%- endif -%}
+          {%- if b.habits != blank or b.fit_text != blank -%}
           <div class="pp-gut__split mt-6">
             {%- if b.habits != blank -%}
               <div class="pp-gut__card">
@@ -578,6 +579,7 @@
               </div>
             {%- endif -%}
           </div>
+          {%- endif -%}
           {%- if b.sources != blank -%}<div class="pp-gut__src mt-5">{{ b.sources }}</div>{%- endif -%}
         </div>
       </section>

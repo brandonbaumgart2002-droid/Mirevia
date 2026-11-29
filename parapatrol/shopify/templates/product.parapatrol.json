@@ -305,16 +305,17 @@
             "intro": "Your child’s gut does a lot more than digest dinner. The trillions of tiny microbes living there, known as the gut microbiome, play a part in how kids grow, feel and fight off bugs.",
             "tiles": "🛡️ | Helps build their immune system | A healthy gut microbiome helps your child’s immune system develop and learn how to respond.\n🍎 | Turns food into fuel | The gut breaks food down and absorbs the nutrients growing bodies need every day.\n🌱 | Built in the early years | A child’s gut microbiome starts forming at birth and is largely shaped by the toddler years, so early habits count.\n🥦 | Shaped by what they eat | Variety and fibre from fruit, veg, beans and wholegrains feed the good bacteria. Antibiotics, while sometimes needed, can disrupt them.",
             "habits_heading": "Simple habits that help",
-            "habits": "A colourful plate: fruit, veg, beans and wholegrains every day\nPlenty of water, especially when it’s warm or they’re active\nA relaxed toilet routine, like a sit after meals, with no rushing\nAntibiotics only when a doctor says they’re needed",
+            "habits": "",
             "fit_heading": "Where Para Patrol fits",
-            "fit_text": "Para Patrol isn’t a replacement for good food, water or your GP’s advice. It’s one easy part of the daily routine: one raspberry dropper of traditional herbs stirred into their juice, alongside the everyday habits above. If you’re worried about your child’s tummy, see your GP first.",
+            "fit_text": "",
             "cta_label": "Add it to your routine",
             "sources": "<p>Want to read more? See the Royal Children’s Hospital Melbourne’s <a href=\"https://www.rch.org.au/kidsinfo/fact_sheets/Constipation/\" target=\"_blank\" rel=\"noopener\">kids’ tummy and toilet fact sheet</a> and <a href=\"https://www.healthdirect.gov.au/constipation-in-children\" target=\"_blank\" rel=\"noopener\">healthdirect</a>.</p>",
             "doc_name": "Dr. James Whitmore",
             "doc_title": "Paediatrician",
             "doc_label": "Reviewed by a paediatrician",
             "body": "<p>A healthy gut microbiome helps your child’s immune system develop and learn how to respond. It’s also where food is broken down and the nutrients growing bodies need every day are absorbed.</p><p>Your child’s gut microbiome starts forming at birth and is largely shaped by the toddler years, so the habits you build early really count. Variety and fibre from fruit, veg, beans and wholegrains feed the good bacteria, while antibiotics, though sometimes needed, can disrupt them.</p>",
-            "doc_quote": "A healthy gut plays an important role in a child’s growth and development. It helps the body absorb essential nutrients, supports immune function, and contributes to overall wellbeing. Establishing healthy digestive habits early in life can help lay the foundation for long-term health."
+            "doc_quote": "A healthy gut plays an important role in a child’s growth and development. It helps the body absorb essential nutrients, supports immune function, and contributes to overall wellbeing. Establishing healthy digestive habits early in life can help lay the foundation for long-term health.",
+            "doc_image": "shopify://shop_images/pp-dr-james-whitmore.jpg"
           }
         }
       },
