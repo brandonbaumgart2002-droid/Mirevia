@@ -355,15 +355,20 @@
         {%- liquid
           assign pp_gift = false
           assign pp_orphan = false
-          if item.properties._bundle_gift != blank or item.variant.id == 53414325453080 or item.variant.id == 53414415827224
+          comment
+            Current gifts: Cleanse Guide + Tummy Diary (bundles 2 and 3), Kids' Tumbler (bundle 3).
+            Retired gifts (Patrol Pack, Plush) are always treated as orphans so they leave the cart.
+          endcomment
+          if item.variant.id == 53469981802776 or item.variant.id == 53470047764760 or item.variant.id == 53414325453080 or item.variant.id == 53414415827224
+            assign pp_gift = true
+            if item.variant.id == 53469981802776 and pp_has_2plus == false
+              assign pp_orphan = true
+            endif
+            if item.variant.id == 53470047764760 and pp_has_4 == false
+              assign pp_orphan = true
+            endif
             if item.variant.id == 53414325453080 or item.variant.id == 53414415827224
-              assign pp_gift = true
-              if item.variant.id == 53414325453080 and pp_has_2plus == false
-                assign pp_orphan = true
-              endif
-              if item.variant.id == 53414415827224 and pp_has_4 == false
-                assign pp_orphan = true
-              endif
+              assign pp_orphan = true
             endif
           endif
           assign has_selling_plans = false

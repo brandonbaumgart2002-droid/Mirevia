@@ -190,6 +190,38 @@
 
         {%- endif -%}
 
+        {%- if section.settings.show_bundle_price and product.variants.size > 1 -%}
+          {%- liquid
+            assign bp_v = product.selected_variant
+            if bp_v == blank
+              assign bp_v = product.variants[1] | default: product.selected_or_first_available_variant
+            endif
+          -%}
+          <p class="pp-hprice" data-pp-bprice aria-live="polite">
+            <span class="pp-hprice__now" data-pp-bprice-now>{{ bp_v.price | money }}</span>
+            <s class="pp-hprice__was" data-pp-bprice-was></s>
+            <span class="pp-hprice__save" data-pp-bprice-save hidden></span>
+            <span class="pp-hprice__day" data-pp-bprice-day></span>
+          </p>
+          <script>
+            (function () {
+              var row = document.currentScript.previousElementSibling;
+              function sync() {
+                var r = document.querySelector('[data-pp-hero-box] [data-pp-tier]:checked') || document.querySelector('[data-pp-tier]:checked');
+                if (!r) return;
+                row.querySelector('[data-pp-bprice-now]').textContent = r.getAttribute('data-price');
+                row.querySelector('[data-pp-bprice-was]').textContent = r.getAttribute('data-was') || '';
+                var sv = Number(r.getAttribute('data-save') || 0), se = row.querySelector('[data-pp-bprice-save]');
+                se.hidden = !sv; se.textContent = sv ? 'Save ' + sv + '%' : '';
+                row.querySelector('[data-pp-bprice-day]').textContent = r.getAttribute('data-day') ? r.getAttribute('data-day') + '/day' : '';
+              }
+              document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('[data-pp-tier]')) sync(); });
+              document.addEventListener('pp:tier-sync', sync);
+              if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
+            })();
+          </script>
+        {%- endif -%}
+
         {%- if section.settings.authority != blank -%}
           {%- if section.settings.show_hero_price -%}
             <p class="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-mint text-primary-dark text-[13px] font-bold px-3 py-1">
@@ -499,6 +531,7 @@
     { "type": "image_picker", "id": "rv_avatar", "label": "Reviewer photo (optional)", "info": "Without a photo, the first letter of the name shows in a circle." },
     { "type": "text", "id": "bnpl_text", "label": "Guarantee card: buy now, pay later line", "info": "Shows under the payment icons. Blank hides it." },
     { "type": "textarea", "id": "gcard_items", "label": "Guarantee card: icon row", "info": "icon | text, 3 lines. Payment icons show under it." },
+    { "type": "checkbox", "id": "show_bundle_price", "label": "Show the selected bundle price under the title", "info": "Follows the bundle picked in the buy box, so the price is visible on the first screen on mobile.", "default": true },
     { "type": "checkbox", "id": "show_hero_price", "label": "Show price under the title", "info": "Off: the expert line below shows as a larger badge in its place. Prices still show in the buy box.", "default": true },
     { "type": "text", "id": "authority", "label": "Expert line under the price", "info": "Links to the Expert section. Only use if a real practitioner recommends it. Clear to hide.", "default": "Paediatrician recommended" },
     { "type": "text", "id": "authority_note", "label": "Small line under the expert badge", "info": "Shows when the price under the title is hidden.", "default": "Gentle, kid-dosed herbal blend for ages 3+" },

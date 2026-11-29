@@ -97,7 +97,7 @@
         {%- if tier_heading != blank -%}
           <p class="pp-tiers__head"><span>{{ tier_heading }}</span></p>
         {%- endif -%}
-        <div class="pp-tiers__grid" role="radiogroup" aria-label="Choose your bundle">
+        <div class="pp-tiers__grid pp-tiers__rows" role="radiogroup" aria-label="Choose your bundle">
           {%- for variant in product.variants -%}
             {%- liquid
               assign n = variant.title | split: ' ' | first | plus: 0
@@ -120,19 +120,22 @@
                 assign badge = 'Best value'
               endif
               assign img = 'pp-tier-' | append: n | append: '.png'
+              assign ti = forloop.index
             -%}
-            <label class="pp-tier{% if badge != '' %} pp-tier--badged{% endif %}" data-pp-tier-card>
-              <input type="radio" name="pp-tier-{{ uid }}" value="{{ variant.id }}" class="sr-only" data-pp-tier{% if variant.id == v.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+            <label class="pp-tier pp-tier--row{% if badge != '' %} pp-tier--badged{% endif %}" data-pp-tier-card>
+              <input type="radio" name="pp-tier-{{ uid }}" value="{{ variant.id }}" class="sr-only" data-pp-tier data-price="{{ variant.price | money | escape }}" data-was="{% if save_pct > 0 %}{{ was | money | escape }}{% endif %}" data-save="{{ save_pct }}" data-day="{{ variant.price | divided_by: days | money | escape }}"{% if variant.id == v.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
               {%- if badge != '' -%}<span class="pp-tier__badge{% if badge == 'Best value' %} pp-tier__badge--value{% endif %}">{{ badge }}</span>{%- endif -%}
-              <img src="{{ img | asset_url }}" alt="" width="200" height="200" loading="lazy" class="pp-tier__img">
-              <span class="pp-tier__title">{{ variant.title }}</span>
-              <span class="pp-tier__size">{{ n }} &times; 30 mL<br>{{ days }} days</span>
-              {%- if save_pct > 0 -%}<span class="pp-tier__save">Save {{ save_pct }}%</span>{%- endif -%}
-              <span class="pp-tier__pricing">
-                <span class="pp-tier__price">{{ variant.price | money }}</span>
-                {%- if save_pct > 0 -%}<s class="pp-tier__was">{{ was | money }}</s>{%- endif -%}
+              <span class="pp-tier__main">
+                <img src="{{ img | asset_url }}" alt="" width="200" height="200" loading="lazy" class="pp-tier__img">
+                <span class="pp-tier__mid">
+                  <span class="pp-tier__title">{{ variant.title }}{%- if save_pct > 0 %} <span class="pp-tier__save">Save {{ save_pct }}%</span>{%- endif -%}</span>
+                  <span class="pp-tier__size">{{ days }}-day supply · {{ variant.price | divided_by: days | money }}/day</span>
+                </span>
+                <span class="pp-tier__pricing">
+                  <span class="pp-tier__price">{{ variant.price | money }}</span>
+                  {%- if save_pct > 0 -%}<s class="pp-tier__was">{{ was | money }}</s>{%- endif -%}
+                </span>
               </span>
-              <span class="pp-tier__each">{{ variant.price | divided_by: days | money }} / day</span>
             </label>
           {%- endfor -%}
         </div>

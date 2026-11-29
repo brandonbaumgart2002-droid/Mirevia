@@ -197,6 +197,7 @@
       var vi = $('[data-pp-variant-input]', box); if (vi) vi.value = v.id;
       var vs = $('[data-pp-variant]', box); if (vs) vs.value = v.id;
       $$('[data-pp-tier]', box).forEach(function (r) { r.checked = Number(r.value) === v.id; });
+      document.dispatchEvent(new CustomEvent('pp:tier-sync'));
       var tierIdx = data.variants.indexOf(v) + 1;
       $$('[data-pp-gift-tier]', box).forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-pp-gift-tier').split(',').indexOf(String(tierIdx)) > -1); });
 
