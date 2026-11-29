@@ -369,7 +369,8 @@
               "timer_border_width": 0,
               "timer_border_color": "#fffcfa",
               "timer_border_style": "solid"
-            }
+            },
+            "disabled": true
           },
           "cart_social_proof_bar_9cATek": {
             "type": "cart-social_proof_bar",
