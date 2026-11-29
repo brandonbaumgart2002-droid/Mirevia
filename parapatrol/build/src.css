@@ -742,3 +742,12 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
 .pp.pp.pp .pp-tier--row .pp-tier__title { font-family: Nunito, "Nunito Sans", sans-serif !important; font-weight: 900 !important; color: #1F2A5A !important; }
 .pp.pp.pp .pp-tier--row .pp-tier__save { font-family: "Nunito Sans", sans-serif !important; font-weight: 800 !important; color: #C73862 !important; }
 .pp.pp.pp .pp-tier--row .pp-tier__price { font-family: Nunito, "Nunito Sans", sans-serif !important; }
+
+/* ---------- Mobile: pull the bundles up so the first price sits on the first screen ---------- */
+@media (max-width: 639px) {
+  .pp.pp ul[aria-label="Product highlights"] { margin-top: 10px !important; gap: 5px !important; }
+  .pp.pp [data-pp-hero-box] { margin-top: 0 !important; }
+  .pp.pp [data-pp-hero-box] .pp-tiers__head { margin-top: -2px; }
+  .pp.pp [data-pp-hero-box] .pp-tiers__grid.pp-tiers__rows { margin-top: 12px; gap: 12px; }
+  .pp.pp [data-pp-hero-box] .pp-tier.pp-tier--row { padding-top: 8px; padding-bottom: 8px; }
+}
