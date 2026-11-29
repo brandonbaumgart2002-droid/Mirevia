@@ -51,7 +51,10 @@
 {%- endcomment -%}
 {%- liquid
   assign sale_on = false
-  if section.settings.sale_title != blank and section.settings.sale_end_date != blank
+  if section.settings.sale_title != blank and section.settings.sale_daily
+    assign sale_on = true
+    assign sale_end = ''
+  elsif section.settings.sale_title != blank and section.settings.sale_end_date != blank
     assign sale_on = true
     assign sale_end = section.settings.sale_end_date | append: 'T' | append: section.settings.sale_end_time | append: ':00' | append: section.settings.sale_utc_offset
   endif
@@ -74,23 +77,35 @@
   .pp-sale__unit i { font-style: normal; font-size: 10px; font-weight: 800; opacity: .9; }
   @media (min-width: 640px) { .pp-sale { gap: 6px 18px; padding: 9px 16px; } .pp-sale__hd { font-size: 15px; } .pp-sale__msg { font-size: 15px; } .pp-sale__unit b { font-size: 15px; } }
 </style>
-<div class="pp-sale" data-pp-sale data-end="{{ sale_end }}" role="region" aria-label="{{ section.settings.sale_title | escape }}">
+<div class="pp-sale" data-pp-sale data-end="{{ sale_end }}"{% if section.settings.sale_daily %} data-daily-tz="{{ section.settings.sale_tz | default: 'Australia/Sydney' }}"{% endif %} role="region" aria-label="{{ section.settings.sale_title | escape }}">
   <span class="pp-sale__lead"><span class="pp-sale__hd">{{ section.settings.sale_title }}</span>
   <span class="pp-sale__msg">{{ section.settings.sale_message | remove: '<p>' | remove: '</p>' }}</span></span>
   <span class="pp-sale__timer" data-pp-sale-timer>{{ section.settings.sale_timer_label }}
-    <span class="pp-sale__unit"><b data-d>--</b><i>d</i></span><span class="pp-sale__unit"><b data-h>--</b><i>h</i></span><span class="pp-sale__unit"><b data-m>--</b><i>m</i></span><span class="pp-sale__unit"><b data-s>--</b><i>s</i></span>
+    {%- unless section.settings.sale_daily -%}<span class="pp-sale__unit"><b data-d>--</b><i>d</i></span>{%- endunless -%}<span class="pp-sale__unit"><b data-h>--</b><i>h</i></span><span class="pp-sale__unit"><b data-m>--</b><i>m</i></span><span class="pp-sale__unit"><b data-s>--</b><i>s</i></span>
   </span>
 </div>
 <script>
   (function () {
     var bar = document.currentScript.previousElementSibling, end = Date.parse(bar.getAttribute('data-end'));
     var scroll = bar.parentNode.querySelector('[data-pp-bar]');
-    if (isNaN(end)) return;
+    var tz = bar.getAttribute('data-daily-tz');
+    if (!tz && isNaN(end)) return;
     var q = function (k) { return bar.querySelector('[data-' + k + ']'); }, pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    // Daily mode: seconds left until the next midnight in the store's time zone (handles daylight saving)
+    var fmt = null;
+    if (tz) { try { fmt = new Intl.DateTimeFormat('en-AU', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }); } catch (e) { fmt = null; } }
+    function untilMidnight() {
+      var parts = {}, now = new Date();
+      if (fmt) fmt.formatToParts(now).forEach(function (x) { parts[x.type] = Number(x.value); });
+      else parts = { hour: now.getHours(), minute: now.getMinutes(), second: now.getSeconds() };
+      var left = 86400 - ((parts.hour % 24) * 3600 + parts.minute * 60 + parts.second);
+      return left <= 0 ? 86400 : left;
+    }
     function tick() {
-      var t = Math.floor((end - Date.now()) / 1000);
+      var t = tz ? untilMidnight() : Math.floor((end - Date.now()) / 1000);
       if (t <= 0) { bar.hidden = true; if (scroll) scroll.hidden = false; clearInterval(iv); return; }
-      q('d').textContent = pad(Math.floor(t / 86400)); q('h').textContent = pad(Math.floor(t % 86400 / 3600));
+      if (q('d')) q('d').textContent = pad(Math.floor(t / 86400));
+      q('h').textContent = pad(Math.floor(t % 86400 / 3600));
       q('m').textContent = pad(Math.floor(t % 3600 / 60)); q('s').textContent = pad(t % 60);
       if (scroll) scroll.hidden = true;
     }
@@ -145,6 +160,8 @@
     { "type": "text", "id": "sale_title", "label": "Sale title", "info": "e.g. 🎉 Black Friday 🎉. Blank turns the sale bar off." },
     { "type": "richtext", "id": "sale_message", "label": "Sale message", "info": "Bold text shows in pink." },
     { "type": "text", "id": "sale_timer_label", "label": "Timer label", "default": "Ends in" },
+    { "type": "checkbox", "id": "sale_daily", "label": "Restart the countdown every night at midnight", "default": false, "info": "On: the timer always counts down to tonight's midnight and starts again each day. The end date below is ignored." },
+    { "type": "text", "id": "sale_tz", "label": "Time zone for the nightly reset", "default": "Australia/Sydney", "info": "e.g. Australia/Sydney, Australia/Brisbane, Australia/Perth." },
     { "type": "text", "id": "sale_end_date", "label": "End date (YYYY-MM-DD)" },
     { "type": "text", "id": "sale_end_time", "label": "End time (HH:MM, 24-hour)", "default": "23:59" },
     { "type": "text", "id": "sale_utc_offset", "label": "Time zone offset", "default": "+11:00", "info": "+11:00 is AEDT (Sydney, Melbourne, Canberra, Hobart in summer)." },

@@ -14,15 +14,17 @@
     "parapatrol_announcement": {
       "type": "parapatrol-announcement",
       "settings": {
-        "text": "!Black Friday | Up to 52% off bundles | Free shipping on all orders | 30-day money-back guarantee",
+        "text": "!End of Year Sale | Up to 52% off bundles | Free shipping on all orders | 30-day money-back guarantee",
         "speed": 28,
         "style": "primary",
-        "sale_title": "🎉 Black Friday 🎉",
+        "sale_title": "🎉 End of Year Sale 🎉",
         "sale_message": "<p>Up to <strong>52% off</strong> + <strong>free gifts</strong> with bundles</p>",
-        "sale_timer_label": "Ends in",
+        "sale_timer_label": "Ends tonight in",
         "sale_end_date": "2026-11-27",
         "sale_end_time": "23:59",
-        "sale_utc_offset": "+11:00"
+        "sale_utc_offset": "+11:00",
+        "sale_daily": true,
+        "sale_tz": "Australia/Sydney"
       }
     },
     "custom_announcement_bar_8N79qg": {
