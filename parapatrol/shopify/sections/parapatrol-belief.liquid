@@ -522,6 +522,63 @@
         </div>
       </section>
 
+    {%- when 'gut' -%}
+      {%- assign g_tiles = b.tiles | newline_to_br | split: '<br />' -%}
+      {%- assign g_habits = b.habits | newline_to_br | split: '<br />' -%}
+      <section data-pp-band="{{ b.band | default: 'auto' }}" class="pp-gut py-12 lg:py-16" {{ block.shopify_attributes }} aria-labelledby="pp-gut-{{ block.id }}">
+        <div class="max-w-[980px] mx-auto px-4">
+          <div class="text-center max-w-[720px] mx-auto">
+            {%- if b.eyebrow != blank -%}<p class="text-[12px] font-extrabold uppercase tracking-[.14em] text-mintdeep">{{ b.eyebrow }}</p>{%- endif -%}
+            <h2 id="pp-gut-{{ block.id }}" class="pp-gut__h mt-1 font-display text-ink">{%- assign gh = b.heading | escape | split: '*' -%}{%- for part in gh -%}{%- assign odd = forloop.index0 | modulo: 2 -%}{%- if odd == 1 -%}<em class="pp-accent">{{ part }}</em>{%- else -%}{{ part }}{%- endif -%}{%- endfor -%}</h2>
+            {%- if b.intro != blank -%}<p class="mt-3 text-[16px] sm:text-[17px] text-ink">{{ b.intro }}</p>{%- endif -%}
+          </div>
+          <ul class="pp-gut__grid mt-7" role="list">
+            {%- for l in g_tiles -%}{%- assign f = l | strip | split: '|' -%}{%- if f.size >= 3 -%}
+              <li class="pp-gut__tile">
+                <span class="pp-gut__emoji" aria-hidden="true">{{ f[0] | strip }}</span>
+                <p class="pp-gut__tt">{{ f[1] | strip }}</p>
+                <p class="pp-gut__tx">{{ f[2] | strip }}</p>
+              </li>
+            {%- endif -%}{%- endfor -%}
+          </ul>
+          {%- if b.doc_image != blank or request.design_mode -%}
+            <figure class="pp-gut__doc mt-6">
+              {%- if b.doc_image != blank -%}
+                {{ b.doc_image | image_url: width: 600 | image_tag: class: 'pp-gut__docimg', loading: 'lazy', alt: b.doc_image.alt | default: b.doc_name, sizes: '(min-width: 760px) 200px, 120px' }}
+              {%- else -%}
+                <span class="pp-gut__docimg pp-gut__docimg--ph" aria-hidden="true">Add the paediatrician’s photo</span>
+              {%- endif -%}
+              <figcaption class="pp-gut__docbody">
+                {%- if b.doc_label != blank -%}<span class="pp-gut__doclabel">{{ b.doc_label }}</span>{%- endif -%}
+                {%- if b.doc_quote != blank -%}<blockquote class="pp-gut__docq">“{{ b.doc_quote }}”</blockquote>{%- endif -%}
+                {%- if b.doc_name != blank -%}<p class="pp-gut__docname">{{ b.doc_name }}</p>{%- endif -%}
+                {%- if b.doc_title != blank -%}<p class="pp-gut__doctitle">{{ b.doc_title }}</p>{%- endif -%}
+              </figcaption>
+            </figure>
+          {%- endif -%}
+          <div class="pp-gut__split mt-6">
+            {%- if b.habits != blank -%}
+              <div class="pp-gut__card">
+                <p class="pp-gut__ch">{{ b.habits_heading }}</p>
+                <ul class="mt-3 grid gap-2.5" role="list">
+                  {%- for l in g_habits -%}{%- assign t = l | strip -%}{%- if t != blank -%}
+                    <li class="flex gap-2.5 text-[15px] leading-[1.45] text-ink"><span class="pp-gut__ck" aria-hidden="true">{%- render 'parapatrol-icon', name: 'check', icon_size: 12 -%}</span><span>{{ t }}</span></li>
+                  {%- endif -%}{%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if b.fit_text != blank -%}
+              <div class="pp-gut__card pp-gut__card--fit">
+                <p class="pp-gut__ch">{{ b.fit_heading }}</p>
+                <p class="mt-3 text-[15px] leading-[1.5] text-ink">{{ b.fit_text }}</p>
+                {%- if b.cta_label != blank -%}<a href="#pp-buy" data-pp-to-buy class="mt-4 inline-block font-extrabold text-raspberry underline underline-offset-4">{{ b.cta_label }} &rarr;</a>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if b.sources != blank -%}<div class="pp-gut__src mt-5">{{ b.sources }}</div>{%- endif -%}
+        </div>
+      </section>
+
     {%- when 'tested' -%}
       {%- comment -%} Lab-testing proof: photo left, lab + headline + copy + sticker + results button right. {%- endcomment -%}
       <section data-pp-band="{{ b.band | default: 'auto' }}" class="py-12 lg:py-20 bg-white" {{ block.shopify_attributes }} aria-labelledby="pp-ts-{{ block.id }}">
@@ -904,6 +961,26 @@
       { "type": "text", "id": "cta_label", "label": "Button label" },
       { "type": "text", "id": "note", "label": "Guarantee line" },
       { "type": "url", "id": "terms_url", "label": "Guarantee terms link" }
+    ] },
+    { "type": "gut", "name": "Kids' gut health", "settings": [
+      { "type": "select", "id": "band", "label": "Background", "options": [{ "value": "auto", "label": "Default" }, { "value": "white", "label": "White" }, { "value": "cream", "label": "Off-white" }, { "value": "mintsoft", "label": "Light mint" }, { "value": "mint", "label": "Mint" }, { "value": "navy", "label": "Navy" }, { "value": "raspberry", "label": "Raspberry" }], "default": "auto" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+      { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap words in *stars* to highlight them." },
+      { "type": "textarea", "id": "intro", "label": "Intro" },
+      { "type": "textarea", "id": "tiles", "label": "Fact tiles", "info": "emoji | title | text, one per line." },
+      { "type": "header", "content": "Paediatrician card" },
+      { "type": "paragraph", "content": "Shows once a photo is added." },
+      { "type": "image_picker", "id": "doc_image", "label": "Paediatrician photo" },
+      { "type": "text", "id": "doc_label", "label": "Small label", "default": "Reviewed by a paediatrician" },
+      { "type": "textarea", "id": "doc_quote", "label": "Quote (optional)" },
+      { "type": "text", "id": "doc_name", "label": "Name", "info": "e.g. Dr Jane Smith" },
+      { "type": "text", "id": "doc_title", "label": "Title / credentials", "info": "e.g. Paediatrician, MBBS FRACP" },
+      { "type": "text", "id": "habits_heading", "label": "Habits heading" },
+      { "type": "textarea", "id": "habits", "label": "Habits (one per line)" },
+      { "type": "text", "id": "fit_heading", "label": "Where Para Patrol fits: heading" },
+      { "type": "textarea", "id": "fit_text", "label": "Where Para Patrol fits: text" },
+      { "type": "text", "id": "cta_label", "label": "Link label (scrolls to the buy box)" },
+      { "type": "richtext", "id": "sources", "label": "Sources line" }
     ] },
     { "type": "close", "name": "Guarantee and offer", "settings": [
       { "type": "select", "id": "band", "label": "Background", "options": [{ "value": "auto", "label": "Default" }, { "value": "white", "label": "White" }, { "value": "cream", "label": "Off-white" }, { "value": "mintsoft", "label": "Light mint" }, { "value": "mint", "label": "Mint" }, { "value": "navy", "label": "Navy" }, { "value": "raspberry", "label": "Raspberry" }], "default": "auto" },

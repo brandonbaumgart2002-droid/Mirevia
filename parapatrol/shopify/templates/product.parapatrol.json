@@ -137,7 +137,7 @@
             "heading": "Kids aren’t small adults",
             "steps": "Kids’ tummies are smaller and more sensitive than ours.\nMost herbal cleanses are made for adults: adult doses, bitter, and often made with alcohol.\nSo kids spit them out, and mums are right to be wary.\nA kids’ formula needs three things: gentle herbs at a kid’s dose, a taste they’ll accept, and nothing nasty.\nThat’s exactly how Para Patrol™ is made: 11 herbal extracts including fennel, anise and thyme, raspberry flavour, no alcohol, no sugar, for ages 3+. One dropper in juice.",
             "binder_line": "",
-            "band": "mintsoft"
+            "band": "white"
           }
         },
         "compare": {
@@ -152,7 +152,7 @@
             "note": "If you’ve seen worms, see your pharmacist or GP first. Para Patrol™ is for the everyday tummy support in between.",
             "media_pos": 0,
             "header_image": "shopify://shop_images/pp-mc-comparison-v2.jpg",
-            "band": "white",
+            "band": "mintsoft",
             "hide_table": true
           }
         },
@@ -184,7 +184,7 @@
             "intro": "Real reviews from Para Patrol™ customers.",
             "note": "Individual results vary.",
             "filters": "I rolled my eyes too | text:scept|skept|doubt|wasn.t sure|rolled my eyes|hesitant|wary\nThey actually take it | text:taste|flavou?r|takes it|no fuss|without (a|any) fuss|never notice|doesn.t even realise\nOur GP was fine with it | text:\\bGP\\b|doctor|paediatrician|pediatrician|pharmacist\nPicky eater | text:picky|fussy|appetite\n2am wake-ups | text:night|sleep|2am|wake\nAges 3–5 | age:3-5\nAges 6–8 | age:6-8\nAges 9+ | age:9-99",
-            "band": "white"
+            "band": "mintsoft"
           }
         },
         "howto": {
@@ -245,7 +245,7 @@
             "steps": "Day 1 | 🌅 | One dropper | One dropper in their morning juice. That’s the whole routine, done before breakfast.\nDay 7 | 🥣 | Part of breakfast | It’s just part of the morning now. Same glass, same time, no standoff.\nDay 14 | 📅 | Keep going daily | Keep the bottle next to the juice so it’s never forgotten. Consistency is what counts.\nDay 30 | ⭐ | Your call | A full month of the routine. Keep going, or ask for your money back. It’s your decision.",
             "end_label": "30-day money-back guarantee ends here",
             "note": "Every child is different. Always read the label and follow directions for use.",
-            "band": "mintsoft",
+            "band": "white",
             "bar_label": "One dropper, every morning"
           }
         },
@@ -264,7 +264,7 @@
         "helps": {
           "type": "helps",
           "settings": {
-            "band": "white",
+            "band": "mintsoft",
             "eyebrow": "Who this helps most",
             "heading": "Is Para Patrol™ *right for your child?*",
             "intro": "Para Patrol™ is for the mum who knows something’s not quite right with her kid’s tummy, and wants something gentle made for them.",
@@ -295,11 +295,31 @@
             "show_placeholder": false,
             "band": "mintsoft"
           }
+        },
+        "gut": {
+          "type": "gut",
+          "settings": {
+            "band": "white",
+            "eyebrow": "Why it matters",
+            "heading": "A happy tummy is where *growing* starts.",
+            "intro": "Your child’s gut does a lot more than digest dinner. The trillions of tiny microbes living there, known as the gut microbiome, play a part in how kids grow, feel and fight off bugs.",
+            "tiles": "🛡️ | Helps build their immune system | A healthy gut microbiome helps your child’s immune system develop and learn how to respond.\n🍎 | Turns food into fuel | The gut breaks food down and absorbs the nutrients growing bodies need every day.\n🌱 | Built in the early years | A child’s gut microbiome starts forming at birth and is largely shaped by the toddler years, so early habits count.\n🥦 | Shaped by what they eat | Variety and fibre from fruit, veg, beans and wholegrains feed the good bacteria. Antibiotics, while sometimes needed, can disrupt them.",
+            "habits_heading": "Simple habits that help",
+            "habits": "A colourful plate: fruit, veg, beans and wholegrains every day\nPlenty of water, especially when it’s warm or they’re active\nA relaxed toilet routine, like a sit after meals, with no rushing\nAntibiotics only when a doctor says they’re needed",
+            "fit_heading": "Where Para Patrol fits",
+            "fit_text": "Para Patrol isn’t a replacement for good food, water or your GP’s advice. It’s one easy part of the daily routine: one raspberry dropper of traditional herbs stirred into their juice, alongside the everyday habits above. If you’re worried about your child’s tummy, see your GP first.",
+            "cta_label": "Add it to your routine",
+            "sources": "<p>Want to read more? See the Royal Children’s Hospital Melbourne’s <a href=\"https://www.rch.org.au/kidsinfo/fact_sheets/Constipation/\" target=\"_blank\" rel=\"noopener\">kids’ tummy and toilet fact sheet</a> and <a href=\"https://www.healthdirect.gov.au/constipation-in-children\" target=\"_blank\" rel=\"noopener\">healthdirect</a>.</p>",
+            "doc_name": "Dr. James Whitmore",
+            "doc_title": "Paediatrician",
+            "doc_label": "Reviewed by a paediatrician"
+          }
         }
       },
       "block_order": [
         "videos",
         "tested",
+        "gut",
         "helps",
         "timeline",
         "compare",

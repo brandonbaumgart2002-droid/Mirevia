@@ -751,3 +751,39 @@ dialog.pp-zoom.pp-zoom--doc[open] { height: fit-content !important; min-height: 
   .pp.pp [data-pp-hero-box] .pp-tiers__grid.pp-tiers__rows { margin-top: 12px; gap: 12px; }
   .pp.pp [data-pp-hero-box] .pp-tier.pp-tier--row { padding-top: 8px; padding-bottom: 8px; }
 }
+
+/* ---------- Why kids' gut health matters ---------- */
+.pp.pp .pp-gut__h { font-weight: 900 !important; font-size: 30px; line-height: 1.08; letter-spacing: -.01em; }
+@media (min-width: 640px) { .pp.pp .pp-gut__h { font-size: 40px; } }
+.pp .pp-gut__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; padding: 0; }
+@media (min-width: 860px) { .pp .pp-gut__grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.pp .pp-gut__tile { display: flex; flex-direction: column; gap: 6px; padding: 16px 14px; border-radius: 20px; background: #EEF8F3; border: 1.5px solid #CFE8DC; }
+.pp .pp-gut__emoji { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; background: #fff; font-size: 24px; line-height: 1; box-shadow: 0 4px 12px -8px rgba(31,42,90,.45); }
+.pp.pp .pp-gut__tt { margin: 4px 0 0; font-family: Nunito, 'Nunito Sans', sans-serif; font-weight: 900 !important; font-size: 16px; line-height: 1.2; color: #1F2A5A; }
+.pp .pp-gut__tx { margin: 0; font-size: 14px; line-height: 1.45; color: #2B3768; }
+.pp .pp-gut__split { display: grid; gap: 12px; }
+@media (min-width: 760px) { .pp .pp-gut__split { grid-template-columns: 1.1fr 1fr; gap: 16px; } }
+.pp .pp-gut__card { padding: 18px 18px 20px; border-radius: 20px; background: #fff; border: 1.5px solid #D9E6E0; }
+.pp .pp-gut__card--fit { background: #FBE3EA; border-color: #F2C3D2; }
+.pp.pp .pp-gut__ch { margin: 0; font-family: Nunito, 'Nunito Sans', sans-serif; font-weight: 900 !important; font-size: 19px; color: #1F2A5A; }
+.pp .pp-gut__ck { margin-top: 2px; display: inline-flex; width: 20px; height: 20px; flex-shrink: 0; border-radius: 999px; background: #1F7F66; color: #fff; align-items: center; justify-content: center; }
+.pp .pp-gut__src { font-size: 13px; line-height: 1.5; color: var(--ink-muted); text-align: center; }
+.pp .pp-gut__src p { margin: 0; }
+.pp .pp-gut__src a { color: #1F7F66; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 639px) { .pp .pp-gut__tile { padding: 14px 12px; } .pp.pp .pp-gut__tt { font-size: 15px; } .pp .pp-gut__tx { font-size: 13.5px; } }
+
+/* paediatrician card inside the gut-health section */
+.pp .pp-gut__doc { display: flex; align-items: center; gap: 16px; margin-left: 0; margin-right: 0; padding: 16px; border-radius: 22px; background: #fff; border: 1.5px solid #D9E6E0; box-shadow: 0 10px 26px -18px rgba(31,42,90,.45); }
+@media (min-width: 760px) { .pp .pp-gut__doc { gap: 24px; padding: 20px 24px; } }
+.pp .pp-gut__docimg { width: 104px; height: 104px; flex-shrink: 0; border-radius: 18px; object-fit: cover; object-position: center top; background: #EEF8F3; }
+@media (min-width: 760px) { .pp .pp-gut__docimg { width: 150px; height: 150px; } }
+.pp .pp-gut__docimg--ph { display: inline-flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font-size: 12px; font-weight: 700; color: #1F7F66; border: 2px dashed #9FE0C9; }
+.pp .pp-gut__docbody { min-width: 0; }
+.pp.pp .pp-gut__doclabel { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #FBE3EA; color: #C73862; font-size: 11.5px; font-weight: 800 !important; letter-spacing: .02em; }
+.pp.pp .pp-gut__docq { margin: 8px 0 0; padding: 0; border: 0; font-size: 15.5px; line-height: 1.45; font-style: italic; color: #1F2A5A; quotes: none; }
+.pp.pp .pp-gut__docq::before, .pp.pp .pp-gut__docq::after { content: none; }
+.pp.pp .pp-gut__docname { margin: 8px 0 0; font-family: Nunito, 'Nunito Sans', sans-serif; font-weight: 900 !important; font-size: 17px; color: #1F2A5A; }
+.pp .pp-gut__doctitle { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+@media (max-width: 639px) { .pp.pp .pp-gut__docq { font-size: 14px; } .pp.pp .pp-gut__docname { font-size: 16px; } }
+.pp.pp .pp-gut__src, .pp.pp .pp-gut__src p { font-size: 13px !important; line-height: 1.5 !important; color: #4A5568 !important; text-align: center !important; margin: 0 !important; }
+.pp.pp .pp-gut__src a { color: #1F7F66 !important; font-weight: 700 !important; text-decoration: underline !important; text-underline-offset: 2px; }
