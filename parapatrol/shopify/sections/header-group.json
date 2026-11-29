@@ -24,7 +24,10 @@
         "sale_end_time": "23:59",
         "sale_utc_offset": "+11:00",
         "sale_daily": true,
-        "sale_tz": "Australia/Sydney"
+        "sale_tz": "Australia/Sydney",
+        "sale_rotate": true,
+        "sale_rotate_extra": "Free Global Shipping",
+        "sale_rotate_seconds": 3.5
       }
     },
     "custom_announcement_bar_8N79qg": {

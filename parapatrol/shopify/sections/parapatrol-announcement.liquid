@@ -71,12 +71,31 @@
   .pp-sale .pp-sale__msg strong { color: #FFB8CC !important; }
   .pp-sale__lead { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 10px; }
   @media (max-width: 639px) { .pp-sale { padding: 7px 10px; gap: 5px 10px; } .pp-sale__hd { font-size: 12.5px; } .pp-sale__msg { font-size: 12.5px; } .pp-sale__unit { min-width: 30px; padding: 2px 5px; } .pp-sale__unit b { font-size: 13px; } }
+  .pp-sale.pp-sale--rot { display: block; position: relative; height: 44px; padding: 0; overflow: hidden; }
+  .pp-sale--rot .pp-sale__slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 12px; transform: translateY(-100%); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .pp-sale--rot .pp-sale__slide.is-on { transform: translateY(0); }
+  .pp-sale--rot .pp-sale__slide.is-out { transform: translateY(100%); }
+  .pp-sale--rot .pp-sale__slide.no-anim { transition: none; }
+  .pp-sale--rot .pp-sale__msg { font-size: 14px; }
+  @media (min-width: 640px) { .pp-sale.pp-sale--rot { height: 46px; } .pp-sale--rot .pp-sale__msg { font-size: 15px; } }
+  @media (max-width: 380px) { .pp-sale--rot .pp-sale__slide { gap: 6px; } .pp-sale--rot .pp-sale__hd { font-size: 11.5px; } }
+  @media (prefers-reduced-motion: reduce) { .pp-sale--rot .pp-sale__slide { transition: opacity .3s; transform: none !important; opacity: 0; } .pp-sale--rot .pp-sale__slide.is-on { opacity: 1; } }
   .pp-sale__timer { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; font-size: 12px; white-space: nowrap; }
   .pp-sale__unit { display: inline-flex; align-items: baseline; gap: 1px; min-width: 34px; justify-content: center; padding: 3px 6px; border-radius: 6px; background: #C73862; color: #fff; font-variant-numeric: tabular-nums; }
   .pp-sale__unit b { font-size: 14px; font-weight: 900; }
   .pp-sale__unit i { font-style: normal; font-size: 10px; font-weight: 800; opacity: .9; }
   @media (min-width: 640px) { .pp-sale { gap: 6px 18px; padding: 9px 16px; } .pp-sale__hd { font-size: 15px; } .pp-sale__msg { font-size: 15px; } .pp-sale__unit b { font-size: 15px; } }
 </style>
+{%- if section.settings.sale_rotate -%}
+<div class="pp-sale pp-sale--rot" data-pp-sale data-end="{{ sale_end }}"{% if section.settings.sale_daily %} data-daily-tz="{{ section.settings.sale_tz | default: 'Australia/Sydney' }}"{% endif %} data-rot="{{ section.settings.sale_rotate_seconds | default: 2 }}" role="region" aria-label="{{ section.settings.sale_title | escape }}">
+  <div class="pp-sale__slide is-on"><span class="pp-sale__hd">{{ section.settings.sale_title }}</span>
+  <span class="pp-sale__timer" data-pp-sale-timer>{{ section.settings.sale_timer_label }}
+    {%- unless section.settings.sale_daily -%}<span class="pp-sale__unit"><b data-d>--</b><i>d</i></span>{%- endunless -%}<span class="pp-sale__unit"><b data-h>--</b><i>h</i></span><span class="pp-sale__unit"><b data-m>--</b><i>m</i></span><span class="pp-sale__unit"><b data-s>--</b><i>s</i></span>
+  </span></div>
+  <div class="pp-sale__slide"><span class="pp-sale__msg">{{ section.settings.sale_message | remove: '<p>' | remove: '</p>' }}</span></div>
+  {%- if section.settings.sale_rotate_extra != blank -%}<div class="pp-sale__slide"><span class="pp-sale__msg">{{ section.settings.sale_rotate_extra }}</span></div>{%- endif -%}
+</div>
+{%- else -%}
 <div class="pp-sale" data-pp-sale data-end="{{ sale_end }}"{% if section.settings.sale_daily %} data-daily-tz="{{ section.settings.sale_tz | default: 'Australia/Sydney' }}"{% endif %} role="region" aria-label="{{ section.settings.sale_title | escape }}">
   <span class="pp-sale__lead"><span class="pp-sale__hd">{{ section.settings.sale_title }}</span>
   <span class="pp-sale__msg">{{ section.settings.sale_message | remove: '<p>' | remove: '</p>' }}</span></span>
@@ -84,6 +103,7 @@
     {%- unless section.settings.sale_daily -%}<span class="pp-sale__unit"><b data-d>--</b><i>d</i></span>{%- endunless -%}<span class="pp-sale__unit"><b data-h>--</b><i>h</i></span><span class="pp-sale__unit"><b data-m>--</b><i>m</i></span><span class="pp-sale__unit"><b data-s>--</b><i>s</i></span>
   </span>
 </div>
+{%- endif -%}
 <script>
   (function () {
     var bar = document.currentScript.previousElementSibling, end = Date.parse(bar.getAttribute('data-end'));
@@ -110,6 +130,19 @@
       if (scroll) scroll.hidden = true;
     }
     var iv = setInterval(tick, 1000); tick();
+    // vertical slider: each message drops down into view, holds, then the next one follows
+    var secs = parseFloat(bar.getAttribute('data-rot'));
+    var slides = bar.querySelectorAll('.pp-sale__slide');
+    if (secs > 0 && slides.length > 1) {
+      var i = 0;
+      setInterval(function () {
+        var cur = slides[i]; i = (i + 1) % slides.length; var nxt = slides[i];
+        cur.classList.remove('is-on'); cur.classList.add('is-out');
+        nxt.classList.add('no-anim'); nxt.classList.remove('is-out');
+        void nxt.offsetWidth; // jump to the top position without animating
+        nxt.classList.remove('no-anim'); nxt.classList.add('is-on');
+      }, secs * 1000);
+    }
   })();
 </script>
 {%- endif -%}
@@ -160,6 +193,9 @@
     { "type": "text", "id": "sale_title", "label": "Sale title", "info": "e.g. 🎉 Black Friday 🎉. Blank turns the sale bar off." },
     { "type": "richtext", "id": "sale_message", "label": "Sale message", "info": "Bold text shows in pink." },
     { "type": "text", "id": "sale_timer_label", "label": "Timer label", "default": "Ends in" },
+    { "type": "checkbox", "id": "sale_rotate", "label": "Rotate the sale bar as a slider", "default": false, "info": "Slide 1: title + timer. Slide 2: sale message. Slide 3: the extra line below." },
+    { "type": "text", "id": "sale_rotate_extra", "label": "Slider: extra line", "default": "Free Global Shipping" },
+    { "type": "range", "id": "sale_rotate_seconds", "label": "Slider: seconds per message", "min": 2, "max": 8, "step": 0.5, "unit": "s", "default": 3.5 },
     { "type": "checkbox", "id": "sale_daily", "label": "Restart the countdown every night at midnight", "default": false, "info": "On: the timer always counts down to tonight's midnight and starts again each day. The end date below is ignored." },
     { "type": "text", "id": "sale_tz", "label": "Time zone for the nightly reset", "default": "Australia/Sydney", "info": "e.g. Australia/Sydney, Australia/Brisbane, Australia/Perth." },
     { "type": "text", "id": "sale_end_date", "label": "End date (YYYY-MM-DD)" },
