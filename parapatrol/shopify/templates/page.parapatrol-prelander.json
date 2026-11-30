@@ -45,9 +45,10 @@
           "settings": {
             "eyebrow": "First, take a breath",
             "heading": "This is not your fault.",
-            "asset": "pp-family-couch.jpg",
-            "alt": "A mum and her daughter reading together on the couch",
-            "text": "<p>You’ve tried everything. Hiding veggies in the pasta sauce. Sticker charts. Bribes. The “just one more bite” negotiation, every single night.</p><p>You’ve googled at midnight, scrolled the parenting forums and quietly wondered what you’re doing wrong.</p><p>And when you finally brought it up with the doctor, you probably heard some version of this:</p><p><strong>“Lots of kids are fussy. It’s just a phase. They’ll grow out of it.”</strong></p><p>Maybe they will. But months later you’re still having the same dinner-table battles, the same 2am wake-ups and the same “my tummy hurts”. And nobody knows your child better than you do.</p><p><strong>You’re not overreacting. You’re paying attention.</strong> And there’s one part of the picture that often gets overlooked: their gut.</p>"
+            "asset": "pp-pre-pain-dinner.jpg",
+            "alt": "An exhausted mum with her head in her hand at the dinner table while her son sits with his arms crossed next to an untouched plate",
+            "text": "<p>You’ve tried everything. Hiding veggies in the pasta sauce. Sticker charts. Bribes. The “just one more bite” negotiation, every single night.</p><p>You’ve googled at midnight, scrolled the parenting forums and quietly wondered what you’re doing wrong.</p><p>And when you finally brought it up with the doctor, you probably heard some version of this:</p><p><strong>“Lots of kids are fussy. It’s just a phase. They’ll grow out of it.”</strong></p><p>Maybe they will. But months later you’re still having the same dinner-table battles, the same 2am wake-ups and the same “my tummy hurts”. And nobody knows your child better than you do.</p><p><strong>You’re not overreacting. You’re paying attention.</strong> And there’s one part of the picture that often gets overlooked: their gut.</p>",
+            "square_image": true
           }
         },
         "gut": {
@@ -55,13 +56,14 @@
           "settings": {
             "eyebrow": "What most of us were never told",
             "heading": "Your child’s gut is doing a lot more than digesting dinner",
-            "asset": "pp-kids-school-morning.jpg",
-            "alt": "Two happy kids drinking juice at the kitchen bench before school",
+            "asset": "pp-pre-gut-diagram.jpg",
+            "alt": "Diagram of a child’s gut: it absorbs nutrients, trains the immune system and is home to trillions of microbes, while it’s up against sugar and processed food, germs from school and daycare, and antibiotics",
             "tint": true,
             "text": "<p>Inside your child’s tummy live trillions of tiny microbes, known as the <strong>gut microbiome</strong>. Children’s hospitals describe it as a key part of how kids grow and stay well:</p><ul><li><strong>It helps build their immune system</strong> and teaches it how to respond.</li><li><strong>It turns food into fuel.</strong> The gut breaks food down and absorbs the nutrients a growing body needs every day.</li><li><strong>It’s shaped early.</strong> A child’s gut microbiome starts forming at birth and is largely set by the toddler years.</li><li><strong>It’s shaped by what they eat.</strong> Variety and fibre feed the good bacteria. A plate of beige food doesn’t give it much to work with, and antibiotics, while sometimes needed, can knock it around too.</li></ul><p>So when your child is living on crackers, isn’t sleeping well and keeps telling you their tummy hurts, it’s worth asking how their gut is doing.</p>",
             "stat": "A child’s gut microbiome starts forming at birth and is largely set by the toddler years",
             "stat_source": "Children’s Wisconsin",
-            "stat_url": "https://childrenswi.org/At-Every-Turn/Stories/2026/09/gut-microbiome-key-to-health"
+            "stat_url": "https://childrenswi.org/At-Every-Turn/Stories/2026/09/gut-microbiome-key-to-health",
+            "square_image": true
           }
         },
         "doctor": {
@@ -90,10 +92,11 @@
           "settings": {
             "eyebrow": "Now picture this",
             "heading": "Imagine dinner time a month from now",
-            "asset": "pp-problem-after.jpg",
-            "alt": "A smiling boy eating breakfast with his happy mum, Para Patrol on the table",
+            "asset": "pp-pre-dinner-night.jpg",
+            "alt": "A happy family at an evening dinner, the boy laughing and eating, with Para Patrol on the table",
             "tint": true,
-            "text": "<p>A clean plate, without the negotiating. A full night’s sleep for the whole house. School mornings without a single “my tummy hurts”.</p><p><strong>Your happy, hungry, giggly kid, back at the table.</strong></p><p>That’s what parents tell us they were hoping for when they started, and it’s why so many of them keep going.</p>"
+            "text": "<p>A clean plate, without the negotiating. A full night’s sleep for the whole house. School mornings without a single “my tummy hurts”.</p><p><strong>Your happy, hungry, giggly kid, back at the table.</strong></p><p>That’s what parents tell us they were hoping for when they started, and it’s why so many of them keep going.</p>",
+            "square_image": true
           }
         },
         "stories": {
