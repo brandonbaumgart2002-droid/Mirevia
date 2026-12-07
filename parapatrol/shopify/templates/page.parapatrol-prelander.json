@@ -15,11 +15,11 @@
         "hero": {
           "type": "hero",
           "settings": {
-            "rating_text": "Rated 4.7/5 · Join 5,600+ happy families",
-            "headline": "If your child is picky, cranky and always has a sore tummy, it might not be",
-            "highlight": "“just a phase”",
-            "headline_end": "after all",
-            "subhead": "Every parent gets told the same thing: they’ll grow out of it. Here’s what most of us were never told about the little tummy behind the dinner-table battles, and the simple daily habit 5,600+ families now use.",
+            "rating_text": "Rated 4.7/5 · Trusted by 5,600+ Aussie families",
+            "headline": "To the mum who misses her",
+            "highlight": "giggly girl,",
+            "headline_end": "and is tired of hearing “it’s just a phase”",
+            "subhead": "You know your kid. You know the 2am “my tummy hurts”, the dinner pushed away after three bites and the meltdowns over nothing aren’t really her. If everyone keeps telling you she’ll grow out of it, but your gut says something’s off, this is for you.",
             "benefits": "",
             "photos": "pp-family-ugc-3.jpg, pp-family-ugc-2.jpg, pp-family-ugc-6.jpg, pp-family-ugc-13.jpg, pp-family-ugc-15.jpg, pp-family-ugc-19.jpg",
             "asset": "pp-problem-before.jpg",
@@ -31,35 +31,35 @@
         "signs": {
           "type": "signs",
           "settings": {
-            "heading": "Does this sound like your house?",
-            "intro": "Tick the ones you’ve seen in the last month.",
+            "heading": "Does this sound like your house lately?",
+            "intro": "Tick the ones you’ve lived through in the last few weeks.",
             "asset": "pp-signs-gut.jpg",
             "alt": "A frowning boy and a girl holding her tummy, with an illustration of an irritated digestive system",
             "square_image": true,
-            "items": "🍽️ | The picky eater | Three bites of dinner, then “I’m full”… and starving an hour later.\n🍟 | Living on the beige foods | Crackers, pasta, nuggets and toast. Anything green gets pushed to the side of the plate.\n🍬 | Always after something sweet | Asking for snacks and treats from the moment they wake up.\n😴 | Restless nights | Up at 2am, tossing and turning, then grumpy and exhausted in the morning.\n😤 | Moody and meltdown-prone | Fine one minute, tears or a full tantrum the next, over nothing.\n😣 | “My tummy hurts” | Sore tummies at dinner, at bedtime or right before school.\n🚽 | Stuck, or all over the place | Days without a poo, hard and painful ones, or a sudden rush to the toilet.\n🎈 | Bloated and gassy | A puffy, rumbly tummy after meals.",
-            "banner": "<strong>Nodding along to 3 or more?</strong> You’re not imagining it, and you’re definitely not alone. Keep reading."
+            "items": "🌙 | 2am “my tummy hurts” | She’s at your bedside again, and nobody in the house is sleeping properly.\n🍽️ | Dinner pushed away | Three bites, “I’m full”… then starving for snacks an hour later.\n🍞 | Living on beige food | Toast, pasta, crackers. Anything green turns into a negotiation.\n📱 | The nightly standoff | Every dinner and every bedtime ends in a battle, and you’re running on empty.\n😤 | Meltdowns out of nowhere | Fine one minute, in tears the next, and you can’t work out why.\n🚽 | Toilet troubles | Days without going, or a sore tummy when she finally does.\n🎈 | Bloated and uncomfortable | A puffy, rumbly tummy after meals.\n😔 | The spark has dimmed | She just isn’t her bubbly, giggly self anymore.",
+            "banner": "<strong>Ticked three or more?</strong> You’re not imagining it, and you’re far from the only mum going through it. Keep reading."
           }
         },
         "fault": {
           "type": "story",
           "settings": {
-            "eyebrow": "First, take a breath",
-            "heading": "This is not your fault.",
+            "eyebrow": "You’re not overreacting",
+            "heading": "You’ve tried everything. This is not your fault.",
             "asset": "pp-pre-pain-dinner.jpg",
             "alt": "An exhausted mum with her head in her hand at the dinner table while her son sits with his arms crossed next to an untouched plate",
-            "text": "<p>You’ve tried everything. Hiding veggies in the pasta sauce. Sticker charts. Bribes. The “just one more bite” negotiation, every single night.</p><p>You’ve googled at midnight, scrolled the parenting forums and quietly wondered what you’re doing wrong.</p><p>And when you finally brought it up with the doctor, you probably heard some version of this:</p><p><strong>“Lots of kids are fussy. It’s just a phase. They’ll grow out of it.”</strong></p><p>Maybe they will. But months later you’re still having the same dinner-table battles, the same 2am wake-ups and the same “my tummy hurts”. And nobody knows your child better than you do.</p><p><strong>You’re not overreacting. You’re paying attention.</strong> And there’s one part of the picture that often gets overlooked: their gut.</p>",
+            "text": "<p>The multivitamins. The probiotics. The gummies she chewed for a week, then refused. The tummy teas she wouldn’t touch.</p><p>Hiding veggies in the pasta sauce. Sticker charts. Bribes. The “just one more bite” negotiation, every single night.</p><p>The late nights on your phone once the house is finally quiet, reading labels, scrolling the mum groups, wondering what you’re missing.</p><p>And when you finally took her to the GP, you heard what every mum hears:</p><p><strong>“Lots of kids are fussy. It’s just a phase. She’ll grow out of it.”</strong></p><p>You trust your GP. But weeks later you’re still up at 2am, still scraping a full plate into the bin, and you still miss the little girl who used to laugh at the dinner table.</p><p><strong>You’re not overreacting. You’re the mum who knows her kid.</strong> And there’s one part of the picture that’s easy to overlook: her gut.</p>",
             "square_image": true
           }
         },
         "gut": {
           "type": "story",
           "settings": {
-            "eyebrow": "What most of us were never told",
-            "heading": "Your child’s gut is doing a lot more than digesting dinner",
+            "eyebrow": "What nobody mentioned at the GP",
+            "heading": "Her gut is doing a lot more than digesting dinner",
             "asset": "pp-pre-gut-diagram.jpg",
             "alt": "Diagram of a child’s gut: it absorbs nutrients, trains the immune system and is home to trillions of microbes, while it’s up against sugar and processed food, germs from school and daycare, and antibiotics",
             "tint": true,
-            "text": "<p>Inside your child’s tummy live trillions of tiny microbes, known as the <strong>gut microbiome</strong>. Children’s hospitals describe it as a key part of how kids grow and stay well:</p><ul><li><strong>It helps build their immune system</strong> and teaches it how to respond.</li><li><strong>It turns food into fuel.</strong> The gut breaks food down and absorbs the nutrients a growing body needs every day.</li><li><strong>It’s shaped early.</strong> A child’s gut microbiome starts forming at birth and is largely set by the toddler years.</li><li><strong>It’s shaped by what they eat.</strong> Variety and fibre feed the good bacteria. A plate of beige food doesn’t give it much to work with, and antibiotics, while sometimes needed, can knock it around too.</li></ul><p>So when your child is living on crackers, isn’t sleeping well and keeps telling you their tummy hurts, it’s worth asking how their gut is doing.</p>",
+            "text": "<p>Inside your daughter’s tummy live trillions of tiny microbes, known as the <strong>gut microbiome</strong>. Children’s hospitals describe it as a key part of how kids grow and stay well:</p><ul><li><strong>It helps build her immune system</strong> and teaches it how to respond.</li><li><strong>It turns food into fuel.</strong> Her gut breaks food down and absorbs the nutrients a growing body needs every day.</li><li><strong>It’s shaped early.</strong> A child’s gut microbiome starts forming at birth and is largely set by the toddler years.</li><li><strong>It’s shaped by what she eats.</strong> Variety and fibre feed the good bacteria. A plate of beige food doesn’t give it much to work with, and antibiotics, while sometimes needed, can knock it around too.</li></ul><p>So when she’s living on crackers, waking at 2am and telling you her tummy hurts, it’s worth asking how her gut is doing.</p>",
             "stat": "A child’s gut microbiome starts forming at birth and is largely set by the toddler years",
             "stat_source": "Children’s Wisconsin",
             "stat_url": "https://childrenswi.org/At-Every-Turn/Stories/2026/09/gut-microbiome-key-to-health",
@@ -81,21 +81,21 @@
           "type": "story",
           "settings": {
             "eyebrow": "The good news",
-            "heading": "Small daily habits make a big difference",
+            "heading": "The one habit that doesn’t start a fight",
             "asset": "pp-kids-dropper-juice.jpg",
             "alt": "A dropper of Para Patrol going into a glass of juice while a smiling girl watches",
-            "text": "<p>Looking after a growing gut isn’t complicated. It comes down to a few everyday habits:</p><ul><li>a colourful plate: fruit, veg, beans and wholegrains</li><li>plenty of water</li><li>a relaxed, no-rush toilet routine</li></ul><p>The hard part? Getting a picky kid to go along with any of it. That’s exactly why we made <strong>Para Patrol</strong>.</p><p>It’s one raspberry dropper of 11 traditional herbs, stirred into their morning juice. No pills to swallow, no chewing and no standoff, and most kids don’t even notice it’s there. It’s made for kids 3+, with no alcohol and no sugar, and the formula is paediatrician reviewed.</p><p>It doesn’t replace good food or your GP’s advice. It’s simply the easiest part of the routine to stick to.</p>"
+            "text": "<p>Looking after a growing gut comes down to a few everyday habits: a colourful plate, plenty of water and a relaxed, no-rush toilet routine.</p><p>The hard part is getting a picky kid to go along with any of it. You don’t need another chewable she spits out or a tea she won’t drink. That’s why we made <strong>Para Patrol</strong>.</p><p>It’s one raspberry dropper, stirred into her morning juice. No pills to swallow, no chewing, no standoff, and most kids don’t even notice it’s there.</p><p>And because you read labels: it’s a blend of 11 traditional herbs, made for kids 3+, with <strong>no alcohol and no sugar</strong>. The formula is paediatrician reviewed and 3rd-party lab tested.</p><p>It doesn’t replace good food or your GP’s advice. It’s simply the easiest part of the routine to stick to.</p>"
           }
         },
         "imagine": {
           "type": "story",
           "settings": {
             "eyebrow": "Now picture this",
-            "heading": "Imagine dinner time a month from now",
+            "heading": "Imagine getting your happy kid back",
             "asset": "pp-pre-dinner-night.jpg",
             "alt": "A happy family at an evening dinner, the boy laughing and eating, with Para Patrol on the table",
             "tint": true,
-            "text": "<p>A clean plate, without the negotiating. A full night’s sleep for the whole house. School mornings without a single “my tummy hurts”.</p><p><strong>Your happy, hungry, giggly kid, back at the table.</strong></p><p>That’s what parents tell us they were hoping for when they started, and it’s why so many of them keep going.</p>",
+            "text": "<p>Sleeping through the night. Eating her dinner. <strong>Being herself again</strong>, without a daily fight to get there.</p><p>The giggles back at the dinner table. School mornings without a single “my tummy hurts”. And you, finally getting a full night’s sleep.</p><p>That’s what the mums who start Para Patrol tell us they were hoping for, and it’s why so many of them keep going.</p>",
             "square_image": true
           }
         },
@@ -103,7 +103,7 @@
           "type": "stories",
           "settings": {
             "rating_text": "Real reviews from Para Patrol parents",
-            "heading": "From parents who were exactly where you are",
+            "heading": "From mums and dads who were exactly where you are",
             "items": "pp-family-ugc-6.jpg | Esther | Picky eater | Asked for lunch (rare!) | Right after washing our hands, he asked for lunch (RARE). He ate every bit of his green beans, Mac n cheese and beef jerky… I mixed it up in his juice and water and he drank every bit. He’s a very picky eater too and didn’t notice it.\npp-family-ugc-4.jpg | Matt R. | School days | In her school water bottle, zero complaints | My Daughter is very picky, but I always put this in the water she takes to school, and she never complains of flavor or anything. I already bought my second bottle.\npp-family-ugc-15.jpg | Lisa K. | Pill refuser | Calmer mornings, no pill battles | The liquid format saved us. My son refuses pills, but this mixes into his morning orange juice and he drinks it without a fuss.\npp-family-ugc-14.jpg | Adelna E. | Easy routine | No more fuss at dose time | My kids take this without any fuss, which is a big win. The dropper makes it easy to give and the taste is mild.",
             "note": "Photos are illustrative. Individual results vary."
           }
@@ -112,21 +112,21 @@
           "type": "promise",
           "settings": {
             "heading": "Try it for 30 days, on us",
-            "text": "<p>We made Para Patrol for the parents who are tired of dinner-table battles and rough school mornings, and want a gentle option they can feel good about.</p><p>Give it a full 30 days. If you’re not happy for any reason, contact us and <strong>we’ll refund you</strong>. No awkward questions.</p>",
+            "text": "<p>We made Para Patrol for the mums who are tired of dinner-table battles and 2am wake-ups, and want a gentle option they can feel good about giving their kids.</p><p>Give it a full 30 days. If you’re not happy for any reason, contact us and <strong>we’ll refund you</strong>. No awkward questions.</p>",
             "signoff": "The Para Patrol team"
           }
         },
         "faq": {
           "type": "faq",
           "settings": {
-            "heading": "Questions parents ask",
-            "items": "Is it suitable for my child? | Para Patrol is made for kids 3 and up. If your child takes medication or has a health condition, check with your GP first.\nHow much do I give? | 1 mL once a day, which is one full dropper. It’s the same amount for every age.\nWill my picky eater actually take it? | It tastes like raspberry. Most parents stir it into juice, and most kids don’t even notice it.\nDoes it contain nuts, alcohol or sugar? | It contains black walnut (a tree nut), so it isn’t for kids with a tree nut allergy. There’s no alcohol and no sugar.\nWhat if it’s not for us? | Every order has a 30-day money-back guarantee. Contact us and we’ll refund you.\nHow long does shipping take? | Orders ship within 1-3 business days and arrive within 6-12 days. Shipping is free."
+            "heading": "Questions mums ask us",
+            "items": "I’ve tried probiotics, gummies and multivitamins. How is this different? | It’s a liquid, so there’s nothing to chew or swallow, and it’s a blend of 11 traditional herbs rather than a vitamin or a single bacteria strain. One dropper stirred into juice, once a day, and most kids don’t notice it.\nIs it suitable for my child? | Para Patrol is made for kids 3 and up. It contains black walnut (a tree nut), so it isn’t for kids with a tree nut allergy.\nShould I check with my GP first? | If your child takes medication or has a health condition, yes. Take the bottle along so they can see the full label.\nHow much do I give? | 1 mL once a day, which is one full dropper. It’s the same amount for every age.\nWill my picky eater actually take it? | It tastes like raspberry. Most mums stir it into juice, and most kids don’t even notice it.\nWhat if it’s not for us? | Every order has a 30-day money-back guarantee. Contact us and we’ll refund you.\nHow long does shipping take? | Orders ship within 1-3 business days and arrive within 6-12 days. Shipping is free."
           }
         },
         "offer": {
           "type": "offer2",
           "settings": {
-            "heading": "Get your happy, hungry, giggly kid back",
+            "heading": "Get your happy kid back",
             "subheading": "End of Year Sale: up to 52% off + free gifts with bundles",
             "badge": "End of Year Sale",
             "checklist": "Paediatrician reviewed formula\n3rd-party lab tested\nOne raspberry dropper a day, in their juice\nMade for kids 3+, no alcohol, no sugar\nFree shipping + 30-day money-back guarantee\nJoin 5,600+ happy families",
