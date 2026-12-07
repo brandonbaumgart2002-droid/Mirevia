@@ -75,7 +75,9 @@
             "image": "shopify://shop_images/pp-dr-james-whitmore.jpg",
             "alt": "Dr. James Whitmore, paediatrician",
             "square_image": true,
-            "text": "<p>Dr. James Whitmore, the paediatrician who reviewed our formula, puts it simply:</p><p><em>“A healthy gut plays an important role in a child’s growth and development. It helps the body absorb essential nutrients, supports immune function, and contributes to overall wellbeing. Establishing healthy digestive habits early in life can help lay the foundation for long-term health.”</em></p><p><strong>Dr. James Whitmore</strong>, Paediatrician</p>"
+            "text": "<p>Dr. James Whitmore, the paediatrician who reviewed our formula, puts it simply:</p><p><em>“A healthy gut plays an important role in a child’s growth and development. It helps the body absorb essential nutrients, supports immune function, and contributes to overall wellbeing. Establishing healthy digestive habits early in life can help lay the foundation for long-term health.”</em></p><p><strong>Dr. James Whitmore</strong>, Paediatrician</p>",
+            "button": true,
+            "button_label": "Bring back my happy kid"
           }
         },
         "habit": {
