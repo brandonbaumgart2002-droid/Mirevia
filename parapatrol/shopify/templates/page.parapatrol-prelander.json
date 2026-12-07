@@ -31,7 +31,7 @@
         "signs": {
           "type": "signs",
           "settings": {
-            "heading": "Does this sound like your house lately?",
+            "heading": "Does this sound like your child lately?",
             "intro": "Tick the ones you’ve lived through in the last few weeks.",
             "asset": "pp-signs-gut.jpg",
             "alt": "A frowning boy and a girl holding her tummy, with an illustration of an irritated digestive system",
