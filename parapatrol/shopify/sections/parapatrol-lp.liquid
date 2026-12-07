@@ -123,6 +123,9 @@
           {%- if bs.banner != blank -%}
             <div class="mt-8 bg-accent"><p class="max-w-[760px] mx-auto px-4 py-5 text-center text-[16px] sm:text-[17px] leading-relaxed text-ink">{%- render 'parapatrol-claim', text: bs.banner -%}</p></div>
           {%- endif -%}
+          {%- if bs.button_label != blank -%}
+            <div class="max-w-[760px] mx-auto px-4">{%- render 'parapatrol-lp-cta', url: lp_url, label: bs.button_label, note: s.cta_note -%}</div>
+          {%- endif -%}
         </section>
 
       {%- when 'solution' -%}
@@ -950,6 +953,7 @@
       { "type": "checkbox", "id": "button", "label": "Show button", "default": false }
     ] },
     { "type": "signs", "name": "Signs checklist", "settings": [
+        { "type": "text", "id": "button_label", "label": "Button label", "info": "Shows a button to the product page under the banner. Blank hides it." },
       { "type": "checkbox", "id": "square_image", "label": "Show the image square (no crop)", "default": false },
       { "type": "text", "id": "heading", "label": "Heading" },
       { "type": "image_picker", "id": "image", "label": "Image" },
