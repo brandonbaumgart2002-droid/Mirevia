@@ -7,7 +7,7 @@ A long-form product page for a dog lymph-support supplement. It follows the sell
 | # | Section file | What it does |
 |---|---|---|
 | 1 | `lp-product` | Gallery, social-proof line, benefit bullets, bundle cards (1/2/3 bottles with "each" price and badges), price + saving, add to cart, guarantee line, payment icons, featured review, accordions (What's inside, How to use, Dosage table, Safety, Shipping), sticky add-to-cart bar |
-| 2 | `lp-photo-strip` | Customer photo strip (anchor `#reviews`) |
+| 2 | `lp-photo-strip` | "Part of every dinner time" photo strip (anchor `#reviews`) |
 | 3 | `lp-problem` | "Sound familiar?": image + numbered symptom cards |
 | 4 | `lp-mechanism` | How the lymph system works: 4 steps + "flows well vs slows down" columns + button |
 | 5 | `lp-ingredients` | Ingredient cards (anchor `#ingredients`) |
@@ -20,10 +20,24 @@ A long-form product page for a dog lymph-support supplement. It follows the sell
 
 Every "Shop now" style button scrolls back to the buy box (`#buy`) unless you give it a link.
 
+## Look
+
+Colours follow the reference page: deep green headings (#1B4B43), a dark green band for the mechanism section (#1A4740), cream (#F7F2E6) and sage (#EEF3EA) section backgrounds, and orange buttons and step numbers (#D9772B). Headings and body text use Poppins. Each section's background is a **Tone** setting (cream, white, sage or green) in the theme editor; fonts are set on the product section.
+
+## Images
+
+17 images were made with Polaris (GPT Image 2.5, 2K, square) and uploaded to Shopify Files as `mirevia-pet-lymph-*.jpg`:
+
+- **Product gallery** (in this order): hero bottle, benefits graphic, dog with bottle, dropper on food, 3-bottle bundle, herb flat lay.
+- **Photo strip**: boxer, labrador, walk, sofa, dog with bottle, dropper. These are AI-generated lifestyle photos, not customer photos, so the captions don't present them as customers.
+- **Problem section**: senior dog on a rug.
+- **Ingredients**: one bowl per herb (cleavers, red root, calendula, dandelion, burdock, echinacea).
+
+The bottle label in the images is AI-drawn. Swap in real product photos once you have printed bottles.
+
 ## Before you publish, fill these in
 
-- **Product photos**: upload them to the product in Shopify admin. The gallery, sticky bar and thumbnails use them.
-- **Section images**: photo strip, problem image, ingredient photos, guarantee badge (optional). Add them in the theme editor.
+- **Images**: all are in place (see above). Replace them with real photos of your bottle when you have them, and check the herb images match your real ingredients.
 - **Prices**: the draft product uses placeholder prices of A$49.95 / A$84.95 / A$109.95, with compare-at prices of A$59.95 / A$119.90 / A$179.85. Change them in admin.
 - **Supply notes** on the bundle cards ("1-month supply" etc.) must match your bottle size and dose.
 - **Ingredients and dosage table**: these are placeholders and **must match your bottle's label**.

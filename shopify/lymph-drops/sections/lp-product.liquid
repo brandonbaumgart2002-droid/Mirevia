@@ -8,7 +8,9 @@
 <style>
   {{ lp_font | font_face: font_display: 'swap' }}
   {{ lp_font_bold | font_face: font_display: 'swap' }}
-  :root { --lp-display-override: {{ lp_font.family }}, {{ lp_font.fallback_families }}; }
+  {{ section.settings.body_font | font_face: font_display: 'swap' }}
+  {{ section.settings.body_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
+  :root { --lp-display-override: {{ lp_font.family }}, {{ lp_font.fallback_families }}; --lp-body-override: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }}; }
 </style>
 
 {%- liquid
@@ -321,7 +323,8 @@
     ] },
     { "type": "checkbox", "id": "sticky_bar", "label": "Show add-to-cart bar when scrolling", "default": true },
     { "type": "text", "id": "sticky_label", "label": "Bar button label", "default": "Add to cart" },
-    { "type": "font_picker", "id": "display_font", "label": "Heading font (whole page)", "default": "fraunces_n4" }
+    { "type": "font_picker", "id": "display_font", "label": "Heading font (whole page)", "default": "poppins_n6" },
+    { "type": "font_picker", "id": "body_font", "label": "Body font (whole page)", "default": "poppins_n4" }
   ],
   "blocks": [
     { "type": "@app" },

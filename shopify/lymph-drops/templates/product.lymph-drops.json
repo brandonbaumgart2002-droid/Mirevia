@@ -3,11 +3,13 @@
     "main": {
       "type": "lp-product",
       "settings": {
-        "tone": "cream",
+        "tone": "white",
         "default_tier": 2,
         "after_add": "cart",
         "sticky_bar": true,
-        "sticky_label": "Add to cart"
+        "sticky_label": "Add to cart",
+        "display_font": "poppins_n6",
+        "body_font": "poppins_n4"
       },
       "blocks": {
         "social_proof_1": {
@@ -128,36 +130,54 @@
     "photos": {
       "type": "lp-photo-strip",
       "settings": {
-        "heading": "Real dogs. Real routines.",
-        "text": "<p>Share your dog's dinner-time photo with us to be featured here.</p>",
-        "tone": "white",
+        "heading": "Part of every dinner time",
+        "text": "<p>A few drops on food, once a day. Made for adult and senior dogs of every shape and size.</p>",
+        "tone": "cream",
         "pad_top": 80,
         "pad_bottom": 80
       },
       "blocks": {
         "photo_1": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image8-life-boxer.jpg",
+            "caption": "Dinner time"
+          }
         },
         "photo_2": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image9-life-lab.jpg",
+            "caption": "One bottle, every day"
+          }
         },
         "photo_3": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image10-life-walk.jpg",
+            "caption": "Back out on walks"
+          }
         },
         "photo_4": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image11-life-sofa.jpg",
+            "caption": "Rest and recovery"
+          }
         },
         "photo_5": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image2-dog.jpg",
+            "caption": "For adult & senior dogs"
+          }
         },
         "photo_6": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/mirevia-pet-lymph-image3-dropper.jpg",
+            "caption": "Straight onto food"
+          }
         }
       },
       "block_order": [
@@ -178,7 +198,8 @@
         "image_right": false,
         "tone": "cream",
         "pad_top": 96,
-        "pad_bottom": 96
+        "pad_bottom": 96,
+        "image": "shopify://shop_images/mirevia-pet-lymph-image7-senior-dog.jpg"
       },
       "blocks": {
         "card_1": {
@@ -225,7 +246,7 @@
         "good_heading": "When lymph flows well",
         "bad_heading": "When lymph slows down",
         "cta_label": "Support their lymph flow",
-        "tone": "white",
+        "tone": "green",
         "pad_top": 96,
         "pad_bottom": 96
       },
@@ -328,7 +349,7 @@
         "heading": "Six herbs. One daily drop.",
         "text": "<p>Herbs traditionally used in Western herbal medicine to support the lymphatic system.</p>",
         "show_images": true,
-        "tone": "cream",
+        "tone": "sage",
         "pad_top": 96,
         "pad_bottom": 96
       },
@@ -339,7 +360,8 @@
             "tag": "Flow",
             "name": "Cleavers",
             "latin": "Galium aparine",
-            "text": "<p>A traditional lymphatic herb, used for generations in spring tonics.</p>"
+            "text": "<p>A traditional lymphatic herb, used for generations in spring tonics.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb1-cleavers.jpg"
           }
         },
         "ingredient_2": {
@@ -348,7 +370,8 @@
             "tag": "Lymph",
             "name": "Red root",
             "latin": "Ceanothus americanus",
-            "text": "<p>A North American root traditionally used to support the lymph nodes.</p>"
+            "text": "<p>A North American root traditionally used to support the lymph nodes.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb2-redroot.jpg"
           }
         },
         "ingredient_3": {
@@ -357,7 +380,8 @@
             "tag": "Skin",
             "name": "Calendula",
             "latin": "Calendula officinalis",
-            "text": "<p>Golden marigold petals, traditionally used to support skin and lymph.</p>"
+            "text": "<p>Golden marigold petals, traditionally used to support skin and lymph.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb3-calendula.jpg"
           }
         },
         "ingredient_4": {
@@ -366,7 +390,8 @@
             "tag": "Cleanse",
             "name": "Dandelion",
             "latin": "Taraxacum officinale",
-            "text": "<p>Leaf and root traditionally used to support healthy liver and kidney function.</p>"
+            "text": "<p>Leaf and root traditionally used to support healthy liver and kidney function.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb4-dandelion.jpg"
           }
         },
         "ingredient_5": {
@@ -375,7 +400,8 @@
             "tag": "Tonic",
             "name": "Burdock root",
             "latin": "Arctium lappa",
-            "text": "<p>A traditional cleansing herb found in many herbal tonics.</p>"
+            "text": "<p>A traditional cleansing herb found in many herbal tonics.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb5-burdock.jpg"
           }
         },
         "ingredient_6": {
@@ -384,7 +410,8 @@
             "tag": "Immune",
             "name": "Echinacea",
             "latin": "Echinacea purpurea",
-            "text": "<p>Traditionally used to support a healthy immune response.</p>"
+            "text": "<p>Traditionally used to support a healthy immune response.</p>",
+            "image": "shopify://shop_images/mirevia-pet-lymph-herb6-echinacea.jpg"
           }
         }
       },
@@ -401,7 +428,7 @@
       "type": "lp-stories",
       "settings": {
         "heading": "From dog parents like you",
-        "tone": "white",
+        "tone": "cream",
         "pad_top": 96,
         "pad_bottom": 96
       },
@@ -498,7 +525,7 @@
       "settings": {
         "heading": "As easy as dinner time",
         "cta_label": "Shop now",
-        "tone": "white",
+        "tone": "cream",
         "pad_top": 96,
         "pad_bottom": 96
       },
@@ -538,7 +565,7 @@
         "col_us": "Mirevia Pet Drops",
         "col_a": "Wait and see",
         "col_b": "Chews & tablets",
-        "tone": "cream",
+        "tone": "sage",
         "pad_top": 96,
         "pad_bottom": 96
       },
@@ -605,7 +632,7 @@
         "heading": "Try it for 60 days, risk-free",
         "text": "<p>Give it a fair go. If you're not happy within 60 days, contact us for a full refund. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
         "cta_label": "Try it risk-free",
-        "tone": "sage",
+        "tone": "cream",
         "pad_top": 88,
         "pad_bottom": 88
       }
@@ -615,7 +642,7 @@
       "settings": {
         "heading": "Questions, answered",
         "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
-        "tone": "white",
+        "tone": "sage",
         "pad_top": 96,
         "pad_bottom": 96
       },
