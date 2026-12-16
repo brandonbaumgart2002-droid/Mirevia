@@ -1,5 +1,5 @@
 /* Mirevia Pet – long-form product page (lp-*) */
-.lp {
+.lp, .lp-sticky {
   --lp-bg: #fbf7f0;
   --lp-surface: #ffffff;
   --lp-ink: #1d2a22;
@@ -14,12 +14,8 @@
   --lp-radius: 18px;
   --lp-font-display: var(--lp-display-override, var(--font-heading-family, "Fraunces", Georgia, serif));
   --lp-font-body: var(--font-body-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  background: var(--lp-bg);
-  color: var(--lp-ink);
-  font-family: var(--lp-font-body);
-  padding-block: var(--lp-pad-top, 72px) var(--lp-pad-bottom, 72px);
-  -webkit-font-smoothing: antialiased;
 }
+.lp { background: var(--lp-bg); color: var(--lp-ink); font-family: var(--lp-font-body); padding-block: var(--lp-pad-top, 72px) var(--lp-pad-bottom, 72px); -webkit-font-smoothing: antialiased; }
 .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
 .lp img { max-width: 100%; height: auto; display: block; }
 .lp--white { --lp-bg: #ffffff; }
@@ -247,4 +243,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lp *, .lp-sticky { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Keep the page's own look when the theme styles buttons and headings globally */
+.lp .lp-btn, .lp-sticky .lp-btn { background: var(--lp-green) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font: 600 17px/1 var(--lp-font-body) !important; min-height: 56px; }
+.lp-sticky .lp-btn { font-size: 16px !important; min-height: 48px; }
+.lp .lp-btn:hover, .lp-sticky .lp-btn:hover { background: #1b3e2c !important; }
+.lp.lp--green .lp-btn { background: var(--lp-green-ink) !important; color: var(--lp-green) !important; }
+.lp .lp-h1, .lp .lp-h2, .lp .lp-h3, .lp .lp-story__quote { font-family: var(--lp-font-display) !important; text-transform: none; }
+@media (max-width: 749px) {
+  .lp-ingr { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lp-ingr__body { padding: 14px 14px 16px; }
+  .lp-ingr .lp-h3 { font-size: 17px; }
+  .lp-ingr .lp-text { font-size: 14px; }
+  .lp-head { margin-bottom: 32px; }
 }

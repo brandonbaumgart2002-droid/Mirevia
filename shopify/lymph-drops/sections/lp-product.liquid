@@ -3,6 +3,13 @@
 {%- endcomment -%}
 {{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'lp-pdp.js' | asset_url }}" defer></script>
+{%- assign lp_font = section.settings.display_font -%}
+{%- assign lp_font_bold = lp_font | font_modify: 'weight', '600' -%}
+<style>
+  {{ lp_font | font_face: font_display: 'swap' }}
+  {{ lp_font_bold | font_face: font_display: 'swap' }}
+  :root { --lp-display-override: {{ lp_font.family }}, {{ lp_font.fallback_families }}; }
+</style>
 
 {%- liquid
   assign current_variant = product.selected_variant
@@ -207,7 +214,7 @@
                 <button
                   type="submit"
                   name="add"
-                  class="lp-btn lp-btn--block"
+                  class="lp-btn lp-btn--block disable-global-button-styling"
                   data-lp-add="{{ root_id }}"
                   data-label="{{ block.settings.label | escape }}"
                   data-soldout="Sold out"
@@ -288,7 +295,7 @@
       <button
         type="submit"
         form="{{ form_id }}"
-        class="lp-btn"
+        class="lp-btn disable-global-button-styling"
         tabindex="-1"
         data-lp-add="{{ root_id }}"
         data-label="{{ section.settings.sticky_label | escape }}"
@@ -313,7 +320,8 @@
       { "value": "cart", "label": "Cart page" }, { "value": "checkout", "label": "Checkout" }
     ] },
     { "type": "checkbox", "id": "sticky_bar", "label": "Show add-to-cart bar when scrolling", "default": true },
-    { "type": "text", "id": "sticky_label", "label": "Bar button label", "default": "Add to cart" }
+    { "type": "text", "id": "sticky_label", "label": "Bar button label", "default": "Add to cart" },
+    { "type": "font_picker", "id": "display_font", "label": "Heading font (whole page)", "default": "fraunces_n4" }
   ],
   "blocks": [
     { "type": "@app" },
