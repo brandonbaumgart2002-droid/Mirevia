@@ -1,0 +1,69 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<section class="lp lp--{{ section.settings.tone }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap lp-wrap--narrow">
+    <div class="lp-head">
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="lp-table-wrap">
+      <table class="lp-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="lp-visually-hidden">Feature</span></th>
+            <th scope="col" class="is-us">{{ section.settings.col_us | escape }}</th>
+            <th scope="col">{{ section.settings.col_a | escape }}</th>
+            <th scope="col">{{ section.settings.col_b | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.feature | escape }}</th>
+              {%- assign cells = 'us,a,b' | split: ',' -%}
+              {%- for c in cells -%}
+                {%- assign key = 'has_' | append: c -%}
+                <td{% if c == 'us' %} class="is-us"{% endif %}>
+                  {%- if block.settings[key] -%}
+                    <span class="lp-yes" aria-hidden="true">✓</span><span class="lp-visually-hidden">Yes</span>
+                  {%- else -%}
+                    <span class="lp-no" aria-hidden="true">✕</span><span class="lp-visually-hidden">No</span>
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if section.settings.cta_label != blank -%}
+      <div class="lp-cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lymph drops – comparison",
+  "settings": [
+    { "type": "paragraph", "content": "Make sure every tick is true." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it compares" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "col_us", "label": "Your column", "default": "Mirevia Pet" },
+    { "type": "text", "id": "col_a", "label": "Column 2", "default": "Wait and see" },
+    { "type": "text", "id": "col_b", "label": "Column 3", "default": "Generic chews" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll back to the buy box." },
+    { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }, { "value": "green", "label": "Green" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "feature", "label": "Feature", "default": "Feature" },
+      { "type": "checkbox", "id": "has_us", "label": "Your column", "default": true },
+      { "type": "checkbox", "id": "has_a", "label": "Column 2", "default": false },
+      { "type": "checkbox", "id": "has_b", "label": "Column 3", "default": false } ] }
+  ],
+  "presets": [{ "name": "Lymph drops – comparison", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

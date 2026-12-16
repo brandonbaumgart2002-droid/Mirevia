@@ -1,0 +1,381 @@
+{%- comment -%}
+  Mirevia Pet long-form product page: gallery + buy box with bundle tiers + sticky add-to-cart bar.
+{%- endcomment -%}
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lp-pdp.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign current_variant = product.selected_variant
+  if current_variant == blank
+    assign tier_index = section.settings.default_tier | minus: 1
+    assign current_variant = product.variants[tier_index]
+    if current_variant == blank or current_variant.available == false
+      assign current_variant = product.selected_or_first_available_variant
+    endif
+  endif
+  assign form_id = 'lp-form-' | append: section.id
+  assign root_id = 'lp-product-' | append: section.id
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+  endif
+-%}
+
+<section
+  class="lp lp-product lp--{{ section.settings.tone }}"
+  id="{{ root_id }}"
+  data-lp-product
+  data-after-add="{{ section.settings.after_add }}"
+>
+  <script type="application/json" data-lp-json>
+    { "moneyFormat": {{ shop.money_format | json }}, "variants": {{ product.variants | json }} }
+  </script>
+
+  <div class="lp-wrap lp-product__grid">
+    <div class="lp-gallery">
+      <div class="lp-gallery__track" data-lp-track tabindex="0" role="region" aria-label="{{ product.title | escape }} images">
+        {%- for media in product.media -%}
+          <figure class="lp-gallery__slide" id="lp-media-{{ section.id }}-{{ media.id }}">
+            {%- if media.media_type == 'image' -%}
+              {%- liquid
+                if forloop.first
+                  assign loading = 'eager'
+                  assign priority = 'high'
+                else
+                  assign loading = 'lazy'
+                  assign priority = 'auto'
+                endif
+              -%}
+              {{ media | image_url: width: 1600 | image_tag: loading: loading, fetchpriority: priority, sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600' }}
+            {%- else -%}
+              {{ media | media_tag: image_size: '1600x' }}
+            {%- endif -%}
+          </figure>
+        {%- else -%}
+          <figure class="lp-gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'lp-placeholder' }}</figure>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="lp-gallery__thumbs" role="group" aria-label="Choose image">
+          {%- for media in product.media -%}
+            <button
+              type="button"
+              class="lp-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+              data-lp-thumb
+              aria-controls="lp-media-{{ section.id }}-{{ media.id }}"
+              aria-label="Show image {{ forloop.index }} of {{ forloop.length }}"
+              {% if forloop.first %}aria-current="true"{% endif %}
+            >
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 72, height: 72 }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="lp-buy" id="buy">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+
+          {%- when 'social_proof' -%}
+            <div class="lp-proof" {{ block.shopify_attributes }}>
+              {%- if block.settings.face_1 != blank or block.settings.face_2 != blank or block.settings.face_3 != blank -%}
+                <span class="lp-proof__faces" aria-hidden="true">
+                  {%- for i in (1..3) -%}
+                    {%- assign face_key = 'face_' | append: i -%}
+                    {%- assign face = block.settings[face_key] -%}
+                    {%- if face != blank -%}
+                      <span>{{ face | image_url: width: 80 | image_tag: alt: '', width: 32, height: 32, loading: 'lazy' }}</span>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </span>
+              {%- endif -%}
+              <span>{{ block.settings.text }}</span>
+            </div>
+
+          {%- when 'title' -%}
+            <div {{ block.shopify_attributes }}>
+              <h1 class="lp-h1">{{ product.title | escape }}</h1>
+              {%- if block.settings.tagline != blank -%}
+                <p class="lp-title__tagline">{{ block.settings.tagline | escape }}</p>
+              {%- endif -%}
+            </div>
+
+          {%- when 'rating' -%}
+            {%- if product.metafields.reviews.rating.value != blank -%}
+              {%- liquid
+                assign rating = product.metafields.reviews.rating.value
+                assign rating_pct = rating.rating | divided_by: rating.scale_max | times: 100
+                assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+              -%}
+              <a class="lp-rating" href="{{ block.settings.anchor | default: '#reviews' }}" {{ block.shopify_attributes }}>
+                <span class="lp-stars" style="--lp-star-fill: {{ rating_pct }}%;" aria-hidden="true"></span>
+                <span>{{ rating.rating | round: 1 }}<span class="lp-visually-hidden"> out of {{ rating.scale_max }} stars</span>{% if rating_count > 0 %} · {{ rating_count }} reviews{% endif %}</span>
+              </a>
+            {%- endif -%}
+
+          {%- when 'bullets' -%}
+            {%- assign lines = block.settings.lines | newline_to_br | split: '<br />' -%}
+            <ul class="lp-bullets" {{ block.shopify_attributes }}>
+              {%- for line in lines -%}
+                {%- assign clean = line | strip -%}
+                {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'tiers' -%}
+            {%- if product.has_only_default_variant == false -%}
+              <fieldset class="lp-tiers" {{ block.shopify_attributes }}>
+                <legend class="lp-tiers__legend">{{ block.settings.heading | escape }}</legend>
+                {%- for variant in product.variants limit: 4 -%}
+                  {%- liquid
+                    assign n = forloop.index
+                    assign note_key = 'note_' | append: n
+                    assign badge_key = 'badge_' | append: n
+                    assign count = variant.title | split: ' ' | first | plus: 0
+                    assign input_id = 'lp-tier-' | append: section.id | append: '-' | append: n
+                  -%}
+                  <input
+                    class="lp-tier__input"
+                    type="radio"
+                    id="{{ input_id }}"
+                    name="lp-tier-{{ section.id }}"
+                    value="{{ variant.id }}"
+                    data-lp-tier
+                    {% if variant.id == current_variant.id %}checked{% endif %}
+                    {% unless variant.available %}disabled{% endunless %}
+                  >
+                  <label class="lp-tier" for="{{ input_id }}">
+                    {%- if block.settings[badge_key] != blank -%}
+                      <span class="lp-tier__badge">{{ block.settings[badge_key] | escape }}</span>
+                    {%- endif -%}
+                    <span class="lp-tier__dot" aria-hidden="true"></span>
+                    <span>
+                      <span class="lp-tier__name">{{ variant.title | escape }}</span>
+                      {%- if block.settings[note_key] != blank -%}
+                        <span class="lp-tier__note">{{ block.settings[note_key] | escape }}</span>
+                      {%- endif -%}
+                      {%- unless variant.available -%}<span class="lp-tier__note">Sold out</span>{%- endunless -%}
+                    </span>
+                    <span class="lp-tier__price">
+                      <span class="lp-tier__now">{{ variant.price | money }}</span>
+                      {%- if variant.compare_at_price > variant.price -%}
+                        <span class="lp-tier__was"><span class="lp-visually-hidden">Was </span>{{ variant.compare_at_price | money }}</span>
+                      {%- endif -%}
+                      {%- if count > 1 -%}
+                        <span class="lp-tier__each">{{ variant.price | divided_by: count | money }} each</span>
+                      {%- endif -%}
+                    </span>
+                  </label>
+                {%- endfor -%}
+              </fieldset>
+            {%- endif -%}
+
+          {%- when 'price' -%}
+            <p class="lp-pricebar" {{ block.shopify_attributes }}>
+              <span class="lp-visually-hidden">Price</span>
+              <span class="lp-pricebar__now" data-lp-price="{{ root_id }}">{{ current_variant.price | money }}</span>
+              <s class="lp-pricebar__was" data-lp-was {% unless on_sale %}hidden{% endunless %}>{% if on_sale %}{{ current_variant.compare_at_price | money }}{% endif %}</s>
+              {%- liquid
+                assign pct = 0
+                if on_sale
+                  assign diff = current_variant.compare_at_price | minus: current_variant.price | times: 100.0
+                  assign pct = diff | divided_by: current_variant.compare_at_price | round
+                endif
+                assign save_amount = current_variant.compare_at_price | minus: current_variant.price | money
+                assign pct_text = pct | append: '%'
+              -%}
+              <span class="lp-pricebar__save" data-lp-save data-template="{{ block.settings.save_text | escape }}" {% unless on_sale %}hidden{% endunless %}>
+                {%- if on_sale -%}{{ block.settings.save_text | replace: '[percent]', pct_text | replace: '[amount]', save_amount | escape }}{%- endif -%}
+              </span>
+            </p>
+            {%- if block.settings.show_installments -%}
+              {%- assign installments_id = 'lp-installments-' | append: section.id -%}
+              {%- form 'product', product, id: installments_id -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+                {{ form | payment_terms }}
+              {%- endform -%}
+            {%- endif -%}
+
+          {%- when 'buy_buttons' -%}
+            <div class="lp-form" data-lp-buy-anchor {{ block.shopify_attributes }}>
+              {%- form 'product', product, id: form_id, class: 'lp-form', novalidate: 'novalidate', data-lp-form: '' -%}
+                <input type="hidden" name="id" value="{{ current_variant.id }}" data-lp-variant-id>
+                <input type="hidden" name="quantity" value="1">
+                <button
+                  type="submit"
+                  name="add"
+                  class="lp-btn lp-btn--block"
+                  data-lp-add="{{ root_id }}"
+                  data-label="{{ block.settings.label | escape }}"
+                  data-soldout="Sold out"
+                  {% unless current_variant.available %}disabled{% endunless %}
+                >
+                  <span data-lp-add-label>{% if current_variant.available %}{{ block.settings.label | escape }}{% else %}Sold out{% endif %}</span>
+                </button>
+                <p class="lp-form__error" role="alert" data-lp-error hidden></p>
+              {%- endform -%}
+              <div class="lp-assure">
+                {%- if block.settings.assure_1 != blank -%}<strong>{{ block.settings.assure_1 | escape }}</strong>{%- endif -%}
+                {%- if block.settings.assure_2 != blank -%}<span>{{ block.settings.assure_2 | escape }}</span>{%- endif -%}
+                {%- if block.settings.show_payments and shop.enabled_payment_types.size > 0 -%}
+                  <ul class="lp-payments" aria-label="Payment methods">
+                    {%- for type in shop.enabled_payment_types -%}
+                      <li>{{ type | payment_type_svg_tag }}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'review' -%}
+            {%- if block.settings.quote != blank -%}
+              <figure class="lp-review" {{ block.shopify_attributes }}>
+                <span class="lp-stars" aria-hidden="true"></span>
+                <blockquote class="lp-review__quote">{{ block.settings.quote }}</blockquote>
+                <figcaption class="lp-review__who">
+                  {%- if block.settings.photo != blank -%}
+                    {{ block.settings.photo | image_url: width: 96 | image_tag: alt: '', width: 40, height: 40, loading: 'lazy' }}
+                  {%- endif -%}
+                  <span><strong>{{ block.settings.name | escape }}</strong>{{ block.settings.detail | escape }}</span>
+                </figcaption>
+              </figure>
+            {%- endif -%}
+
+          {%- when 'accordion' -%}
+            <details class="lp-acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title | escape }}</summary>
+              <div class="lp-acc__body lp-text">{{ block.settings.content }}</div>
+            </details>
+
+          {%- when 'dosage' -%}
+            {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+            <details class="lp-acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title | escape }}</summary>
+              <div class="lp-acc__body">
+                <table class="lp-dose">
+                  <thead><tr><th scope="col">{{ block.settings.col_1 | escape }}</th><th scope="col">{{ block.settings.col_2 | escape }}</th></tr></thead>
+                  <tbody>
+                    {%- for row in rows -%}
+                      {%- assign cells = row | split: '|' -%}
+                      {%- if cells.size > 1 -%}
+                        <tr><td>{{ cells[0] | strip | escape }}</td><td>{{ cells[1] | strip | escape }}</td></tr>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+                <div class="lp-text">{{ block.settings.note }}</div>
+              </div>
+            </details>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar -%}
+  <div class="lp-sticky" data-lp-sticky="{{ root_id }}" aria-hidden="true">
+    <div class="lp-wrap lp-sticky__inner">
+      <div class="lp-sticky__img">
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', width: 48, height: 48, loading: 'lazy' }}{%- endif -%}
+      </div>
+      <div class="lp-sticky__text">
+        <div class="lp-sticky__title">{{ product.title | escape }}</div>
+        <div class="lp-sticky__price" data-lp-price="{{ root_id }}">{{ current_variant.price | money }}</div>
+      </div>
+      <button
+        type="submit"
+        form="{{ form_id }}"
+        class="lp-btn"
+        tabindex="-1"
+        data-lp-add="{{ root_id }}"
+        data-label="{{ section.settings.sticky_label | escape }}"
+        data-soldout="Sold out"
+        {% unless current_variant.available %}disabled{% endunless %}
+      ><span data-lp-add-label>{{ section.settings.sticky_label | escape }}</span></button>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lymph drops – product",
+  "tag": "div",
+  "class": "lp-section",
+  "settings": [
+    { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }
+    ] },
+    { "type": "range", "id": "default_tier", "label": "Bundle selected by default", "min": 1, "max": 4, "step": 1, "default": 2 },
+    { "type": "select", "id": "after_add", "label": "After adding to cart, go to", "default": "cart", "options": [
+      { "value": "cart", "label": "Cart page" }, { "value": "checkout", "label": "Checkout" }
+    ] },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Show add-to-cart bar when scrolling", "default": true },
+    { "type": "text", "id": "sticky_label", "label": "Bar button label", "default": "Add to cart" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "social_proof", "name": "Social proof line", "limit": 1, "settings": [
+      { "type": "image_picker", "id": "face_1", "label": "Customer photo 1" },
+      { "type": "image_picker", "id": "face_2", "label": "Customer photo 2" },
+      { "type": "image_picker", "id": "face_3", "label": "Customer photo 3" },
+      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Made for <strong>adult and senior dogs</strong>" }
+    ] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [
+      { "type": "text", "id": "tagline", "label": "Tagline" }
+    ] },
+    { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Shows your review app's rating once the product has reviews." },
+      { "type": "text", "id": "anchor", "label": "Link to", "default": "#reviews" }
+    ] },
+    { "type": "bullets", "name": "Benefit bullets", "settings": [
+      { "type": "textarea", "id": "lines", "label": "Bullets", "info": "One per line." }
+    ] },
+    { "type": "tiers", "name": "Bundle picker", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Each product variant becomes a bundle card. Name variants like \"2 Bottles\" to show a price each." },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your bundle" },
+      { "type": "text", "id": "note_1", "label": "Bundle 1 note" },
+      { "type": "text", "id": "badge_1", "label": "Bundle 1 badge" },
+      { "type": "text", "id": "note_2", "label": "Bundle 2 note" },
+      { "type": "text", "id": "badge_2", "label": "Bundle 2 badge" },
+      { "type": "text", "id": "note_3", "label": "Bundle 3 note" },
+      { "type": "text", "id": "badge_3", "label": "Bundle 3 badge" },
+      { "type": "text", "id": "note_4", "label": "Bundle 4 note" },
+      { "type": "text", "id": "badge_4", "label": "Bundle 4 badge" }
+    ] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [
+      { "type": "text", "id": "save_text", "label": "Saving label", "default": "Save [percent]", "info": "Use [percent] or [amount]." },
+      { "type": "checkbox", "id": "show_installments", "label": "Show Shop Pay Installments", "default": true }
+    ] },
+    { "type": "buy_buttons", "name": "Add to cart", "limit": 1, "settings": [
+      { "type": "text", "id": "label", "label": "Button label", "default": "Add to cart" },
+      { "type": "text", "id": "assure_1", "label": "Line under button", "default": "60-day money-back guarantee" },
+      { "type": "text", "id": "assure_2", "label": "Second line", "default": "One-time purchase. No subscription." },
+      { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true }
+    ] },
+    { "type": "review", "name": "Featured review", "settings": [
+      { "type": "paragraph", "content": "Use a real customer review. The card stays hidden until the review text is filled in." },
+      { "type": "richtext", "id": "quote", "label": "Review" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "detail", "label": "Detail", "info": "e.g. \", owner of Bella, 11-year-old Labrador\"" },
+      { "type": "image_picker", "id": "photo", "label": "Photo" }
+    ] },
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "What's inside" },
+      { "type": "richtext", "id": "content", "label": "Content" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] },
+    { "type": "dosage", "name": "Dosage table", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Dosage" },
+      { "type": "text", "id": "col_1", "label": "Column 1 heading", "default": "Dog's weight" },
+      { "type": "text", "id": "col_2", "label": "Column 2 heading", "default": "Daily amount" },
+      { "type": "textarea", "id": "rows", "label": "Rows", "info": "One row per line, columns split with |  e.g. Up to 10 kg | 1 dropper" },
+      { "type": "richtext", "id": "note", "label": "Note" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Lymph drops – product" }]
+}
+{% endschema %}

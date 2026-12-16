@@ -1,0 +1,705 @@
+{
+  "sections": {
+    "main": {
+      "type": "lp-product",
+      "settings": {
+        "tone": "cream",
+        "default_tier": 2,
+        "after_add": "cart",
+        "sticky_bar": true,
+        "sticky_label": "Add to cart"
+      },
+      "blocks": {
+        "social_proof_1": {
+          "type": "social_proof",
+          "settings": {
+            "text": "A daily herbal drop for <strong>adult and senior dogs</strong>"
+          }
+        },
+        "title_2": {
+          "type": "title",
+          "settings": {
+            "tagline": "Supports your dog's natural lymph flow, comfortable movement and everyday energy. Just add it to dinner."
+          }
+        },
+        "rating_3": {
+          "type": "rating",
+          "settings": {
+            "anchor": "#reviews"
+          }
+        },
+        "bullets_4": {
+          "type": "bullets",
+          "settings": {
+            "lines": "Made for adult and senior dogs who are starting to slow down\nSupports healthy lymph flow with six traditional herbs\nHelps support comfortable movement and everyday energy\nLiquid drops: add to wet or dry food once a day"
+          }
+        },
+        "tiers_5": {
+          "type": "tiers",
+          "settings": {
+            "heading": "Choose your bundle",
+            "note_1": "1-month supply",
+            "note_2": "2-month supply",
+            "badge_2": "Most popular",
+            "note_3": "3-month supply",
+            "badge_3": "Best value"
+          }
+        },
+        "price_6": {
+          "type": "price",
+          "settings": {
+            "save_text": "Save [percent]",
+            "show_installments": true
+          }
+        },
+        "buy_buttons_7": {
+          "type": "buy_buttons",
+          "settings": {
+            "label": "Add to cart",
+            "assure_1": "60-day money-back guarantee",
+            "assure_2": "One-time purchase. No subscription.",
+            "show_payments": true
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {}
+        },
+        "accordion_9": {
+          "type": "accordion",
+          "settings": {
+            "title": "What's inside",
+            "content": "<p>Six traditional herbs in a liquid base. Meet each one in <a href=\"#ingredients\">the ingredients section</a>. Always check the label on your bottle for the full ingredient list.</p>",
+            "open": false
+          }
+        },
+        "accordion_10": {
+          "type": "accordion",
+          "settings": {
+            "title": "How to use",
+            "content": "<p>Shake well. Once a day, add the amount for your dog's weight to their food, ideally at the same meal each day. Give it 6 to 8 weeks of daily use.</p>",
+            "open": false
+          }
+        },
+        "dosage_11": {
+          "type": "dosage",
+          "settings": {
+            "title": "Dosage",
+            "col_1": "Dog's weight",
+            "col_2": "Daily amount",
+            "rows": "Under 5 kg | ½ dropper (0.5 mL)\n5 to 12 kg | 1 dropper (1 mL)\n12 to 25 kg | 2 droppers (2 mL)\nOver 25 kg | 3 droppers (3 mL)",
+            "note": "<p>Starting out? Give half the amount for the first 3 days. Always follow the directions on your bottle's label.</p>",
+            "open": false
+          }
+        },
+        "accordion_12": {
+          "type": "accordion",
+          "settings": {
+            "title": "Safety",
+            "content": "<p>For dogs only. Talk to your vet before use if your dog is a puppy, pregnant, nursing, on medication or being treated for a health condition. Any new, fast-growing, hard or painful lump should always be checked by a vet.</p>",
+            "open": false
+          }
+        },
+        "accordion_13": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>See our <a href=\"/policies/shipping-policy\">shipping policy</a> and <a href=\"/policies/refund-policy\">refund policy</a>.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "social_proof_1",
+        "title_2",
+        "rating_3",
+        "bullets_4",
+        "tiers_5",
+        "price_6",
+        "buy_buttons_7",
+        "review_8",
+        "accordion_9",
+        "accordion_10",
+        "dosage_11",
+        "accordion_12",
+        "accordion_13"
+      ]
+    },
+    "photos": {
+      "type": "lp-photo-strip",
+      "settings": {
+        "heading": "Real dogs. Real routines.",
+        "text": "<p>Share your dog's dinner-time photo with us to be featured here.</p>",
+        "tone": "white",
+        "pad_top": 80,
+        "pad_bottom": 80
+      },
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_5": {
+          "type": "photo",
+          "settings": {}
+        },
+        "photo_6": {
+          "type": "photo",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_5",
+        "photo_6"
+      ]
+    },
+    "problem": {
+      "type": "lp-problem",
+      "settings": {
+        "heading": "Sound familiar?",
+        "text": "<p>You've noticed your dog changing, and you'd rather do something than just wait and see.</p>",
+        "footnote": "<p>As dogs get older and move less, their lymphatic system can slow down too. Daily support can help.</p>",
+        "image_right": false,
+        "tone": "cream",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "A soft lump you keep checking",
+            "text": "Your vet said to keep an eye on it, and you check it every week."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Slower on walks",
+            "text": "They lag behind on routes they used to lead."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Stiff after naps",
+            "text": "Getting up takes a little longer than it used to."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Less interest in play",
+            "text": "The zoomies come round less often."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ]
+    },
+    "mechanism": {
+      "type": "lp-mechanism",
+      "settings": {
+        "heading": "Meet your dog's clean-up crew",
+        "text": "<p>The lymphatic system carries fluid, waste and immune cells around your dog's body. Unlike blood, lymph has no heart to pump it. It moves when your dog moves.</p>",
+        "good_heading": "When lymph flows well",
+        "bad_heading": "When lymph slows down",
+        "cta_label": "Support their lymph flow",
+        "tone": "white",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Movement slows",
+            "text": "<p>With age, dogs walk less, sleep more and play less.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Lymph flow slows",
+            "text": "<p>Less movement means lymph moves more slowly through the body.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "You start to notice",
+            "text": "<p>Stiffness, lower energy and a dog that isn't quite themselves.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Daily support",
+            "text": "<p>A herbal drop with dinner, chosen to support healthy lymph flow.</p>"
+          }
+        },
+        "good_5": {
+          "type": "good",
+          "settings": {
+            "text": "Fluid keeps moving around the body"
+          }
+        },
+        "good_6": {
+          "type": "good",
+          "settings": {
+            "text": "Waste is carried away steadily"
+          }
+        },
+        "good_7": {
+          "type": "good",
+          "settings": {
+            "text": "Easier, more comfortable movement"
+          }
+        },
+        "good_8": {
+          "type": "good",
+          "settings": {
+            "text": "Energy for walks and play"
+          }
+        },
+        "bad_9": {
+          "type": "bad",
+          "settings": {
+            "text": "Fluid moves more slowly"
+          }
+        },
+        "bad_10": {
+          "type": "bad",
+          "settings": {
+            "text": "Waste is cleared less efficiently"
+          }
+        },
+        "bad_11": {
+          "type": "bad",
+          "settings": {
+            "text": "Stiffness, especially after rest"
+          }
+        },
+        "bad_12": {
+          "type": "bad",
+          "settings": {
+            "text": "Less get-up-and-go"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "good_5",
+        "good_6",
+        "good_7",
+        "good_8",
+        "bad_9",
+        "bad_10",
+        "bad_11",
+        "bad_12"
+      ]
+    },
+    "ingredients": {
+      "type": "lp-ingredients",
+      "settings": {
+        "heading": "Six herbs. One daily drop.",
+        "text": "<p>Herbs traditionally used in Western herbal medicine to support the lymphatic system.</p>",
+        "show_images": true,
+        "tone": "cream",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Flow",
+            "name": "Cleavers",
+            "latin": "Galium aparine",
+            "text": "<p>A traditional lymphatic herb, used for generations in spring tonics.</p>"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Lymph",
+            "name": "Red root",
+            "latin": "Ceanothus americanus",
+            "text": "<p>A North American root traditionally used to support the lymph nodes.</p>"
+          }
+        },
+        "ingredient_3": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Skin",
+            "name": "Calendula",
+            "latin": "Calendula officinalis",
+            "text": "<p>Golden marigold petals, traditionally used to support skin and lymph.</p>"
+          }
+        },
+        "ingredient_4": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Cleanse",
+            "name": "Dandelion",
+            "latin": "Taraxacum officinale",
+            "text": "<p>Leaf and root traditionally used to support healthy liver and kidney function.</p>"
+          }
+        },
+        "ingredient_5": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Tonic",
+            "name": "Burdock root",
+            "latin": "Arctium lappa",
+            "text": "<p>A traditional cleansing herb found in many herbal tonics.</p>"
+          }
+        },
+        "ingredient_6": {
+          "type": "ingredient",
+          "settings": {
+            "tag": "Immune",
+            "name": "Echinacea",
+            "latin": "Echinacea purpurea",
+            "text": "<p>Traditionally used to support a healthy immune response.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2",
+        "ingredient_3",
+        "ingredient_4",
+        "ingredient_5",
+        "ingredient_6"
+      ]
+    },
+    "stories": {
+      "type": "lp-stories",
+      "settings": {
+        "heading": "From dog parents like you",
+        "tone": "white",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "story_1": {
+          "type": "story",
+          "settings": {
+            "headline": "Add a real customer story here",
+            "text": "<p>Use a real review, with the customer's permission.</p>",
+            "name": "Customer name",
+            "detail": "Dog's name, age and breed"
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "settings": {
+            "headline": "Add a real customer story here",
+            "text": "<p>Use a real review, with the customer's permission.</p>",
+            "name": "Customer name",
+            "detail": "Dog's name, age and breed"
+          }
+        },
+        "story_3": {
+          "type": "story",
+          "settings": {
+            "headline": "Add a real customer story here",
+            "text": "<p>Use a real review, with the customer's permission.</p>",
+            "name": "Customer name",
+            "detail": "Dog's name, age and breed"
+          }
+        }
+      },
+      "block_order": [
+        "story_1",
+        "story_2",
+        "story_3"
+      ],
+      "disabled": true
+    },
+    "timeline": {
+      "type": "lp-steps",
+      "settings": {
+        "heading": "What to expect",
+        "text": "<p>Herbal support works with your dog's body over time. Here's what a typical routine looks like.</p>",
+        "cta_label": "Start their routine",
+        "note": "Every dog is different and results vary.",
+        "tone": "sage",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "Week 1",
+            "title": "Settling in",
+            "text": "<p>Start with half the amount for the first few days. Most dogs take it with dinner without noticing.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "Weeks 2 to 4",
+            "title": "Building the habit",
+            "text": "<p>Daily herbal support for lymph flow becomes part of dinner time.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "Month 2",
+            "title": "Taking stock",
+            "text": "<p>Check in on energy, movement and how keen your dog is for walks.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "Month 3 and on",
+            "title": "Keeping it going",
+            "text": "<p>Made to be an ongoing daily routine for adult and senior dogs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "howto": {
+      "type": "lp-steps",
+      "settings": {
+        "heading": "As easy as dinner time",
+        "cta_label": "Shop now",
+        "tone": "white",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Fill the dropper",
+            "text": "<p>Squeeze the bulb and draw up the amount for your dog's weight.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Drop onto food",
+            "text": "<p>Add it to wet or dry food. Most dogs don't notice it's there.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Once a day",
+            "text": "<p>The same meal each day keeps the routine easy to remember.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
+    },
+    "compare": {
+      "type": "lp-compare",
+      "settings": {
+        "heading": "Why owners choose daily support",
+        "col_us": "Mirevia Pet Drops",
+        "col_a": "Wait and see",
+        "col_b": "Chews & tablets",
+        "tone": "cream",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Made specifically for lymph support",
+            "has_us": true,
+            "has_a": false,
+            "has_b": false
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Easy to dose by your dog's weight",
+            "has_us": true,
+            "has_a": false,
+            "has_b": false
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Mixes into wet or dry food",
+            "has_us": true,
+            "has_a": false,
+            "has_b": true
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Something you can start today",
+            "has_us": true,
+            "has_a": false,
+            "has_b": true
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "feature": "60-day money-back guarantee",
+            "has_us": true,
+            "has_a": false,
+            "has_b": false
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "guarantee": {
+      "type": "lp-guarantee",
+      "settings": {
+        "seal_big": "60",
+        "seal_small": "Day guarantee",
+        "heading": "Try it for 60 days, risk-free",
+        "text": "<p>Give it a fair go. If you're not happy within 60 days, contact us for a full refund. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
+        "cta_label": "Try it risk-free",
+        "tone": "sage",
+        "pad_top": 88,
+        "pad_bottom": 88
+      }
+    },
+    "faq": {
+      "type": "lp-faq",
+      "settings": {
+        "heading": "Questions, answered",
+        "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
+        "tone": "white",
+        "pad_top": 96,
+        "pad_bottom": 96
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What are Mirevia Pet Lymph Support Drops?",
+            "answer": "<p>A liquid herbal supplement for dogs. You add it to their food once a day to support healthy lymph flow, comfortable movement and everyday energy.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it suitable for my dog?",
+            "answer": "<p>It's made for adult and senior dogs. If your dog is a puppy, pregnant, nursing, on medication or has a health condition, check with your vet first.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "My dog has a lump. Should I see a vet?",
+            "answer": "<p>Yes. A vet should check any new lump, and any lump that grows quickly, feels hard, changes or bothers your dog. These drops are a daily wellness supplement, not a treatment for lumps or any disease.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "How much do I give?",
+            "answer": "<p>It depends on your dog's weight. See the dosage table above, and always follow the directions on the label.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long until I notice anything?",
+            "answer": "<p>Herbal support works gradually, so give it 6 to 8 weeks of daily use. Every dog is different and results vary.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "My dog is a fussy eater. Will they take it?",
+            "answer": "<p>Most dogs don't notice it mixed into food. For very fussy dogs, try it on a small amount of a favourite food first.</p>"
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Is this a subscription?",
+            "answer": "<p>No. Every order is a one-time purchase.</p>"
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "What if it's not right for us?",
+            "answer": "<p>You're covered by our 60-day money-back guarantee. See our <a href=\"/policies/refund-policy\">refund policy</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "photos",
+    "problem",
+    "mechanism",
+    "ingredients",
+    "stories",
+    "timeline",
+    "howto",
+    "compare",
+    "guarantee",
+    "faq"
+  ]
+}

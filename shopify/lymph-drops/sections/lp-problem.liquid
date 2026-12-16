@@ -1,0 +1,51 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<section class="lp lp--{{ section.settings.tone }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap lp-split{% if section.settings.image_right %} lp-split--flip{% endif %}">
+    <div class="lp-media" style="--lp-ratio: 4 / 5;">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200' }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'lp-placeholder' }}
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ol class="lp-cards">
+          {%- for block in section.blocks -%}
+            <li class="lp-card" {{ block.shopify_attributes }}>
+              <span>
+                <span class="lp-card__title">{{ block.settings.title | escape }}</span>
+                {%- if block.settings.text != blank -%}<span class="lp-card__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+              </span>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+      {%- if section.settings.footnote != blank -%}<div class="lp-lede">{{ section.settings.footnote }}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lymph drops – problem",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Sound familiar?" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "richtext", "id": "footnote", "label": "Closing text" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }, { "value": "green", "label": "Green" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Numbered card", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "A sign you've noticed" },
+      { "type": "text", "id": "text", "label": "Text" } ] }
+  ],
+  "presets": [{ "name": "Lymph drops – problem", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

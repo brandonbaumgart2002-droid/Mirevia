@@ -1,0 +1,51 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<section class="lp lp--{{ section.settings.tone }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <div class="lp-stories">
+      {%- for block in section.blocks -%}
+        <article class="lp-story" {{ block.shopify_attributes }}>
+          <div class="lp-media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 45vw, 100vw', widths: '550, 800, 1100' }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'lp-placeholder' }}
+            {%- endif -%}
+          </div>
+          <div>
+            <span class="lp-stars" aria-hidden="true"></span>
+            <h3 class="lp-story__quote">{{ block.settings.headline | escape }}</h3>
+            <div class="lp-text">{{ block.settings.text }}</div>
+            <p class="lp-story__by"><strong>{{ block.settings.name | escape }}</strong>{% if block.settings.detail != blank %} · {{ block.settings.detail | escape }}{% endif %}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lymph drops – stories",
+  "settings": [
+    { "type": "paragraph", "content": "Only use real customer stories, with their permission." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From dog parents like you" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "white", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }, { "value": "green", "label": "Green" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "story", "name": "Story", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "headline", "label": "Headline" },
+      { "type": "richtext", "id": "text", "label": "Story" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "detail", "label": "Dog details", "info": "e.g. Bella, 11-year-old Labrador" } ] }
+  ],
+  "presets": [{ "name": "Lymph drops – stories", "blocks": [{ "type": "story" }] }]
+}
+{% endschema %}
