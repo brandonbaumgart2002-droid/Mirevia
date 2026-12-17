@@ -114,10 +114,10 @@
       "block_order": [
         "social_proof_1",
         "title_2",
-        "price_6",
         "rating_3",
         "bullets_4",
         "tiers_5",
+        "price_6",
         "buy_buttons_7",
         "review_8",
         "accordion_9",
