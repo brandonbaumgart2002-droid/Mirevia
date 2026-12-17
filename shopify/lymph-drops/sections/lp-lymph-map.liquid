@@ -1,0 +1,137 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+{%- comment -%}
+  Interactive lymph drainage map. Figure: Suami et al. 2013, PLoS ONE, CC BY 4.0 (keep the credit line).
+  The zone shapes are traced from that figure, so only use it with that image.
+{%- endcomment -%}
+<section class="lp lp--{{ section.settings.tone }} lp-map" id="lp-map-{{ section.id }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="lp-lede">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="lp-map__card">
+      <p class="lp-map__status" aria-live="polite"><span data-map-status>{{ section.settings.prompt | escape }}</span></p>
+      <svg class="lp-map__svg" viewBox="0 0 1305 769" role="img" aria-label="Diagram of a dog's body split into 10 lymph drainage zones">
+        {%- if section.settings.image != blank -%}
+          <image href="{{ section.settings.image | image_url: width: 1400 }}" x="0" y="0" width="1305" height="769" preserveAspectRatio="xMidYMid meet"></image>
+        {%- endif -%}
+        <path class="lp-map__zone" data-zone="1" d="M13 134 11 139 11 158 15 171 24 188 24 193 29 205 42 218 61 223 150 222 169 224 185 229 186 231 216 245 224 245 225 218 213 193 197 189 186 182 179 171 138 131 119 116 108 115 82 124 30 123 19 128Z"><title>Muzzle &amp; face</title></path>
+        <path class="lp-map__zone" data-zone="2" d="M125 97 116 108 116 117 136 132 178 173 184 183 195 190 205 193 213 193 213 166 204 143 201 125 195 110 190 82 151 81 150 84 134 90Z"><title>Forehead &amp; ears</title></path>
+        <path class="lp-map__zone" data-zone="3" d="M190 84 194 112 200 127 203 145 212 168 213 198 224 220 225 229 223 235 223 249 265 284 268 284 289 302 298 302 315 288 334 283 357 287 362 290 399 328 411 337 449 358 457 360 479 360 487 357 507 356 511 352 528 326 533 310 534 297 545 270 564 240 584 217 592 201 594 175 567 176 523 183 509 183 485 179 478 176 455 174 439 168 438 166 433 166 416 157 385 152 349 129 327 124 307 114 273 110 257 106 240 106 223 100 201 85Z"><title>Neck, shoulders &amp; upper back</title></path>
+        <path class="lp-map__zone" data-zone="4" d="M861 150 828 151 811 147 776 148 749 153 732 160 707 166 691 166 690 160 681 160 675 165 663 168 593 174 590 202 583 215 563 238 544 268 533 295 532 308 527 324 516 343 505 355 504 373 498 388 494 411 475 448 472 473 473 488 468 504 448 532 436 544 436 552 444 552 467 540 495 530 503 529 520 520 524 514 524 503 518 483 519 460 631 464 697 456 716 456 759 443 771 435 782 435 794 431 818 420 819 394 833 369 845 337 858 320 857 298 863 268 861 230 863 186Z"><title>Chest, ribs &amp; mid-back</title></path>
+        <path class="lp-map__zone" data-zone="5" d="M860 151 863 206 860 215 862 266 856 296 858 319 868 321 900 335 938 361 949 371 949 380 953 388 965 398 975 398 984 393 987 388 1001 386 1004 383 1011 381 1017 374 1025 369 1045 362 1051 357 1065 351 1089 346 1092 343 1101 326 1105 305 1112 288 1112 275 1110 269 1111 240 1101 240 1086 228 1035 205 1033 202 1016 192 980 177 971 175 958 166 927 160 914 155 899 155 884 151Z"><title>Lower back &amp; hips</title></path>
+        <path class="lp-map__zone" data-zone="6" d="M1111 240 1109 248 1109 271 1113 283 1128 286 1137 291 1168 290 1179 297 1183 297 1202 314 1205 322 1211 329 1211 335 1215 337 1217 352 1219 353 1224 376 1228 387 1230 388 1233 409 1238 421 1238 426 1241 428 1241 439 1247 457 1251 484 1254 489 1259 537 1258 565 1266 565 1268 559 1268 543 1263 475 1249 406 1243 385 1229 310 1220 293 1216 290 1215 273 1200 273 1190 265 1173 260 1142 244 1130 240Z"><title>Tail</title></path>
+        <path class="lp-map__zone" data-zone="7" d="M1112 283 1104 303 1100 324 1088 344 1087 378 1090 386 1104 401 1112 407 1121 407 1138 391 1139 388 1151 388 1151 374 1159 361 1159 349 1155 331 1141 306 1141 291 1130 285Z"><title>Back of the thigh</title></path>
+        <path class="lp-map__zone" data-zone="8" d="M1037 496 1029 496 1028 502 1024 507 1024 520 1030 531 1032 563 1051 580 1055 593 1059 596 1059 609 1054 624 1023 677 1009 691 993 701 991 709 986 715 973 720 971 723 971 732 981 732 983 735 991 739 1006 739 1012 735 1024 734 1047 715 1053 705 1057 683 1088 628 1100 628 1100 613 1124 575 1123 564 1118 559 1101 551 1071 531 1052 515Z"><title>Lower hind leg &amp; paw</title></path>
+        <path class="lp-map__zone" data-zone="9" d="M856 319 844 335 832 367 818 392 817 417 826 417 836 413 866 394 886 385 903 384 904 398 895 418 895 427 899 444 902 447 902 452 908 463 909 480 914 491 981 530 1002 545 1021 554 1025 558 1033 558 1031 529 1025 518 1024 511 1029 504 1031 493 1033 491 1034 471 1083 437 1098 429 1113 414 1113 405 1106 400 1090 382 1087 370 1089 346 1066 349 1053 354 1043 361 1019 370 1009 380 1002 382 999 385 985 387 982 392 975 395 970 400 954 386 950 378 950 369 940 360 907 337 892 329 867 319Z"><title>Belly, groin &amp; inner thigh</title></path>
+        <path class="lp-map__zone" data-zone="10" d="M505 356 485 356 477 359 459 359 445 355 401 327 364 289 359 286 342 283 326 283 313 287 297 300 297 308 305 313 327 335 328 347 333 347 335 349 338 358 338 383 342 395 366 436 404 477 404 489 399 498 381 515 379 521 339 550 283 587 270 602 258 624 255 649 245 681 222 715 222 722 219 727 203 742 204 755 215 755 218 752 240 752 247 750 261 737 266 729 277 728 286 717 287 691 285 687 285 674 290 657 307 656 310 653 313 635 318 631 325 618 335 607 350 600 358 593 368 590 374 585 403 572 414 563 427 557 449 534 464 515 469 506 473 492 473 467 476 450 492 421 497 406 499 390 505 375Z"><title>Throat, chest front &amp; front leg</title></path>
+        <path class="lp-map__outline" d="" aria-hidden="true"></path>
+      </svg>
+      <p class="lp-map__credit">Figure: Suami H, Yamashita S, Soto-Miranda MA, Chang DW. Lymphatic Territories (Lymphosomes) in a Canine. <em>PLoS ONE</em> 2013;8(7):e69222. <a href="https://doi.org/10.1371/journal.pone.0069222" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0069222</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Interactive zones added by Mirevia.</p>
+    </div>
+    <div class="lp-map__legend">
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="1" data-area="Muzzle &amp; face" data-node="Submandibular nodes, under the jaw" aria-pressed="false" style="--c: #6cc5c9;">
+        <span class="lp-map__num">1</span>
+        <span class="lp-map__txt"><strong>Muzzle &amp; face</strong><span>Submandibular nodes, under the jaw</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="2" data-area="Forehead &amp; ears" data-node="Parotid node, below the ear" aria-pressed="false" style="--c: #cfcf63;">
+        <span class="lp-map__num">2</span>
+        <span class="lp-map__txt"><strong>Forehead &amp; ears</strong><span>Parotid node, below the ear</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="3" data-area="Neck, shoulders &amp; upper back" data-node="Dorsal superficial cervical nodes, in front of the shoulder" aria-pressed="false" style="--c: #e8a18f;">
+        <span class="lp-map__num">3</span>
+        <span class="lp-map__txt"><strong>Neck, shoulders &amp; upper back</strong><span>Dorsal superficial cervical nodes, in front of the shoulder</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="4" data-area="Chest, ribs &amp; mid-back" data-node="Axillary nodes, in the armpit" aria-pressed="false" style="--c: #82c777;">
+        <span class="lp-map__num">4</span>
+        <span class="lp-map__txt"><strong>Chest, ribs &amp; mid-back</strong><span>Axillary nodes, in the armpit</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="5" data-area="Lower back &amp; hips" data-node="Medial iliac nodes, inside the pelvis" aria-pressed="false" style="--c: #7bbde0;">
+        <span class="lp-map__num">5</span>
+        <span class="lp-map__txt"><strong>Lower back &amp; hips</strong><span>Medial iliac nodes, inside the pelvis</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="6" data-area="Tail" data-node="Lateral sacral nodes, at the tail base" aria-pressed="false" style="--c: #8fd4b8;">
+        <span class="lp-map__num">6</span>
+        <span class="lp-map__txt"><strong>Tail</strong><span>Lateral sacral nodes, at the tail base</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="7" data-area="Back of the thigh" data-node="Hypogastric nodes, inside the pelvis" aria-pressed="false" style="--c: #d98bc9;">
+        <span class="lp-map__num">7</span>
+        <span class="lp-map__txt"><strong>Back of the thigh</strong><span>Hypogastric nodes, inside the pelvis</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="8" data-area="Lower hind leg &amp; paw" data-node="Popliteal node, behind the knee" aria-pressed="false" style="--c: #e8878a;">
+        <span class="lp-map__num">8</span>
+        <span class="lp-map__txt"><strong>Lower hind leg &amp; paw</strong><span>Popliteal node, behind the knee</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="9" data-area="Belly, groin &amp; inner thigh" data-node="Superficial inguinal nodes, in the groin" aria-pressed="false" style="--c: #ece07a;">
+        <span class="lp-map__num">9</span>
+        <span class="lp-map__txt"><strong>Belly, groin &amp; inner thigh</strong><span>Superficial inguinal nodes, in the groin</span></span>
+      </button>
+      <button type="button" class="lp-map__item disable-global-button-styling" data-zone-btn="10" data-area="Throat, chest front &amp; front leg" data-node="Ventral superficial cervical nodes, low on the neck" aria-pressed="false" style="--c: #c27bcd;">
+        <span class="lp-map__num">10</span>
+        <span class="lp-map__txt"><strong>Throat, chest front &amp; front leg</strong><span>Ventral superficial cervical nodes, low on the neck</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById('lp-map-{{ section.id }}');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var status = root.querySelector('[data-map-status]');
+  var prompt = status.textContent;
+  var zones = root.querySelectorAll('.lp-map__zone');
+  var btns = root.querySelectorAll('[data-zone-btn]');
+  var outline = root.querySelector('.lp-map__outline');
+  var locked = null;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function show(n) {
+    root.classList.toggle('is-active', !!n);
+    zones.forEach(function (z) { z.classList.toggle('is-on', z.getAttribute('data-zone') === n); });
+    btns.forEach(function (b) { var on = b.getAttribute('data-zone-btn') === n; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    status.textContent = '';
+    if (!n) { status.textContent = prompt; outline.setAttribute('d', ''); return; }
+    var b = root.querySelector('[data-zone-btn="' + n + '"]');
+    var z = root.querySelector('.lp-map__zone[data-zone="' + n + '"]');
+    outline.setAttribute('d', z ? z.getAttribute('d') : '');
+    var num = el('span', 'lp-map__num', n); num.style.setProperty('--c', b.style.getPropertyValue('--c'));
+    status.appendChild(num);
+    status.appendChild(el('strong', 'lp-map__area', b.getAttribute('data-area')));
+    status.appendChild(el('span', 'lp-map__arrow', '\u2192'));
+    status.appendChild(el('span', 'lp-map__node', b.getAttribute('data-node')));
+  }
+  function toggle(n) { locked = locked === n ? null : n; show(locked); }
+  zones.forEach(function (z) {
+    var n = z.getAttribute('data-zone');
+    z.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') show(n); });
+    z.addEventListener('click', function () { toggle(n); });
+  });
+  root.querySelector('.lp-map__svg').addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') show(locked); });
+  btns.forEach(function (b) {
+    var n = b.getAttribute('data-zone-btn');
+    b.addEventListener('mouseenter', function () { show(n); });
+    b.addEventListener('mouseleave', function () { show(locked); });
+    b.addEventListener('focus', function () { show(n); });
+    b.addEventListener('blur', function () { show(locked); });
+    b.addEventListener('click', function () { toggle(n); });
+  });
+})();
+</script>
+{% schema %}
+{
+  "name": "Lymph drops – drain map",
+  "class": "lp-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Figure", "info": "Use the Suami et al. 2013 lymphosome figure. The zones are traced from it." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your dog drains lymph through 10 zones. Here's the map." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Researchers traced how lymph from a dog's skin flows to 10 groups of lymph nodes. Hover or tap a zone to see where it drains." },
+    { "type": "text", "id": "prompt", "label": "Prompt above the figure", "default": "Hover or tap a zone to explore" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }
+    ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+  ],
+  "presets": [{ "name": "Lymph drops – drain map" }]
+}
+{% endschema %}
