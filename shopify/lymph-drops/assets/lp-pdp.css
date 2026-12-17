@@ -316,3 +316,21 @@
 .lp .lp-h1.lp-title__name { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
 .lp p.lp-title__sub { margin: 6px 0 0; font-family: var(--lp-font-display) !important; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--lp-heading); text-wrap: balance; }
 .lp-title__sub + .lp-title__tagline { margin-top: 12px; }
+/* Mobile first frame: compact buy box so the price shows without scrolling */
+.lp-product .lp-title__sub + .lp-pricebar, .lp-product [id^="lp-installments-"] { margin-top: 0; }
+@media (max-width: 749px) {
+  .lp.lp-product { padding-top: 10px; }
+  .lp-product .lp-product__grid { gap: 14px; }
+  .lp-product .lp-gallery__slide { aspect-ratio: 5 / 4; }
+  .lp-product .lp-gallery__thumbs { gap: 8px; margin-top: 8px; }
+  .lp-product .lp-gallery__thumb { flex-basis: 50px; height: 50px; border-radius: 10px; }
+  .lp-product .lp-buy { gap: 10px; }
+  .lp-product .lp-proof__faces span { width: 26px; height: 26px; margin-left: -8px; }
+  .lp .lp-h1.lp-title__name { font-size: 17px; line-height: 1.25; }
+  .lp p.lp-title__sub { margin-top: 2px; font-size: 22px; line-height: 1.18; }
+  .lp-product .lp-pricebar { gap: 8px; }
+  .lp-product .lp-pricebar__now { font-size: 22px; }
+}
+.lp p.lp-title__sub { color: var(--lp-heading) !important; font-weight: 600 !important; margin-bottom: 0; }
+.lp-product .lp-pricebar { margin: 0; }
+.lp-product [id^="lp-installments-"] { margin: 0; font-size: 13px; line-height: 1.4; color: var(--lp-muted); }

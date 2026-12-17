@@ -21,8 +21,7 @@
         "title_2": {
           "type": "title",
           "settings": {
-            "subheading": "The daily support your dog's lymphatic system has been missing.",
-            "tagline": "The vet said keep an eye on it. Here's something you can do every day: a few drops on dinner to support the lymph flow that slows down as he does."
+            "subheading": "“Just keep an eye on it” doesn't have to mean doing nothing."
           }
         },
         "rating_3": {
@@ -34,7 +33,7 @@
         "bullets_4": {
           "type": "bullets",
           "settings": {
-            "lines": "Made for adult and senior dogs who are starting to slow down\nSupports healthy lymph flow with six traditional herbs\nHelps support comfortable movement and everyday energy\nLiquid drops: add to wet or dry food once a day"
+            "lines": "Supports healthy lymph flow, which slows with age\nA gentle daily step alongside your vet. No anaesthetic\nSix traditional herbs, a few drops on dinner\nSupports comfortable movement and energy"
           }
         },
         "tiers_5": {
@@ -115,10 +114,10 @@
       "block_order": [
         "social_proof_1",
         "title_2",
+        "price_6",
         "rating_3",
         "bullets_4",
         "tiers_5",
-        "price_6",
         "buy_buttons_7",
         "review_8",
         "accordion_9",
