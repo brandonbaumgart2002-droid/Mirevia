@@ -106,7 +106,10 @@
 
           {%- when 'title' -%}
             <div {{ block.shopify_attributes }}>
-              <h1 class="lp-h1">{{ product.title | escape }}</h1>
+              <h1 class="lp-h1 lp-title__name">{{ product.title | escape }}</h1>
+              {%- if block.settings.subheading != blank -%}
+                <p class="lp-title__sub">{{ block.settings.subheading | escape }}</p>
+              {%- endif -%}
               {%- if block.settings.tagline != blank -%}
                 <p class="lp-title__tagline">{{ block.settings.tagline | escape }}</p>
               {%- endif -%}
@@ -335,7 +338,8 @@
       { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Made for <strong>adult and senior dogs</strong>" }
     ] },
     { "type": "title", "name": "Title", "limit": 1, "settings": [
-      { "type": "text", "id": "tagline", "label": "Tagline" }
+      { "type": "text", "id": "subheading", "label": "Subheading", "info": "Large line under the product name. Speak straight to the dog owner." },
+      { "type": "text", "id": "tagline", "label": "Supporting line", "info": "Optional small text under the subheading." }
     ] },
     { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
       { "type": "paragraph", "content": "Shows your review app's rating once the product has reviews." },

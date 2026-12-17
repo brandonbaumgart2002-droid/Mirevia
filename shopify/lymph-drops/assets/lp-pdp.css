@@ -312,3 +312,7 @@
 /* Theme guard: keep the page's heading colours and Poppins body text */
 .lp .lp-h1, .lp .lp-h2, .lp .lp-h3, .lp .lp-story__quote { color: var(--lp-heading) !important; }
 .lp p, .lp li, .lp .lp-text, .lp .lp-lede, .lp td, .lp th, .lp figcaption, .lp summary, .lp label, .lp-sticky { font-family: var(--lp-font-body) !important; }
+/* Title: smaller product name, big subheading that speaks to the owner */
+.lp .lp-h1.lp-title__name { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
+.lp p.lp-title__sub { margin: 6px 0 0; font-family: var(--lp-font-display) !important; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; color: var(--lp-heading); text-wrap: balance; }
+.lp-title__sub + .lp-title__tagline { margin-top: 12px; }
