@@ -334,3 +334,23 @@
 .lp p.lp-title__sub { color: var(--lp-heading) !important; font-weight: 600 !important; margin-bottom: 0; }
 .lp-product .lp-pricebar { margin: 0; }
 .lp-product [id^="lp-installments-"] { margin: 0; font-size: 13px; line-height: 1.4; color: var(--lp-muted); }
+/* Social-style comment cards */
+.lp-buy .lp-comment { margin-top: 6px; }
+.lp-comment { margin: 0; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; }
+.lp-comment__avatar { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #dfe9dd; display: grid; place-items: center; color: var(--lp-heading); font-weight: 600; font-size: 22px; }
+.lp-comment__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lp-comment__bubble { position: relative; background: #fff; border-radius: 22px; padding: 14px 20px 20px; box-shadow: 0 1px 2px rgba(30, 43, 39, 0.06); }
+.lp--white .lp-comment__bubble { background: #f0f2f5; box-shadow: none; }
+.lp .lp-comment__name { display: block; margin: 0 0 4px; font-weight: 700; font-size: 16px; color: var(--lp-heading); }
+.lp .lp-comment__text { margin: 0; padding: 0; border: 0; font-style: normal; quotes: none; font-size: 16px; line-height: 1.55; color: var(--lp-ink); font-family: var(--lp-font-body) !important; }
+.lp-comment__text::before, .lp-comment__text::after { content: none; }
+.lp-comment__reacts { position: absolute; right: 14px; bottom: -14px; display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+.lp-comment__reacts svg { width: 22px; height: 22px; display: block; }
+.lp-comment__reacts svg + svg { margin-left: -4px; }
+.lp .lp-comment__actions { margin: 8px 0 0 18px; font-size: 14px; font-weight: 600; color: #65676b; }
+@media (max-width: 749px) {
+  .lp-comment { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+  .lp-comment__avatar { width: 44px; height: 44px; font-size: 18px; }
+  .lp-comment__bubble { padding: 12px 16px 18px; border-radius: 18px; }
+  .lp .lp-comment__text { font-size: 15px; }
+}
