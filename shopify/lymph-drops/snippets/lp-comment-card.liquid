@@ -1,0 +1,28 @@
+{%- comment -%}
+  Social-style comment card. Only use real comments, shown with the commenter's permission.
+  Stays hidden until it has both a name and a comment.
+{%- endcomment -%}
+{%- if block.settings.name != blank and block.settings.text != blank -%}
+  <figure class="lp-comment" {{ block.shopify_attributes }}>
+    <div class="lp-comment__avatar" aria-hidden="true">
+      {%- if block.settings.photo != blank -%}
+        {{ block.settings.photo | image_url: width: 160 | image_tag: alt: '', width: 56, height: 56, loading: 'lazy' }}
+      {%- else -%}
+        <span>{{ block.settings.name | slice: 0 | upcase }}</span>
+      {%- endif -%}
+    </div>
+    <div class="lp-comment__main">
+      <div class="lp-comment__bubble">
+        <figcaption class="lp-comment__name">{{ block.settings.name | escape }}</figcaption>
+        <blockquote class="lp-comment__text">{{ block.settings.text | escape | newline_to_br }}</blockquote>
+        {%- if block.settings.show_reactions -%}
+          <span class="lp-comment__reacts" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path fill="#fff" d="M7 11h2v7H7zM10.5 18v-7l2.6-4.3c.5-.8 1.8-.5 1.8.5V10h2.8c.8 0 1.4.8 1.2 1.6l-1.2 5.2c-.2.7-.8 1.2-1.5 1.2z"/></svg>
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f33e58"/><path fill="#fff" d="M12 18s-5.5-3.4-5.5-7.2A2.9 2.9 0 0 1 12 9.2a2.9 2.9 0 0 1 5.5 1.6C17.5 14.6 12 18 12 18z"/></svg>
+          </span>
+        {%- endif -%}
+      </div>
+      <p class="lp-comment__actions" aria-hidden="true">Like · Reply</p>
+    </div>
+  </figure>
+{%- endif -%}
