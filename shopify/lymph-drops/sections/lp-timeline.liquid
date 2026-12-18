@@ -5,7 +5,7 @@
       {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
-    <ol class="lp-tl" style="--n: {{ section.blocks.size }};">
+    <ol class="lp-tl" id="lp-tl-{{ section.id }}" style="--n: {{ section.blocks.size }};">
       {%- for block in section.blocks -%}
         {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
         <li class="lp-tl__item" {{ block.shopify_attributes }}>
@@ -28,6 +28,37 @@
     {%- endif -%}
   </div>
 </section>
+<script>
+(function () {
+  var ol = document.getElementById('lp-tl-{{ section.id }}');
+  if (!ol || ol.dataset.ready) return;
+  ol.dataset.ready = '1';
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = Array.prototype.slice.call(ol.querySelectorAll('.lp-tl__item'));
+  var n = items.length;
+  if (n < 2) return;
+  ol.classList.add('lp-tl--anim');
+  function light(i) {
+    items.forEach(function (it, j) { it.classList.toggle('is-lit', j <= i); it.classList.toggle('is-done', j < i); });
+    ol.style.setProperty('--p', i / (n - 1));
+  }
+  function cycle() {
+    var c = 0;
+    function step() { items.forEach(function (it, j) { it.classList.toggle('is-current', j === c); }); c = (c + 1) % n; }
+    step();
+    setInterval(step, 2200);
+  }
+  function run() {
+    var i = 0;
+    light(0);
+    var t = setInterval(function () { i++; if (i < n) { light(i); } else { clearInterval(t); cycle(); } }, 750);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); run(); } });
+  }, { threshold: 0.35 });
+  io.observe(ol);
+})();
+</script>
 {% schema %}
 {
   "name": "Lymph drops – timeline",
