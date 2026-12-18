@@ -1,0 +1,54 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<section class="lp lp--{{ section.settings.tone }} lp-tl-section" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+    <ol class="lp-tl" style="--n: {{ section.blocks.size }};">
+      {%- for block in section.blocks -%}
+        {%- assign points = block.settings.points | newline_to_br | split: '<br />' -%}
+        <li class="lp-tl__item" {{ block.shopify_attributes }}>
+          <span class="lp-tl__dot" aria-hidden="true">{{ forloop.index }}</span>
+          <div class="lp-tl__card">
+            {%- if block.settings.label != blank -%}<span class="lp-tl__when">{{ block.settings.label | escape }}</span>{%- endif -%}
+            <h3 class="lp-tl__title">{{ block.settings.title | escape }}</h3>
+            <ul class="lp-tl__points">
+              {%- for p in points -%}{%- assign clean = p | strip -%}{%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}{%- endfor -%}
+            </ul>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.cta_label != blank or section.settings.note != blank -%}
+      <div class="lp-cta">
+        {%- if section.settings.cta_label != blank -%}<a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+        {%- if section.settings.note != blank -%}<p class="lp-small">{{ section.settings.note | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lymph drops – timeline",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What to watch for" },
+    { "type": "richtext", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll back to the buy box." },
+    { "type": "text", "id": "note", "label": "Small print under button" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "sage", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    { "type": "stage", "name": "Stage", "settings": [
+      { "type": "text", "id": "label", "label": "When", "default": "Week 1" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Stage" },
+      { "type": "textarea", "id": "points", "label": "Points", "info": "One short point per line. Two or three reads best." } ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Lymph drops – timeline", "blocks": [{ "type": "stage" }, { "type": "stage" }, { "type": "stage" }, { "type": "stage" }] }]
+}
+{% endschema %}
