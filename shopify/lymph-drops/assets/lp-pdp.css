@@ -481,3 +481,10 @@
   .lp .lp-table__img { width: 52px; height: 52px; border-radius: 10px; }
   .lp .lp-table__prod { gap: 6px; }
 }
+/* Title + smaller subheading */
+.lp .lp-h1.lp-title__name { font-size: clamp(30px, 2.9vw, 40px) !important; line-height: 1.1; letter-spacing: -0.02em; }
+.lp p.lp-title__sub { margin: 10px 0 0; font-family: var(--lp-font-body) !important; font-size: 17px; line-height: 1.5; font-weight: 400 !important; letter-spacing: 0; color: #4b5753 !important; text-wrap: pretty; }
+@media (max-width: 749px) {
+  .lp .lp-h1.lp-title__name { font-size: 29px !important; }
+  .lp p.lp-title__sub { margin-top: 8px; font-size: 15.5px; }
+}
