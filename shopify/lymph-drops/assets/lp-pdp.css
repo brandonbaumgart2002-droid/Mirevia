@@ -321,7 +321,7 @@
 @media (max-width: 749px) {
   .lp.lp-product { padding-top: 10px; }
   .lp-product .lp-product__grid { gap: 14px; }
-  .lp-product .lp-gallery__slide { aspect-ratio: 5 / 4; }
+  .lp-product .lp-gallery__slide { aspect-ratio: 1 / 1; }
   .lp-product .lp-gallery__thumbs { gap: 8px; margin-top: 8px; }
   .lp-product .lp-gallery__thumb { flex-basis: 50px; height: 50px; border-radius: 10px; }
   .lp-product .lp-buy { gap: 10px; }
