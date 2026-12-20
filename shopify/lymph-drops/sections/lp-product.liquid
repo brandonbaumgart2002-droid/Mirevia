@@ -150,6 +150,7 @@
                 if gift_3 != blank
                   assign g3v = gift_3.selected_or_first_available_variant
                 endif
+                assign single_price = product.variants.first.price
                 assign cur_index = 1
                 for variant in product.variants limit: 4
                   if variant.id == current_variant.id
@@ -176,6 +177,11 @@
                       endif
                       assign days = count | times: 30
                       assign was = variant.compare_at_price | default: 0
+                      assign was_label = 'Was '
+                      if was <= variant.price and count > 1
+                        assign was = single_price | times: count
+                        assign was_label = count | append: ' single bottles cost '
+                      endif
                       assign save_pct = 0
                       if was > variant.price
                         assign save_pct = was | minus: variant.price | times: 100.0 | divided_by: was | round
@@ -221,7 +227,7 @@
                       <span class="lp-tier__price">
                         <span class="lp-tier__now">{{ variant.price | money }}</span>
                         {%- if save_pct > 0 -%}
-                          <s class="lp-tier__was"><span class="lp-visually-hidden">Was </span>{{ was | money }}</s>
+                          <s class="lp-tier__was"><span class="lp-visually-hidden">{{ was_label }}</span>{{ was | money }}</s>
                         {%- endif -%}
                       </span>
                     </label>
