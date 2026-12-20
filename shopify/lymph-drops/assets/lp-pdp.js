@@ -49,9 +49,24 @@
       window.history.replaceState({}, '', url.toString());
     };
 
+    const checkedTier = () => root.querySelector('[data-lp-tier]:checked');
+    const syncGifts = () => {
+      const t = checkedTier();
+      const idx = t ? Number(t.dataset.tierIndex) || 1 : 1;
+      root.querySelectorAll('[data-lp-gift-min]').forEach((g) => {
+        const min = Number(g.dataset.lpGiftMin) || 1;
+        const locked = min > idx;
+        g.classList.toggle('is-locked', locked);
+        const s = g.querySelector('.lp-gift__status');
+        if (s) s.textContent = locked ? `Unlocks with bundle ${min}` : 'Included free';
+      });
+    };
+    syncGifts();
+
     root.querySelectorAll('[data-lp-tier]').forEach((input) => {
       input.addEventListener('change', () => {
         update(variants.find((v) => String(v.id) === input.value));
+        syncGifts();
       });
     });
 
@@ -86,11 +101,18 @@
         addButtons.forEach((b) => { b.disabled = true; b.setAttribute('aria-busy', 'true'); });
         try {
           const root_url = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
-          const res = await fetch(`${root_url}cart/add.js`, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: new FormData(form),
-          });
+          const fd = new FormData(form);
+          const tier = checkedTier();
+          const gifts = tier && tier.dataset.gifts ? tier.dataset.gifts.split(',').filter(Boolean) : [];
+          const headers = { Accept: 'application/json' };
+          let body = fd;
+          if (gifts.length) {
+            const items = [{ id: Number(fd.get('id')), quantity: Number(fd.get('quantity')) || 1 }];
+            gifts.forEach((g) => items.push({ id: Number(g), quantity: 1, properties: { _gift: 'Free bundle gift' } }));
+            body = JSON.stringify({ items });
+            headers['Content-Type'] = 'application/json';
+          }
+          const res = await fetch(`${root_url}cart/add.js`, { method: 'POST', headers, body });
           const json = await res.json();
           if (!res.ok) throw new Error(json.description || json.message || 'Could not add to cart.');
           document.dispatchEvent(new CustomEvent('lp:added', { detail: json }));

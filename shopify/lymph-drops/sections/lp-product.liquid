@@ -139,50 +139,132 @@
 
           {%- when 'tiers' -%}
             {%- if product.has_only_default_variant == false -%}
-              <fieldset class="lp-tiers" {{ block.shopify_attributes }}>
-                <legend class="lp-tiers__legend">{{ block.settings.heading | escape }}</legend>
-                {%- for variant in product.variants limit: 4 -%}
-                  {%- liquid
-                    assign n = forloop.index
-                    assign note_key = 'note_' | append: n
-                    assign badge_key = 'badge_' | append: n
-                    assign count = variant.title | split: ' ' | first | plus: 0
-                    assign input_id = 'lp-tier-' | append: section.id | append: '-' | append: n
-                  -%}
-                  <input
-                    class="lp-tier__input"
-                    type="radio"
-                    id="{{ input_id }}"
-                    name="lp-tier-{{ section.id }}"
-                    value="{{ variant.id }}"
-                    data-lp-tier
-                    {% if variant.id == current_variant.id %}checked{% endif %}
-                    {% unless variant.available %}disabled{% endunless %}
-                  >
-                  <label class="lp-tier" for="{{ input_id }}">
-                    {%- if block.settings[badge_key] != blank -%}
-                      <span class="lp-tier__badge">{{ block.settings[badge_key] | escape }}</span>
-                    {%- endif -%}
-                    <span class="lp-tier__dot" aria-hidden="true"></span>
-                    <span>
-                      <span class="lp-tier__name">{{ variant.title | escape }}</span>
-                      {%- if block.settings[note_key] != blank -%}
-                        <span class="lp-tier__note">{{ block.settings[note_key] | escape }}</span>
+              {%- liquid
+                assign gift_2 = block.settings.gift_2
+                assign gift_3 = block.settings.gift_3
+                assign g2v = blank
+                assign g3v = blank
+                if gift_2 != blank
+                  assign g2v = gift_2.selected_or_first_available_variant
+                endif
+                if gift_3 != blank
+                  assign g3v = gift_3.selected_or_first_available_variant
+                endif
+                assign cur_index = 1
+                for variant in product.variants limit: 4
+                  if variant.id == current_variant.id
+                    assign cur_index = forloop.index
+                  endif
+                endfor
+              -%}
+              <div class="lp-tiers-wrap" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <p class="lp-tiers__rule" aria-hidden="true"><span>{{ block.settings.heading | escape }}</span></p>
+                {%- endif -%}
+                <fieldset class="lp-tiers lp-tiers--v2" data-lp-tiers>
+                  <legend class="lp-visually-hidden">{{ block.settings.heading | default: 'Choose your bundle' | escape }}</legend>
+                  {%- for variant in product.variants limit: 4 -%}
+                    {%- liquid
+                      assign n = forloop.index
+                      assign note_key = 'note_' | append: n
+                      assign badge_key = 'badge_' | append: n
+                      assign img_key = 'img_' | append: n
+                      assign tier_img = block.settings[img_key]
+                      assign count = variant.title | split: ' ' | first | plus: 0
+                      if count < 1
+                        assign count = n
+                      endif
+                      assign days = count | times: 30
+                      assign was = variant.compare_at_price | default: 0
+                      assign save_pct = 0
+                      if was > variant.price
+                        assign save_pct = was | minus: variant.price | times: 100.0 | divided_by: was | round
+                      endif
+                      assign gifts = ''
+                      if n >= 2 and g2v != blank and g2v.available
+                        assign gifts = g2v.id | append: ''
+                      endif
+                      if n >= 3 and g3v != blank and g3v.available
+                        if gifts != ''
+                          assign gifts = gifts | append: ','
+                        endif
+                        assign gifts = gifts | append: g3v.id
+                      endif
+                      assign input_id = 'lp-tier-' | append: section.id | append: '-' | append: n
+                    -%}
+                    <input
+                      class="lp-tier__input"
+                      type="radio"
+                      id="{{ input_id }}"
+                      name="lp-tier-{{ section.id }}"
+                      value="{{ variant.id }}"
+                      data-lp-tier
+                      data-tier-index="{{ n }}"
+                      data-gifts="{{ gifts }}"
+                      {% if variant.id == current_variant.id %}checked{% endif %}
+                      {% unless variant.available %}disabled{% endunless %}
+                    >
+                    <label class="lp-tier lp-tier--v2{% if block.settings[badge_key] != blank %} has-badge{% endif %}" for="{{ input_id }}">
+                      {%- if block.settings[badge_key] != blank -%}
+                        <span class="lp-tier__badge{% if forloop.last and forloop.length > 2 %} lp-tier__badge--value{% endif %}">{{ block.settings[badge_key] | escape }}</span>
                       {%- endif -%}
-                      {%- unless variant.available -%}<span class="lp-tier__note">Sold out</span>{%- endunless -%}
-                    </span>
-                    <span class="lp-tier__price">
-                      <span class="lp-tier__now">{{ variant.price | money }}</span>
-                      {%- if variant.compare_at_price > variant.price -%}
-                        <span class="lp-tier__was"><span class="lp-visually-hidden">Was </span>{{ variant.compare_at_price | money }}</span>
+                      <span class="lp-tier__thumb" aria-hidden="true">
+                        {%- if tier_img != blank -%}{{ tier_img | image_url: width: 180 | image_tag: alt: '', class: 'lp-tier__img', width: 90, height: 90, loading: 'lazy' }}{%- endif -%}
+                      </span>
+                      <span class="lp-tier__mid">
+                        <span class="lp-tier__name">{{ variant.title | escape }}{%- if save_pct > 0 %} <span class="lp-tier__save">Save {{ save_pct }}%</span>{%- endif -%}</span>
+                        <span class="lp-tier__note">
+                          {%- if block.settings[note_key] != blank -%}{{ block.settings[note_key] | escape }}{%- else -%}{{ days }}-day supply · {{ variant.price | divided_by: days | money }}/day{%- endif -%}
+                        </span>
+                        {%- unless variant.available -%}<span class="lp-tier__note">Sold out</span>{%- endunless -%}
+                      </span>
+                      <span class="lp-tier__price">
+                        <span class="lp-tier__now">{{ variant.price | money }}</span>
+                        {%- if save_pct > 0 -%}
+                          <s class="lp-tier__was"><span class="lp-visually-hidden">Was </span>{{ was | money }}</s>
+                        {%- endif -%}
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </fieldset>
+
+                {%- if block.settings.ship_label != blank or g2v != blank or g3v != blank -%}
+                  <div class="lp-gifts" data-lp-gifts>
+                    {%- if block.settings.gifts_heading != blank -%}<p class="lp-gifts__head">{{ block.settings.gifts_heading | escape }}</p>{%- endif -%}
+                    <ul class="lp-gifts__row" role="list">
+                      {%- if block.settings.ship_label != blank -%}
+                        <li class="lp-gift" data-lp-gift-min="1">
+                          <span class="lp-gift__tag">Free</span>
+                          <span class="lp-gift__pic lp-gift__pic--icon"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h24v20H4z"/><path d="M28 19h8l6 7v6H28z"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="35" cy="35" r="4" fill="#fff"/></svg></span>
+                          <span class="lp-gift__name">{{ block.settings.ship_label | escape }}</span>
+                        </li>
                       {%- endif -%}
-                      {%- if count > 1 -%}
-                        <span class="lp-tier__each">{{ variant.price | divided_by: count | money }} each</span>
-                      {%- endif -%}
-                    </span>
-                  </label>
-                {%- endfor -%}
-              </fieldset>
+                      {%- for gp in (2..3) -%}
+                        {%- liquid
+                          if gp == 2
+                            assign g = gift_2
+                            assign gv = g2v
+                          else
+                            assign g = gift_3
+                            assign gv = g3v
+                          endif
+                        -%}
+                        {%- if g != blank -%}
+                          <li class="lp-gift{% if cur_index < gp %} is-locked{% endif %}" data-lp-gift-min="{{ gp }}">
+                            <span class="lp-gift__tag">Free{% if gv.price > 0 %} <s>{{ gv.price | money }}</s>{% endif %}</span>
+                            <span class="lp-gift__pic">
+                              {%- if g.featured_image -%}{{ g.featured_image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', class: 'lp-gift__img', width: 120, height: 120 }}{%- endif -%}
+                              <span class="lp-gift__lock" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>
+                            </span>
+                            <span class="lp-gift__name">{{ g.title | escape }}</span>
+                            <span class="lp-visually-hidden lp-gift__status">{% if cur_index < gp %}Unlocks with bundle {{ gp }}{% else %}Included free{% endif %}</span>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              </div>
             {%- endif -%}
 
           {%- when 'price' -%}
@@ -349,16 +431,26 @@
       { "type": "textarea", "id": "lines", "label": "Bullets", "info": "One per line." }
     ] },
     { "type": "tiers", "name": "Bundle picker", "limit": 1, "settings": [
-      { "type": "paragraph", "content": "Each product variant becomes a bundle card. Name variants like \"2 Bottles\" to show a price each." },
+      { "type": "paragraph", "content": "Each product variant becomes a bundle card. Name variants like \"2 Bottles\" so the card can show the days of supply and price per day." },
       { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your bundle" },
-      { "type": "text", "id": "note_1", "label": "Bundle 1 note" },
+      { "type": "image_picker", "id": "img_1", "label": "Bundle 1 image" },
+      { "type": "text", "id": "note_1", "label": "Bundle 1 note", "info": "Leave blank to show days of supply and price per day." },
       { "type": "text", "id": "badge_1", "label": "Bundle 1 badge" },
+      { "type": "image_picker", "id": "img_2", "label": "Bundle 2 image" },
       { "type": "text", "id": "note_2", "label": "Bundle 2 note" },
       { "type": "text", "id": "badge_2", "label": "Bundle 2 badge" },
+      { "type": "image_picker", "id": "img_3", "label": "Bundle 3 image" },
       { "type": "text", "id": "note_3", "label": "Bundle 3 note" },
       { "type": "text", "id": "badge_3", "label": "Bundle 3 badge" },
+      { "type": "image_picker", "id": "img_4", "label": "Bundle 4 image" },
       { "type": "text", "id": "note_4", "label": "Bundle 4 note" },
-      { "type": "text", "id": "badge_4", "label": "Bundle 4 badge" }
+      { "type": "text", "id": "badge_4", "label": "Bundle 4 badge" },
+      { "type": "header", "content": "Free gifts" },
+      { "type": "paragraph", "content": "Gifts are added to the cart with the bundle. Make them free with an automatic Buy X Get Y discount on each bundle variant." },
+      { "type": "text", "id": "gifts_heading", "label": "Gifts heading", "default": "Unlock free gifts with bundles" },
+      { "type": "text", "id": "ship_label", "label": "Free shipping tile", "default": "Free shipping", "info": "Shown unlocked on every bundle. Leave blank to hide." },
+      { "type": "product", "id": "gift_2", "label": "Gift unlocked from bundle 2" },
+      { "type": "product", "id": "gift_3", "label": "Gift unlocked from bundle 3" }
     ] },
     { "type": "price", "name": "Price", "limit": 1, "settings": [
       { "type": "text", "id": "save_text", "label": "Saving label", "default": "Save [percent]", "info": "Use [percent] or [amount]." },
