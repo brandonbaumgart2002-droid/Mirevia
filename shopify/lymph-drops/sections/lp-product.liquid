@@ -162,7 +162,7 @@
                   <p class="lp-tiers__rule" aria-hidden="true"><span>{{ block.settings.heading | escape }}</span></p>
                 {%- endif -%}
                 <fieldset class="lp-tiers lp-tiers--v2" data-lp-tiers>
-                  <legend class="lp-visually-hidden">{{ block.settings.heading | default: 'Choose your bundle' | escape }}</legend>
+                  <legend class="lp-visually-hidden">Choose your bundle</legend>
                   {%- for variant in product.variants limit: 4 -%}
                     {%- liquid
                       assign n = forloop.index
