@@ -3,7 +3,10 @@ IMG = lambda n: f"shopify://shop_images/lymphur-pl-{n}.jpg"
 PDP = "/products/mirevia-pet-lymph-support-drops"
 PDP3 = PDP + "?variant=53842095243544"
 blocks = []
-def text(h, html): blocks.append(("text", {"heading": h, "text": html}))
+def text(h, html, ls=None):
+    st = {"heading": h, "text": html}
+    if ls: st["list_style"] = ls
+    blocks.append(("text", st))
 def image(n, alt, cap=""): blocks.append(("image", {"image": IMG(n), "alt": alt, "caption": cap}))
 def cta(label, note="", link=""):
     s = {"label": label, "note": note}
@@ -46,13 +49,41 @@ text("Searching at 11pm", P(
  "I nearly gave up. Then I came across something that changed how I saw the whole thing. It wasn’t about the lump at all. It was about what’s happening underneath the skin."))
 
 # Stage 2: Courage
-text("The body’s clean-up drain", P(
- "Every dog has a lymphatic system. Think of it as the body’s clean-up drain. It carries waste and extra fluid away from the tissues so the body can clear it out.",
- "Here’s the part that stopped me in my tracks: <strong>the lymphatic system has no pump.</strong> The heart pumps blood, but nothing pumps lymph. It only moves when the muscles around it move."))
+text("The Shocking Hidden Cause: Lymphatic Drainage Blockage", P(
+ "We’ve been looking at this backwards.") + UL(
+ "It’s not “just old age.”",
+ "It’s not “just bad Lab genes.”",
+ "It’s not “just too much kibble.”") + P(
+ "<strong>Here’s what’s actually happening.</strong>"), "cross")
+text("", P(
+ "Your dog has a drain.",
+ "It’s called the lymphatic system.",
+ "Its job is to collect waste from his tissues: old cells, extra fat, leftovers from everything he eats, swallows and absorbs. Then it carries all of it back into his bloodstream, so his liver and kidneys can clear it out of his body.",
+ "But this drain has one strange weakness.",
+ "<strong>It has no pump.</strong>",
+ "His heart pumps blood. Nothing pumps lymph.",
+ "<strong>Lymph only moves when your dog moves.</strong>",
+ "Every step, every stretch, every zoomie squeezes it along."))
 image("diagram", "How lymph moves: it keeps flowing when a dog walks and slows down when it rests a lot")
 text("", P(
- "Now think about an older dog. Buster used to run the whole length of the beach. These days it’s a slow lap of the block and a long nap in the sun.",
- "Less movement means the drain moves more slowly. And when it slows, waste and fluid can sit in the tissues just under the skin, which is often exactly where those soft lumps show up."))
+ "Now think about a senior dog.",
+ "He moves less every year. Shorter walks. Longer naps.",
+ "So the drain slows down.",
+ "And at the exact same time, the load goes up.",
+ "Years of processed kibble.",
+ "Lawn treatments he walks through and licks off his paws.",
+ "Less flow. More waste.",
+ "<strong>That’s the lymphatic drainage blockage.</strong>",
+ "The waste doesn’t leave. It gets stuck in the tissue.",
+ "And fat collects right along with it, under the skin, in the places where lymph naturally gathers.",
+ "The chest.", "The armpits.", "The flanks.", "The belly.",
+ "The exact spots where I’d found every one of Buster’s lumps.",
+ "<strong>Look at where your dog’s lumps are.</strong>",
+ "That’s not a coincidence.",
+ "And it’s not just the lumps.",
+ "A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.",
+ "Owners call it “acting old.”",
+ "A lot of it is the backlog."))
 text("Something I could actually do", P(
  "Reading that, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.",
  "For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.",
