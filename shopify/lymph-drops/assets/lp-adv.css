@@ -32,6 +32,12 @@
 .adv .adv-h1, .adv .adv-h2 { color: var(--adv-green) !important; font-family: var(--adv-display) !important; }
 .adv-wrap { width: min(720px, 100% - 40px); margin-inline: auto; }
 
+/* Masthead bar (replaces the store header on this page) */
+.adv .adv-masthead { background: #0a0a0a; color: #fff; }
+.adv .adv-masthead__inner { width: min(1060px, 100% - 40px); margin-inline: auto; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.adv .adv-masthead__title { font-family: var(--adv-display); font-weight: 800; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; line-height: 1.2; color: #fff !important; }
+.adv .adv-masthead__badge { flex: none; padding: 3px 8px; border: 1px solid #6f6f6f; border-radius: 3px; font-family: var(--adv-display); font-weight: 800; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; color: #d9d9d9 !important; }
+
 /* Header */
 .adv-head { padding: 36px 0 8px; }
 .adv-eyebrow { margin: 0 0 14px; font-family: var(--adv-display); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--adv-rust); }
@@ -59,6 +65,11 @@
 /* Images */
 .adv-fig { margin: 26px 0 28px; }
 .adv-fig--hero { margin: 24px 0 8px; }
+.adv-fig--hero:has(.adv-skip) .adv-img { border-radius: 16px 16px 0 0; }
+.adv .adv-skip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px; border-radius: 0 0 16px 16px; background: #6B7383; color: #fff; text-decoration: none; font-family: var(--adv-display); font-size: 16px; font-weight: 500; line-height: 1.35; transition: background-color .2s ease; }
+.adv .adv-skip:hover { background: var(--adv-green); color: #fff; }
+.adv .adv-skip span { flex: none; font-size: 18px; }
+.adv .adv-skip:focus-visible { outline: 3px solid var(--adv-orange); outline-offset: 2px; }
 .adv-img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--adv-cream); }
 .adv-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--adv-muted); font-style: italic; text-align: center; }
 .adv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 28px; }
@@ -135,6 +146,10 @@
   .adv-head { padding-top: 22px; }
   .adv-body { font-size: 17px; }
   .adv-byline__date { display: none; }
+  .adv .adv-skip { font-size: 14px; padding: 11px 14px; }
+  .adv .adv-masthead__inner { width: calc(100% - 32px); min-height: 46px; }
+  .adv .adv-masthead__title { font-size: 14px; }
+  .adv .adv-masthead__badge { font-size: 10px; padding: 2px 6px; }
   .adv-quote.has-img { grid-template-columns: 64px 1fr; gap: 12px; }
   .adv-quote__img { width: 64px; height: 64px; }
   .adv-quote blockquote p { font-size: 17px; }

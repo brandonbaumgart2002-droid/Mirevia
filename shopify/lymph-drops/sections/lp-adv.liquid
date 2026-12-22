@@ -27,6 +27,14 @@
 </style>
 
 <article class="adv" data-adv>
+  {%- if section.settings.masthead_title != blank -%}
+    <div class="adv-masthead">
+      <div class="adv-masthead__inner">
+        <span class="adv-masthead__title">{{ section.settings.masthead_title | escape }}</span>
+        {%- if section.settings.masthead_badge != blank -%}<span class="adv-masthead__badge">{{ section.settings.masthead_badge | escape }}</span>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
   <header class="adv-head">
     <div class="adv-wrap">
       {%- if section.settings.eyebrow != blank -%}
@@ -51,6 +59,9 @@
       {%- if section.settings.hero_image != blank -%}
         <figure class="adv-fig adv-fig--hero">
           {{ section.settings.hero_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 760px) 720px, 100vw', widths: '400, 600, 800, 1000, 1400', alt: section.settings.hero_alt, class: 'adv-img' }}
+          {%- if section.settings.skip_text != blank -%}
+            <a class="adv-skip" href="{{ section.settings.skip_link | default: cta_link }}">{{ section.settings.skip_text | escape }} <span aria-hidden="true">&rarr;</span></a>
+          {%- endif -%}
           {%- if section.settings.hero_caption != blank -%}<figcaption>{{ section.settings.hero_caption | escape }}</figcaption>{%- endif -%}
         </figure>
       {%- endif -%}
@@ -211,6 +222,8 @@
     { "type": "font_picker", "id": "heading_font", "label": "Heading font", "default": "poppins_n7" },
     { "type": "font_picker", "id": "body_font", "label": "Body font", "default": "poppins_n4" },
     { "type": "url", "id": "cta_link", "label": "Button link (all buttons)" },
+    { "type": "text", "id": "masthead_title", "label": "Top bar title", "default": "Senior Dog Journal" },
+    { "type": "text", "id": "masthead_badge", "label": "Top bar badge", "default": "Advertorial" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Advertorial · Senior dog care" },
     { "type": "textarea", "id": "headline", "label": "Headline", "default": "The Vet Said “Let’s Just Keep an Eye on It.” So I Did Something Instead." },
     { "type": "textarea", "id": "subhead", "label": "Subheadline" },
@@ -220,6 +233,8 @@
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "hero_alt", "label": "Hero image description" },
     { "type": "text", "id": "hero_caption", "label": "Hero caption" },
+    { "type": "text", "id": "skip_text", "label": "Skip-ahead bar under hero", "default": "Want to skip ahead? Click to see what finally helped Buster" },
+    { "type": "url", "id": "skip_link", "label": "Skip-ahead link (optional)" },
     { "type": "text", "id": "sticky_text", "label": "Sticky bar text", "default": "Lymphur · 90-day money-back guarantee" },
     { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "See if it's available" }
   ],
