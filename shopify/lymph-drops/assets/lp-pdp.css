@@ -592,3 +592,7 @@
 }
 .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section, .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section * { border-bottom: 0 !important; }
 .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section::after, .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section::before { display: none !important; }
+
+/* Gift tiles: white to match the page */
+.lp-product .lp-gift__pic { background: #fff !important; }
+.lp-product .lp-gift.is-locked { background: #fff !important; }
