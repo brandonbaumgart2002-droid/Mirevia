@@ -413,6 +413,14 @@
             "list_style": "cross",
             "text": "<p>Once I understood the drain, I went back through everything I’d tried for Buster and held each one up against it.</p><ul><li><strong>Watching and waiting.</strong> The drain stays slow, the waste keeps building and new lumps keep forming. Watching doesn’t move anything.</li><li><strong>Surgery.</strong> It takes out one lump. The slow drain that let it form is still there, which is why so many owners end up hearing “there’s another one.”</li><li><strong>Diet changes.</strong> Better food changes what goes in. It doesn’t clear out what’s already stuck in the tissue.</li><li><strong>Weight loss.</strong> A leaner dog is a healthier dog. But fatty lumps tend to stay put when he slims down, which is why so many owners say the scale moved and the lumps didn’t.</li><li><strong>More walks.</strong> The right idea, because moving is what pushes lymph along. But a slow, older drain needs more help than an extra lap of the block.</li><li><strong>Turkey tail.</strong> It’s an immune mushroom. More immune support doesn’t help when the waste still has nowhere to go.</li><li><strong>Turmeric and fish oil.</strong> They calm inflammation. They don’t move anything.</li></ul><p><strong>Every one of them missed the same thing: the drain.</strong></p><p>I don’t regret any of it. Good food and long walks are good for an old dog. But not one of those things was aimed at getting him flowing again.</p>"
           }
+        },
+        "image_scale": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-scale.jpg",
+            "alt": "Buster on the bathroom scale at 28.6 kg, leaner than before, with his fatty lumps still showing",
+            "caption": "Leaner, and the lumps were still there."
+          }
         }
       },
       "block_order": [
@@ -437,6 +445,7 @@
         "image_blockage",
         "text_backlog",
         "text_common",
+        "image_scale",
         "text_14",
         "text_15",
         "image_16",

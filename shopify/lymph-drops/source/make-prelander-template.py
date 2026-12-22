@@ -227,6 +227,8 @@ bdict["text_common"] = {"type": "text", "settings": {"heading": "Why Common Solu
  "<strong>Every one of them missed the same thing: the drain.</strong>",
  "I don’t regret any of it. Good food and long walks are good for an old dog. But not one of those things was aimed at getting him flowing again.")}}
 order.insert(order.index("text_backlog") + 1, "text_common")
+bdict["image_scale"] = {"type": "image", "settings": {"image": IMG("scale"), "alt": "Buster on the bathroom scale at 28.6 kg, leaner than before, with his fatty lumps still showing", "caption": "Leaner, and the lumps were still there."}}
+order.insert(order.index("text_common") + 1, "image_scale")
 tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "heading_font": "poppins_n7", "body_font": "poppins_n4", "cta_link": PDP,
   "masthead_title": "Senior Dog Journal", "masthead_badge": "Advertorial",
