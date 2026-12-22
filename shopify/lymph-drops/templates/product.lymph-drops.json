@@ -199,7 +199,8 @@
         "tone": "cream",
         "pad_top": 96,
         "pad_bottom": 96,
-        "image": "shopify://shop_images/mirevia-pet-lymph-image7-senior-dog.jpg"
+        "image": "shopify://shop_images/mirevia-pet-lymph-signs.jpg",
+        "image_ratio": "1 / 1"
       },
       "blocks": {
         "card_1": {
@@ -629,12 +630,17 @@
       "settings": {
         "seal_big": "60",
         "seal_small": "Day guarantee",
-        "heading": "Try it for 60 days, risk-free",
-        "text": "<p>Give it a fair go. If you're not happy within 60 days, contact us for a full refund. See our <a href=\"/policies/refund-policy\">refund policy</a> for details.</p>",
-        "cta_label": "Try it risk-free",
-        "tone": "cream",
+        "heading": "Try it for 90 days. Love it, or it’s free.",
+        "text": "<p>We want you to see the difference in your own dog, on your own time. If you’re not happy within 90 days, you get every cent back.</p>",
+        "cta_label": "Try Paw Flow risk-free",
+        "tone": "white",
         "pad_top": 88,
-        "pad_bottom": 88
+        "pad_bottom": 88,
+        "bundle_image": "shopify://shop_images/mirevia-pet-lymph-bundle-cream.jpg",
+        "bundle_alt": "Paw Flow bundle: three bottles and the box",
+        "eyebrow": "Zero risk",
+        "points": "A full 90 days to see how your dog does\n100% refund if you’re not happy\nKeep the bottles, nothing to send back\nOne email, no questions asked",
+        "note": "Free tracked shipping to AU, US, UK & CA"
       }
     },
     "faq": {

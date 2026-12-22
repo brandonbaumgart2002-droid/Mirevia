@@ -1,33 +1,73 @@
 {{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
 <section class="lp lp--{{ section.settings.tone }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
-  <div class="lp-wrap lp-wrap--narrow lp-guarantee">
-    {%- if section.settings.image != blank -%}
-      {{ section.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'lp-guarantee__img', width: 168, height: 168 }}
-    {%- else -%}
-      <div class="lp-seal" aria-hidden="true">
-        <span><span class="lp-seal__big">{{ section.settings.seal_big | escape }}</span><span class="lp-seal__small">{{ section.settings.seal_small | escape }}</span></span>
+  {%- if section.settings.bundle_image != blank -%}
+    <div class="lp-wrap lp-risk">
+      <div class="lp-risk__media">
+        {{ section.settings.bundle_image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'lp-risk__img', sizes: '(min-width: 990px) 540px, 100vw', widths: '500, 800, 1100, 1400', alt: section.settings.bundle_alt }}
+        <div class="lp-risk__seal" aria-hidden="true">
+          <span class="lp-risk__seal-top">Money-back</span>
+          <span class="lp-risk__seal-big">{{ section.settings.seal_big | escape }}</span>
+          <span class="lp-risk__seal-small">{{ section.settings.seal_small | escape }}</span>
+        </div>
       </div>
-    {%- endif -%}
-    <div>
-      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
-      {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
-      {%- if section.settings.cta_label != blank -%}
-        <div class="lp-cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>
-      {%- endif -%}
+      <div class="lp-risk__body">
+        {%- if section.settings.eyebrow != blank -%}<p class="lp-risk__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="lp-h2 lp-risk__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="lp-risk__text">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.points != blank -%}
+          {%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+          <ul class="lp-risk__list" role="list">
+            {%- for p in points -%}
+              {%- assign t = p | strip -%}
+              {%- if t != blank -%}
+                <li><span class="lp-risk__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>{{ t | escape }}</span></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div class="lp-risk__cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>
+        {%- endif -%}
+        {%- if section.settings.note != blank -%}
+          <p class="lp-risk__note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>{{ section.settings.note | escape }}</p>
+        {%- endif -%}
+      </div>
     </div>
-  </div>
+  {%- else -%}
+    <div class="lp-wrap lp-wrap--narrow lp-guarantee">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', class: 'lp-guarantee__img', width: 168, height: 168 }}
+      {%- else -%}
+        <div class="lp-seal" aria-hidden="true">
+          <span><span class="lp-seal__big">{{ section.settings.seal_big | escape }}</span><span class="lp-seal__small">{{ section.settings.seal_small | escape }}</span></span>
+        </div>
+      {%- endif -%}
+      <div>
+        {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div class="lp-cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 {% schema %}
 {
   "name": "Lymph drops – guarantee",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Badge image", "info": "Leave empty to show the drawn seal." },
-    { "type": "text", "id": "seal_big", "label": "Seal number", "default": "60" },
+    { "type": "image_picker", "id": "bundle_image", "label": "Bundle image", "info": "Shows the photo layout with a seal and checklist. Leave empty for the simple seal layout." },
+    { "type": "text", "id": "bundle_alt", "label": "Bundle image description", "default": "Paw Flow bundle: three bottles and the box" },
+    { "type": "image_picker", "id": "image", "label": "Badge image (simple layout)", "info": "Leave empty to show the drawn seal." },
+    { "type": "text", "id": "seal_big", "label": "Seal number", "default": "90" },
     { "type": "text", "id": "seal_small", "label": "Seal text", "default": "Day guarantee" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Try it for 60 days" },
+    { "type": "text", "id": "eyebrow", "label": "Small label above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Try it for 90 days" },
     { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "points", "label": "Checklist", "info": "One point per line. Photo layout only." },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop now" },
     { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll back to the buy box." },
+    { "type": "text", "id": "note", "label": "Note under button", "info": "Photo layout only." },
     { "type": "select", "id": "tone", "label": "Background", "default": "sage", "options": [
       { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }, { "value": "green", "label": "Green" } ] },
     { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 },
