@@ -535,3 +535,11 @@
   .lp-product .lp-gift__name { font-size: 11px; }
   .lp-product .lp-gift__tag { font-size: 9.5px; padding: 3px 7px; }
 }
+
+/* ===== Headline title (replaces product name) ===== */
+.lp .lp-h1.lp-title__headline { font-family: var(--lp-font-display) !important; font-size: clamp(28px, 2.5vw, 34px) !important; font-weight: 700 !important; line-height: 1.14; letter-spacing: -0.02em; color: var(--lp-heading) !important; text-wrap: balance; }
+.lp .lp-title__accent { font-style: italic; font-weight: 700; color: #C9621C !important; }
+.lp p.lp-title__sub strong { font-weight: 700; color: #C9621C; }
+@media screen and (max-width: 749px) {
+  .lp .lp-h1.lp-title__headline { font-size: 25px !important; line-height: 1.16; }
+}

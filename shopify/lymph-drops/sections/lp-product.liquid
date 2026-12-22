@@ -8,6 +8,8 @@
 <style>
   {{ lp_font | font_face: font_display: 'swap' }}
   {{ lp_font_bold | font_face: font_display: 'swap' }}
+  {{ lp_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  {{ lp_font | font_modify: 'weight', '700' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ section.settings.body_font | font_face: font_display: 'swap' }}
   {{ section.settings.body_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
   :root { --lp-display-override: {{ lp_font.family }}, {{ lp_font.fallback_families }}; --lp-body-override: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }}; }
@@ -106,9 +108,17 @@
 
           {%- when 'title' -%}
             <div {{ block.shopify_attributes }}>
-              <h1 class="lp-h1 lp-title__name">{{ product.title | escape }}</h1>
+              {%- if block.settings.headline != blank or block.settings.headline_accent != blank -%}
+                <h1 class="lp-h1 lp-title__name lp-title__headline">
+                  {{- block.settings.headline | escape -}}
+                  {%- if block.settings.headline_accent != blank %} <em class="lp-title__accent">{{ block.settings.headline_accent | escape }}</em>{%- endif -%}
+                  <span class="lp-visually-hidden"> – {{ product.title | escape }}</span>
+                </h1>
+              {%- else -%}
+                <h1 class="lp-h1 lp-title__name">{{ product.title | escape }}</h1>
+              {%- endif -%}
               {%- if block.settings.subheading != blank -%}
-                <p class="lp-title__sub">{{ block.settings.subheading | escape }}</p>
+                <p class="lp-title__sub">{{ block.settings.subheading | escape | replace: '[', '<strong>' | replace: ']', '</strong>' }}</p>
               {%- endif -%}
               {%- if block.settings.tagline != blank -%}
                 <p class="lp-title__tagline">{{ block.settings.tagline | escape }}</p>
@@ -426,7 +436,9 @@
       { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Made for <strong>adult and senior dogs</strong>" }
     ] },
     { "type": "title", "name": "Title", "limit": 1, "settings": [
-      { "type": "text", "id": "subheading", "label": "Subheading", "info": "Large line under the product name. Speak straight to the dog owner." },
+      { "type": "text", "id": "headline", "label": "Headline", "info": "Replaces the product name at the top of the page. Leave both headline fields blank to show the product name." },
+      { "type": "text", "id": "headline_accent", "label": "Headline, highlighted part", "info": "Shown after the headline in orange italics." },
+      { "type": "text", "id": "subheading", "label": "Subheading", "info": "Line under the headline. Put [square brackets] around words to highlight them." },
       { "type": "text", "id": "tagline", "label": "Supporting line", "info": "Optional small text under the subheading." }
     ] },
     { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
