@@ -1,7 +1,7 @@
 {{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
 <section class="lp lp--{{ section.settings.tone }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
   <div class="lp-wrap lp-split{% if section.settings.image_right %} lp-split--flip{% endif %}">
-    <div class="lp-media" style="--lp-ratio: 4 / 5;">
+    <div class="lp-media" style="--lp-ratio: {{ section.settings.image_ratio | default: '4 / 5' }};">
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200' }}
       {%- else -%}
@@ -33,6 +33,7 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "checkbox", "id": "image_right", "label": "Image on the right", "default": false },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "4 / 5", "options": [ { "value": "4 / 5", "label": "Portrait (4:5)" }, { "value": "1 / 1", "label": "Square" } ] },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Sound familiar?" },
     { "type": "richtext", "id": "text", "label": "Intro" },
     { "type": "richtext", "id": "footnote", "label": "Closing text" },
