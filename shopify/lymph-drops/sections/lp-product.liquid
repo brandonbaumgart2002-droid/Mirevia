@@ -140,12 +140,31 @@
 
           {%- when 'bullets' -%}
             {%- assign lines = block.settings.lines | newline_to_br | split: '<br />' -%}
-            <ul class="lp-bullets" {{ block.shopify_attributes }}>
-              {%- for line in lines -%}
-                {%- assign clean = line | strip -%}
-                {%- if clean != blank -%}<li>{{ clean | escape }}</li>{%- endif -%}
-              {%- endfor -%}
-            </ul>
+            {%- if block.settings.layout == 'grid' -%}
+              <ul class="lp-featgrid" role="list" {{ block.shopify_attributes }}>
+                {%- for line in lines -%}
+                  {%- assign clean = line | strip -%}
+                  {%- if clean != blank -%}
+                    {%- assign parts = clean | split: '|' -%}
+                    {%- if parts.size > 1 -%}
+                      {%- assign icon = parts[0] | strip | downcase -%}
+                      {%- assign label = parts[1] | strip -%}
+                    {%- else -%}
+                      {%- assign icon = 'check' -%}
+                      {%- assign label = clean -%}
+                    {%- endif -%}
+                    <li><span class="lp-featgrid__icon">{% render 'lp-icon', name: icon %}</span><span class="lp-featgrid__label">{{ label | escape }}</span></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <ul class="lp-bullets" {{ block.shopify_attributes }}>
+                {%- for line in lines -%}
+                  {%- assign clean = line | strip -%}
+                  {%- if clean != blank -%}{%- assign parts = clean | split: '|' -%}<li><span>{%- if parts.size > 1 -%}<strong>{{ parts[0] | strip | escape }}</strong>, {{ parts[1] | strip | escape }}{%- else -%}{{ clean | escape }}{%- endif -%}</span></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
 
           {%- when 'tiers' -%}
             {%- if product.has_only_default_variant == false -%}
@@ -446,7 +465,8 @@
       { "type": "text", "id": "anchor", "label": "Link to", "default": "#reviews" }
     ] },
     { "type": "bullets", "name": "Benefit bullets", "settings": [
-      { "type": "textarea", "id": "lines", "label": "Bullets", "info": "One per line." }
+      { "type": "select", "id": "layout", "label": "Layout", "default": "list", "options": [ { "value": "list", "label": "List with ticks" }, { "value": "grid", "label": "Icon grid (2 columns)" } ] },
+      { "type": "textarea", "id": "lines", "label": "Bullets", "info": "One per line. List: put | between the bold part and the rest. Icon grid: icon | short label. Icons: vet, drop, shield, paw, heart, leaf, check." }
     ] },
     { "type": "tiers", "name": "Bundle picker", "limit": 1, "settings": [
       { "type": "paragraph", "content": "Each product variant becomes a bundle card. Name variants like \"2 Bottles\" so the card can show the days of supply and price per day." },
