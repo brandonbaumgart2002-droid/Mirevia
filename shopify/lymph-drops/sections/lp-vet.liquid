@@ -1,0 +1,79 @@
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+<section class="lp lp--{{ section.settings.tone }} lp-vet" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <div class="lp-wrap">
+    <div class="lp-vet__top">
+      <div class="lp-vet__media">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'lp-vet__img', sizes: '(min-width: 990px) 540px, 100vw', widths: '500, 800, 1100, 1400', alt: section.settings.image_alt }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'lp-placeholder' }}
+        {%- endif -%}
+        {%- if section.settings.badge != blank -%}
+          <span class="lp-vet__badge">{% render 'lp-icon', name: 'vet' %}{{ section.settings.badge | escape }}</span>
+        {%- endif -%}
+      </div>
+      <div class="lp-vet__intro">
+        {%- if section.settings.eyebrow != blank -%}<p class="lp-vet__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="lp-h2 lp-vet__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="lp-vet__text">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.quote != blank -%}
+          <figure class="lp-vet__quote">
+            <blockquote><p>{{ section.settings.quote | escape }}</p></blockquote>
+            <figcaption>
+              <span class="lp-vet__name">{{ section.settings.vet_name | escape }}</span>
+              {%- if section.settings.vet_role != blank -%}<span class="lp-vet__role">{{ section.settings.vet_role | escape }}</span>{%- endif -%}
+            </figcaption>
+          </figure>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="lp-vet__grid">
+        {%- for block in section.blocks -%}
+          <div class="lp-vet__card{% if block.settings.highlight %} lp-vet__card--hl{% endif %}" {{ block.shopify_attributes }}>
+            <span class="lp-vet__icon" aria-hidden="true">{% render 'lp-icon', name: block.settings.icon %}</span>
+            <h3 class="lp-vet__card-title">{{ block.settings.title | escape }}</h3>
+            <div class="lp-vet__card-text">{{ block.settings.text }}</div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.footnote != blank -%}<div class="lp-vet__foot">{{ section.settings.footnote }}</div>{%- endif -%}
+    {%- if section.settings.cta_label != blank -%}
+      <div class="lp-vet__cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Lymph drops – vet",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Vet image" },
+    { "type": "text", "id": "image_alt", "label": "Image description" },
+    { "type": "text", "id": "badge", "label": "Badge on image", "default": "Vet-formulated" },
+    { "type": "text", "id": "eyebrow", "label": "Small label above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From our vet" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "textarea", "id": "quote", "label": "Quote" },
+    { "type": "text", "id": "vet_name", "label": "Vet name" },
+    { "type": "text", "id": "vet_role", "label": "Vet title", "default": "Veterinarian" },
+    { "type": "richtext", "id": "footnote", "label": "Note under the cards" },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to scroll back to the buy box." },
+    { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" }, { "value": "sage", "label": "Sage" }, { "value": "green", "label": "Green" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom spacing", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 88 }
+  ],
+  "blocks": [
+    { "type": "point", "name": "Point", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+        { "value": "vet", "label": "Vet" }, { "value": "drop", "label": "Drop" }, { "value": "shield", "label": "Shield" }, { "value": "paw", "label": "Paw" }, { "value": "heart", "label": "Heart" }, { "value": "leaf", "label": "Leaf" }, { "value": "check", "label": "Tick" } ] },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "richtext", "id": "text", "label": "Text" },
+      { "type": "checkbox", "id": "highlight", "label": "Highlight", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "Lymph drops – vet" }]
+}
+{% endschema %}

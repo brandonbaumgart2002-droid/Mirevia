@@ -720,12 +720,76 @@
         "question_7",
         "question_8"
       ]
+    },
+    "vet": {
+      "type": "lp-vet",
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Dec_22_2026_08_28_17_PM.png",
+        "image_alt": "Dr. Emily Hartwell, veterinarian, holding a bottle of Paw Flow",
+        "badge": "Vet-formulated",
+        "eyebrow": "Vet-formulated",
+        "heading": "Why our vet wants you to look after your dog’s lymph",
+        "text": "<p>Dr. Emily Hartwell sees it every week: an older dog, a soft lump, and an owner told to “just keep an eye on it”. Here’s what she wants every owner of an ageing dog to know.</p>",
+        "quote": "An ageing dog’s lymphatic health deserves just as much attention as their joint and digestive health. Paw Flow™ was formulated to provide gentle daily lymphatic support.",
+        "vet_name": "Dr. Emily Hartwell",
+        "vet_role": "Veterinarian",
+        "footnote": "<p>Paw Flow is a daily supplement, not a treatment for lumps or any disease. Have every new or changing lump checked by your vet: a quick needle test is the only way to tell a fatty lump from something more serious.</p>",
+        "cta_label": "Get Paw Flow for your dog",
+        "tone": "cream",
+        "pad_top": 88,
+        "pad_bottom": 88
+      },
+      "blocks": {
+        "age": {
+          "type": "point",
+          "settings": {
+            "icon": "drop",
+            "title": "Lymph slows down as dogs get older",
+            "text": "<p>The lymphatic system is your dog’s clean-up crew. It carries waste and immune cells away from the tissues and filters them through the lymph nodes. It has no pump of its own, so it relies on movement. As dogs age and slow down, <strong>that flow slows down too</strong>.</p>",
+            "highlight": false
+          }
+        },
+        "cause": {
+          "type": "point",
+          "settings": {
+            "icon": "paw",
+            "title": "Where fatty lumps come from",
+            "text": "<p>Most soft lumps in older dogs are lipomas: harmless clusters of fat cells under the skin. The exact cause isn’t known, but they’re linked to <strong>age, extra weight, less exercise, genetics and breed</strong> (Labradors, Dobermans and Schnauzers get them often). A dog that gets one usually keeps getting more.</p>",
+            "highlight": false
+          }
+        },
+        "risk": {
+          "type": "point",
+          "settings": {
+            "icon": "shield",
+            "title": "The risk of just watching it",
+            "text": "<p>Many fatty lumps stay small, but some keep growing. A large lump in the armpit or on a leg can make <strong>walking and lying down uncomfortable</strong>, and some grow in between the muscles. The bigger a lump gets, the bigger the surgery if it ever has to come out, which is much harder on an older dog.</p>",
+            "highlight": false
+          }
+        },
+        "why": {
+          "type": "point",
+          "settings": {
+            "icon": "vet",
+            "title": "Why she recommends Paw Flow",
+            "text": "<p>For dogs that keep getting lumps, Dr. Hartwell recommends Paw Flow as <strong>gentle daily support for healthy lymph flow</strong>, alongside a healthy weight, daily walks and regular check-ups. Seven traditional herbs, dosed by weight, in one easy dropper.</p>",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "age",
+        "cause",
+        "risk",
+        "why"
+      ]
     }
   },
   "order": [
     "main",
     "photos",
     "problem",
+    "vet",
     "mechanism",
     "ingredients",
     "stories",
