@@ -1,0 +1,72 @@
+{
+  "name": "Pet footer",
+  "type": "footer",
+  "sections": {
+    "pet_footer": {
+      "type": "custom-footer",
+      "name": "Pet footer",
+      "blocks": {
+        "help_links": {
+          "type": "custom_links",
+          "settings": {
+            "heading": "Help",
+            "link_1_text": "Contact us",
+            "link_1_url": "/pages/contact",
+            "link_2_text": "Track your order",
+            "link_2_url": "/account/login",
+            "link_3_text": "FAQs",
+            "link_3_url": "#faq"
+          }
+        },
+        "social": {
+          "type": "social_column",
+          "settings": {
+            "heading": "Follow Us",
+            "icon_color": "#F7F2E6",
+            "icon_hover_color": "#F2A867",
+            "icon_size": 24,
+            "icon_spacing": 16
+          }
+        }
+      },
+      "block_order": [
+        "help_links",
+        "social"
+      ],
+      "settings": {
+        "show_newsletter": true,
+        "newsletter_title": "Tips for your senior dog",
+        "newsletter_subtitle": "Simple ways to keep track of lumps and bumps, everyday care for older dogs, and the occasional offer. Never spam.",
+        "newsletter_title_size": 40,
+        "brand_name": "Mirevia",
+        "brand_description": "Gentle daily herbal support for adult and senior dogs.",
+        "footer_columns": "4",
+        "mobile_columns": "2",
+        "newsletter_bg_color": "#F7F2E6",
+        "newsletter_text_color": "#1B4B43",
+        "newsletter_button_color": "#D9772B",
+        "newsletter_button_bg_color": "#D9772B",
+        "newsletter_button_text_color": "#FFFFFF",
+        "newsletter_button_border_radius": 8,
+        "newsletter_input_border_color": "#E2D9C4",
+        "newsletter_input_bg_color": "#FFFFFF",
+        "newsletter_input_text_color": "#1B4B43",
+        "footer_bg_color": "#1B4B43",
+        "footer_text_color": "#CFE0D9",
+        "footer_link_color": "#F7F2E6",
+        "footer_link_hover_color": "#F2A867",
+        "footer_heading_color": "#F7F2E6",
+        "footer_border_color": "#2F6259",
+        "footer_menu_color": "#CFE0D9",
+        "footer_menu_hover_color": "#F7F2E6",
+        "footer_divider_color": "#2F6259",
+        "localization_label_color": "#CFE0D9",
+        "footer_heading_size": 17,
+        "_note": "Other settings copied unchanged from footer-group.json"
+      }
+    }
+  },
+  "order": [
+    "pet_footer"
+  ]
+}

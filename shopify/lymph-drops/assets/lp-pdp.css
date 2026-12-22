@@ -561,3 +561,34 @@
   .lp .lp-featgrid__icon svg { width: 20px; height: 20px; }
   .lp .lp-featgrid__label { font-size: 13.5px; }
 }
+
+/* ===== Pet logo (matches the Paw Flow packaging) ===== */
+.lp-pet-logo { display: flex; align-items: center; }
+.lp-pet-logo .lp-pet-logo__img { display: block; width: 146px; height: auto; }
+@media screen and (max-width: 749px) { .lp-pet-logo .lp-pet-logo__img { width: 116px; } }
+
+/* ===== Pet footer ===== */
+.lp-pet-footer .section-custom-footer .custom-footer :is(.newsletter-subtitle, .newsletter-form input, .footer-main a, .footer-main li, .footer-main p, .footer-column h2, .footer-column h3, .footer-text-column__heading, .footer-social-heading, .footer-copyright) { font-family: var(--lp-body-override), sans-serif !important; letter-spacing: 0 !important; }
+.lp-pet-footer .section-custom-footer .custom-footer .newsletter-section { background: #F7F2E6 !important; border-top: 1px solid #E6DEC9; }
+.lp-pet-footer .section-custom-footer .custom-footer .newsletter-title { font-family: var(--lp-display-override), sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em !important; color: #1B4B43 !important; text-wrap: balance; }
+.lp-pet-footer .section-custom-footer .custom-footer .newsletter-subtitle { color: #4b5753 !important; max-width: 540px; margin-left: auto; margin-right: auto; }
+.lp-pet-footer .section-custom-footer .custom-footer .newsletter-form input:focus { border-color: #D9772B !important; box-shadow: 0 0 0 3px rgba(217,119,43,0.2) !important; }
+.lp-pet-footer .section-custom-footer .custom-footer :is(.footer-column h2, .footer-column h3, .footer-text-column__heading, .footer-social-heading) { font-family: var(--lp-display-override), sans-serif !important; font-weight: 600 !important; color: #F7F2E6 !important; }
+.lp-pet-footer .section-custom-footer .custom-footer .footer-logo { font-size: 0 !important; line-height: 0; width: 150px; height: 46px; background: url(mirevia-pet-logo-light.svg) left center / contain no-repeat; }
+.lp-pet-footer .section-custom-footer .custom-footer .footer-description { color: #CFE0D9 !important; max-width: 260px; }
+@media (max-width: 749px) { .lp-pet-footer .section-custom-footer .custom-footer { --newsletter-title-size: 28px; } }
+.lp-pet-footer .section-custom-footer .custom-footer .footer-brand, .lp-pet-footer .section-custom-footer .custom-footer .footer-description { text-align: left !important; margin-left: 0 !important; }
+@media screen and (min-width: 750px) {
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-container { display: grid !important; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 30px; align-items: start; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin-bottom: 0 !important; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section { padding-left: 0 !important; padding-right: 0 !important; margin-top: 0 !important; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-social-heading { margin-top: 0 !important; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-bottom { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 750px) {
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section { padding: 0 !important; border: 0 !important; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-social-heading { margin-bottom: 16px !important; }
+  .lp-pet-footer .section-custom-footer .custom-footer .footer-bottom { border-top: 1px solid #2F6259 !important; margin-top: 40px !important; padding-top: 24px !important; }
+}
+.lp-pet-footer .section-custom-footer .custom-footer .footer-social-section, .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section * { border-bottom: 0 !important; }
+.lp-pet-footer .section-custom-footer .custom-footer .footer-social-section::after, .lp-pet-footer .section-custom-footer .custom-footer .footer-social-section::before { display: none !important; }
