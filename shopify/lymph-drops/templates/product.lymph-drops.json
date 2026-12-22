@@ -570,12 +570,12 @@
         "seal_small": "Day guarantee",
         "heading": "Try it for 90 days. Love it, or it’s free.",
         "text": "<p>We want you to see the difference in your own dog, on your own time. If you’re not happy within 90 days, you get every cent back.</p>",
-        "cta_label": "Try Paw Flow risk-free",
+        "cta_label": "Try Lymphur risk-free",
         "tone": "white",
         "pad_top": 64,
         "pad_bottom": 64,
         "bundle_image": "shopify://shop_images/mirevia-pet-lymph-bundle-cream.jpg",
-        "bundle_alt": "Paw Flow bundle: three bottles and the box",
+        "bundle_alt": "Lymphur bundle: three bottles and the box",
         "eyebrow": "Zero risk",
         "points": "A full 90 days to see how your dog does\n100% refund if you’re not happy\nKeep the bottles, nothing to send back\nOne email, no questions asked",
         "note": "Free tracked shipping to AU, US, UK & CA"
@@ -668,11 +668,11 @@
         "eyebrow": "A word from our vet",
         "heading": "Why our vet wants you to look after your dog’s lymph",
         "text": "<p>Dr. Emily Hartwell sees it every week: an older dog, a soft lump, and an owner told to “just keep an eye on it”. Here’s what she wants every owner of an ageing dog to know.</p>",
-        "quote": "An ageing dog’s lymphatic health deserves just as much attention as their joint and digestive health. Paw Flow™ was formulated to provide gentle daily lymphatic support.",
+        "quote": "An ageing dog’s lymphatic health deserves just as much attention as their joint and digestive health. Lymphur™ was formulated to provide gentle daily lymphatic support.",
         "vet_name": "Dr. Emily Hartwell",
         "vet_role": "Veterinarian",
-        "footnote": "<p>Paw Flow is a daily supplement, not a treatment for lumps or any disease. Have every new or changing lump checked by your vet: a quick needle test is the only way to tell a fatty lump from something more serious.</p>",
-        "cta_label": "Get Paw Flow for your dog",
+        "footnote": "<p>Lymphur is a daily supplement, not a treatment for lumps or any disease. Have every new or changing lump checked by your vet: a quick needle test is the only way to tell a fatty lump from something more serious.</p>",
+        "cta_label": "Get Lymphur for your dog",
         "tone": "cream",
         "pad_top": 64,
         "pad_bottom": 64
@@ -709,8 +709,8 @@
           "type": "point",
           "settings": {
             "icon": "vet",
-            "title": "Why she recommends Paw Flow",
-            "text": "<p>For dogs that keep getting lumps, Dr. Hartwell recommends Paw Flow as <strong>gentle daily support for healthy lymph flow</strong>, alongside a healthy weight, daily walks and regular check-ups. Seven traditional herbs, dosed by weight, in one easy dropper.</p>",
+            "title": "Why she recommends Lymphur",
+            "text": "<p>For dogs that keep getting lumps, Dr. Hartwell recommends Lymphur as <strong>gentle daily support for healthy lymph flow</strong>, alongside a healthy weight, daily walks and regular check-ups. Seven traditional herbs, dosed by weight, in one easy dropper.</p>",
             "highlight": true
           }
         }
