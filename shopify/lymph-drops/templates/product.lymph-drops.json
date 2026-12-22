@@ -135,8 +135,8 @@
         "footnote": "<p>As dogs get older and move less, their lymphatic system can slow down too. Daily support can help.</p>",
         "image_right": false,
         "tone": "cream",
-        "pad_top": 96,
-        "pad_bottom": 96,
+        "pad_top": 64,
+        "pad_bottom": 64,
         "image": "shopify://shop_images/mirevia-pet-lymph-signs.jpg",
         "image_ratio": "1 / 1"
       },
@@ -186,8 +186,8 @@
         "bad_heading": "When lymph slows down",
         "cta_label": "Support their lymph flow",
         "tone": "green",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "step_1": {
@@ -289,8 +289,8 @@
         "text": "<p>Herbs traditionally used in Western herbal medicine to support the lymphatic system.</p>",
         "show_images": true,
         "tone": "sage",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "ingredient_1": {
@@ -368,8 +368,8 @@
       "settings": {
         "heading": "From dog parents like you",
         "tone": "cream",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "story_1": {
@@ -415,8 +415,8 @@
         "cta_label": "Start their routine",
         "note": "Every dog is different and results vary.",
         "tone": "sage",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "step_1": {
@@ -465,8 +465,8 @@
         "heading": "As easy as dinner time",
         "cta_label": "Shop now",
         "tone": "cream",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "step_1": {
@@ -505,8 +505,8 @@
         "col_a": "Wait and see",
         "col_b": "Chews & tablets",
         "tone": "sage",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "row_1": {
@@ -572,8 +572,8 @@
         "text": "<p>We want you to see the difference in your own dog, on your own time. If you’re not happy within 90 days, you get every cent back.</p>",
         "cta_label": "Try Paw Flow risk-free",
         "tone": "white",
-        "pad_top": 88,
-        "pad_bottom": 88,
+        "pad_top": 64,
+        "pad_bottom": 64,
         "bundle_image": "shopify://shop_images/mirevia-pet-lymph-bundle-cream.jpg",
         "bundle_alt": "Paw Flow bundle: three bottles and the box",
         "eyebrow": "Zero risk",
@@ -587,8 +587,8 @@
         "heading": "Questions, answered",
         "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
         "tone": "sage",
-        "pad_top": 96,
-        "pad_bottom": 96
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "question_1": {
@@ -674,8 +674,8 @@
         "footnote": "<p>Paw Flow is a daily supplement, not a treatment for lumps or any disease. Have every new or changing lump checked by your vet: a quick needle test is the only way to tell a fatty lump from something more serious.</p>",
         "cta_label": "Get Paw Flow for your dog",
         "tone": "cream",
-        "pad_top": 88,
-        "pad_bottom": 88
+        "pad_top": 64,
+        "pad_bottom": 64
       },
       "blocks": {
         "age": {

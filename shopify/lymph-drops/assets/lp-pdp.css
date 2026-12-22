@@ -678,3 +678,14 @@
 .lp-vet .lp-vet__img { aspect-ratio: 4 / 5; object-position: center top; }
 .lp-vet .lp-vet__badge { bottom: auto; top: 16px; }
 @media (min-width: 900px) { .lp-vet .lp-vet__media { max-width: 500px; justify-self: center; width: 100%; } }
+
+/* Compact section spacing on phones */
+@media (max-width: 749px) {
+  .lp { padding-block: calc(var(--lp-pad-top, 72px) * 0.65) calc(var(--lp-pad-bottom, 72px) * 0.65); }
+}
+
+/* Same background back to back: don't double the gap */
+:is(.shopify-section:has(> .lp--cream) + .shopify-section > .lp--cream,
+    .shopify-section:has(> .lp--sage) + .shopify-section > .lp--sage,
+    .shopify-section:has(> .lp--white) + .shopify-section > .lp--white,
+    .shopify-section:has(> .lp--green) + .shopify-section > .lp--green) { padding-top: 8px; }
