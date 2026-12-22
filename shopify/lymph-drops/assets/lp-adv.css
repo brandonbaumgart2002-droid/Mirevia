@@ -53,6 +53,7 @@
 /* Body copy */
 .adv-body { font-size: 18px; line-height: 1.7; }
 .adv-text { margin: 0; }
+.adv-body > :first-child { margin-top: 30px; }
 .adv-text p { margin: 0 0 18px; text-wrap: pretty; }
 .adv-text strong { color: var(--adv-ink); font-weight: 700; }
 .adv-text em { font-style: italic; }

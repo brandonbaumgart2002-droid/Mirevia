@@ -21,7 +21,7 @@ text("It started with a belly rub", P(
 text("“Let’s just keep an eye on it”", P(
  "I got him into our vet two days later. She felt it, checked it carefully and did a quick needle test.",
  "“It looks like a fatty lump,” she said. “They’re very common in older dogs. Let’s just keep an eye on it.”"))
-image("carpark", "Diane in the car park with Buster's head out of the back window")
+image("waiting-room", "Diane and Buster waiting together in the vet clinic waiting room")
 text("", P(
  "She was calm and kind, and I trusted her. I was so relieved I nearly cried in the car park.",
  "But by the time I got home, a quieter feeling had crept in. I felt helpless."))
@@ -138,6 +138,12 @@ for i, (t, s) in enumerate(blocks):
     b = {"type": t, "settings": s}
     if TESTI_START <= i < TESTI_END: b["disabled"] = True
     bdict[k] = b; order.append(k)
+# Intro under the hero image (fixed key so the other block keys keep their numbers)
+bdict = {"text_intro": {"type": "text", "settings": {"heading": "", "text": P(
+ "If your dog has fatty lumps, you’ve probably been told the same thing every owner hears.",
+ "“It’s just a lipoma.”", "“It’s harmless.”", "“Just keep an eye on it.”",
+ "So you keep an eye on it.", "And then you find another one.", "And another.")}}, **bdict}
+order.insert(0, "text_intro")
 tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "heading_font": "poppins_n7", "body_font": "poppins_n4", "cta_link": PDP,
   "masthead_title": "Senior Dog Journal", "masthead_badge": "Advertorial",

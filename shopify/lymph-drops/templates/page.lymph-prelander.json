@@ -22,6 +22,13 @@
         "sticky_label": "See if it's available"
       },
       "blocks": {
+        "text_intro": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>If your dog has fatty lumps, you’ve probably been told the same thing every owner hears.</p><p>“It’s just a lipoma.”</p><p>“It’s harmless.”</p><p>“Just keep an eye on it.”</p><p>So you keep an eye on it.</p><p>And then you find another one.</p><p>And another.</p>"
+          }
+        },
         "text_1": {
           "type": "text",
           "settings": {
@@ -39,8 +46,8 @@
         "image_3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-carpark.jpg",
-            "alt": "Diane in the car park with Buster's head out of the back window",
+            "image": "shopify://shop_images/lymphur-pl-waiting-room.jpg",
+            "alt": "Diane and Buster waiting together in the vet clinic waiting room",
             "caption": ""
           }
         },
@@ -348,6 +355,7 @@
         }
       },
       "block_order": [
+        "text_intro",
         "text_1",
         "text_2",
         "image_3",
