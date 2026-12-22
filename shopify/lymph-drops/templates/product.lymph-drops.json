@@ -127,68 +127,6 @@
         "accordion_13"
       ]
     },
-    "photos": {
-      "type": "lp-photo-strip",
-      "settings": {
-        "heading": "Part of every dinner time",
-        "text": "<p>A few drops on food, once a day. Made for adult and senior dogs of every shape and size.</p>",
-        "tone": "cream",
-        "pad_top": 80,
-        "pad_bottom": 80
-      },
-      "blocks": {
-        "photo_1": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image8-life-boxer.jpg",
-            "caption": "Dinner time"
-          }
-        },
-        "photo_2": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image9-life-lab.jpg",
-            "caption": "One bottle, every day"
-          }
-        },
-        "photo_3": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image10-life-walk.jpg",
-            "caption": "Back out on walks"
-          }
-        },
-        "photo_4": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image11-life-sofa.jpg",
-            "caption": "Rest and recovery"
-          }
-        },
-        "photo_5": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image2-dog.jpg",
-            "caption": "For adult & senior dogs"
-          }
-        },
-        "photo_6": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/mirevia-pet-lymph-image3-dropper.jpg",
-            "caption": "Straight onto food"
-          }
-        }
-      },
-      "block_order": [
-        "photo_1",
-        "photo_2",
-        "photo_3",
-        "photo_4",
-        "photo_5",
-        "photo_6"
-      ]
-    },
     "problem": {
       "type": "lp-problem",
       "settings": {
@@ -787,7 +725,6 @@
   },
   "order": [
     "main",
-    "photos",
     "problem",
     "vet",
     "mechanism",
