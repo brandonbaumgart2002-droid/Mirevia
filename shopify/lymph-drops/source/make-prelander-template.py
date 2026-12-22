@@ -226,7 +226,7 @@ tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "date": "Updated December 2026",
   "hero_image": IMG("hero-split"), "hero_alt": "What you feel: a soft lump behind Buster’s front leg. What’s going on underneath: lymph moving slowly at the armpit", "hero_caption": "",
   "skip_text": "Want to skip ahead? Click to see what finally helped Buster",
-  "sticky_text": "Lymphur · 90-day money-back guarantee", "sticky_label": "See if it's available"},
+  "sticky_text": "Lymphur · 90-day money-back guarantee", "sticky_label": ""},
   "blocks": bdict, "block_order": order}}, "order": ["main"]}
 print(len(order), "blocks")
 json.dump(tpl, open("/home/user/Mirevia/shopify/lymph-drops/templates/page.lymph-prelander.json", "w"), ensure_ascii=False, indent=2)
