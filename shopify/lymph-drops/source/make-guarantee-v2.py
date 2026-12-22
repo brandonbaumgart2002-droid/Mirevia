@@ -1,11 +1,11 @@
 """Paw Flow 90-day guarantee image, v2 (2048x2048).
 Lifestyle photo + seal + checklist that spells out the offer.
 Fonts: Poppins (OFL) in the scratchpad fonts folder."""
-import math, sys
+import math, sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 F = '/tmp/claude-0/s/596577626320/scratchpad/fonts/'
-SRC = '/home/user/Mirevia/shopify/lymph-drops/images/mirevia-pet-lymph-image9-life-lab-v2.jpg'
+SRC = os.environ.get('GSRC', '/home/user/Mirevia/shopify/lymph-drops/images/mirevia-pet-lymph-image9-life-lab-v2.jpg')
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/Mirevia/shopify/lymph-drops/images/mirevia-pet-lymph-guarantee-v2.jpg'
 GREEN = (27, 75, 67); GREEN_D = (20, 58, 52); ORANGE = (217, 119, 43); CREAM = (247, 242, 230)
 INK = (43, 64, 59); WHITE = (255, 255, 255)
