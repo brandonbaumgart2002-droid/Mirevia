@@ -144,6 +144,32 @@ bdict = {"text_intro": {"type": "text", "settings": {"heading": "", "text": P(
  "“It’s just a lipoma.”", "“It’s harmless.”", "“Just keep an eye on it.”",
  "So you keep an eye on it.", "And then you find another one.", "And another.")}}, **bdict}
 order.insert(0, "text_intro")
+# Belief-shift section straight after the intro (fixed keys)
+beliefs = {
+ "text_tried": {"type": "text", "settings": {"heading": "", "text": P(
+  "Maybe you’ve paid for the needle test, then the recheck, then the next recheck.",
+  "Maybe you’ve been quoted a couple of thousand dollars to have one cut out.",
+  "Maybe you’ve switched his food, trimmed his portions and added an extra walk, because someone told you a leaner dog gets fewer lumps.",
+  "Maybe there’s turmeric, fish oil or turkey tail going into his bowl right now.",
+  "And still, every few months, your hand finds something new.",
+  "<strong>You’re not doing anything wrong. And you’re not imagining it.</strong>",
+  "I was right there with Buster. What finally changed things for me was noticing that almost everything I’d tried was aimed at the lump. Nothing was aimed at the reason they kept turning up.")}},
+ "text_wrong": {"type": "text", "settings": {"heading": "Why Nothing You’ve Tried Has Worked", "list_style": "cross", "text": P(
+  "It tends to go the same way. A soft lump on his chest. Then one on his side. Then one tucked behind his front leg.",
+  "So you do what you’re told, or what the internet tells you. And here’s what you get:") + UL(
+  "<strong>Watching and waiting</strong> → nothing changes, so the lumps keep coming.",
+  "<strong>Surgery</strong> → one lump gone, and nothing done about why it formed. So many owners find a new one a few months later.",
+  "<strong>Diet changes</strong> → they change what goes into the bowl. They don’t touch what’s already sitting in the tissue.",
+  "<strong>Weight loss</strong> → his waist gets smaller. The lumps don’t.",
+  "<strong>Turkey tail</strong> → made for immune support. A soft fatty lump isn’t an immune problem.",
+  "<strong>Turmeric and fish oil</strong> → aimed at inflammation. Lovely for a shiny coat. The lumps stay where they are.")}},
+ "image_tried": {"type": "image", "settings": {"image": IMG("tried"), "alt": "Everything an owner tried for their dog’s lumps, each crossed out in red marker", "caption": ""}},
+ "text_never": {"type": "text", "settings": {"heading": "", "text": P(
+  "That’s why you see nothing… then a little something… then nothing again.",
+  "<strong>Because the lump was never the real problem.</strong> I worked that out the slow way, with my own dog.")}},
+}
+bdict.update(beliefs)
+order[1:1] = list(beliefs)
 tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "heading_font": "poppins_n7", "body_font": "poppins_n4", "cta_link": PDP,
   "masthead_title": "Senior Dog Journal", "masthead_badge": "Advertorial",

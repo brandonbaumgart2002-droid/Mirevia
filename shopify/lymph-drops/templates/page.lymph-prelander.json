@@ -352,10 +352,44 @@
           "settings": {
             "text": "<p>Always have any new lump checked by your vet. Lymphur is a herbal supplement that supports healthy lymphatic function. It is not intended to diagnose, treat, cure or prevent any disease, and it is not a substitute for veterinary care. Talk to your vet before starting any supplement, especially if your dog is pregnant, nursing or on medication. Individual results vary.</p><p>This is a dramatised story. Diane and Buster are illustrative, and their photos are illustrations, not customer photos.</p>"
           }
+        },
+        "text_tried": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>Maybe you’ve paid for the needle test, then the recheck, then the next recheck.</p><p>Maybe you’ve been quoted a couple of thousand dollars to have one cut out.</p><p>Maybe you’ve switched his food, trimmed his portions and added an extra walk, because someone told you a leaner dog gets fewer lumps.</p><p>Maybe there’s turmeric, fish oil or turkey tail going into his bowl right now.</p><p>And still, every few months, your hand finds something new.</p><p><strong>You’re not doing anything wrong. And you’re not imagining it.</strong></p><p>I was right there with Buster. What finally changed things for me was noticing that almost everything I’d tried was aimed at the lump. Nothing was aimed at the reason they kept turning up.</p>"
+          }
+        },
+        "text_wrong": {
+          "type": "text",
+          "settings": {
+            "heading": "Why Nothing You’ve Tried Has Worked",
+            "list_style": "cross",
+            "text": "<p>It tends to go the same way. A soft lump on his chest. Then one on his side. Then one tucked behind his front leg.</p><p>So you do what you’re told, or what the internet tells you. And here’s what you get:</p><ul><li><strong>Watching and waiting</strong> → nothing changes, so the lumps keep coming.</li><li><strong>Surgery</strong> → one lump gone, and nothing done about why it formed. So many owners find a new one a few months later.</li><li><strong>Diet changes</strong> → they change what goes into the bowl. They don’t touch what’s already sitting in the tissue.</li><li><strong>Weight loss</strong> → his waist gets smaller. The lumps don’t.</li><li><strong>Turkey tail</strong> → made for immune support. A soft fatty lump isn’t an immune problem.</li><li><strong>Turmeric and fish oil</strong> → aimed at inflammation. Lovely for a shiny coat. The lumps stay where they are.</li></ul>"
+          }
+        },
+        "image_tried": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-tried.jpg",
+            "alt": "Everything an owner tried for their dog’s lumps, each crossed out in red marker",
+            "caption": ""
+          }
+        },
+        "text_never": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>That’s why you see nothing… then a little something… then nothing again.</p><p><strong>Because the lump was never the real problem.</strong> I worked that out the slow way, with my own dog.</p>"
+          }
         }
       },
       "block_order": [
         "text_intro",
+        "text_tried",
+        "text_wrong",
+        "image_tried",
+        "text_never",
         "text_1",
         "text_2",
         "image_3",
