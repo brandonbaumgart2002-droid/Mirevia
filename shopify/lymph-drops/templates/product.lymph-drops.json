@@ -724,10 +724,10 @@
     "vet": {
       "type": "lp-vet",
       "settings": {
-        "image": "shopify://shop_images/ChatGPT_Image_Dec_22_2026_08_28_17_PM.png",
-        "image_alt": "Dr. Emily Hartwell, veterinarian, holding a bottle of Paw Flow",
+        "image": "shopify://shop_images/mirevia-vet-emily-hartwell.jpg",
+        "image_alt": "Dr. Emily Hartwell, veterinarian, in her clinic",
         "badge": "Vet-formulated",
-        "eyebrow": "Vet-formulated",
+        "eyebrow": "A word from our vet",
         "heading": "Why our vet wants you to look after your dog’s lymph",
         "text": "<p>Dr. Emily Hartwell sees it every week: an older dog, a soft lump, and an owner told to “just keep an eye on it”. Here’s what she wants every owner of an ageing dog to know.</p>",
         "quote": "An ageing dog’s lymphatic health deserves just as much attention as their joint and digestive health. Paw Flow™ was formulated to provide gentle daily lymphatic support.",

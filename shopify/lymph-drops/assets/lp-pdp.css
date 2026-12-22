@@ -675,3 +675,6 @@
 }
 .lp.lp-vet .lp-vet__card h3.lp-vet__card-title { font-family: var(--lp-display-override), sans-serif !important; color: #1B4B43 !important; letter-spacing: -0.01em; }
 .lp.lp-vet .lp-vet__card--hl h3.lp-vet__card-title { color: #fff !important; }
+.lp-vet .lp-vet__img { aspect-ratio: 4 / 5; object-position: center top; }
+.lp-vet .lp-vet__badge { bottom: auto; top: 16px; }
+@media (min-width: 900px) { .lp-vet .lp-vet__media { max-width: 500px; justify-self: center; width: 100%; } }
