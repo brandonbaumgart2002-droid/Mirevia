@@ -26,11 +26,15 @@ text("", P(
  "She was calm and kind, and I trusted her. I was so relieved I nearly cried in the car park.",
  "But by the time I got home, a quieter feeling had crept in. I felt helpless."))
 text("The nightly check", P(
- "So I kept an eye on it. Every night after dinner, I’d run my hand over that spot behind his leg.",
- "<em>Is it the same? Is it bigger? Is that a new one, or am I imagining it?</em>"))
-image("nightly", "A hand resting on Buster's side while he sleeps")
+ "So I kept an eye on it, exactly like I was told. Every night after dinner, I’d run my hand over that spot behind his leg.",
+ "<em>Is it the same? Is it bigger? Is that a new one, or am I imagining it?</em>",
+ "For the first few weeks, I told myself it hadn’t changed."))
+image("nightly-split", "The same photo of Buster asleep on the rug in month 1 and month 4: by month 4 the lump behind his leg is bigger, there are two new lumps and the skin over the biggest one is red")
 text("", P(
- "I’d lie in bed afterwards, going over it again in my head. Buster would be snoring at the foot of the bed, completely unbothered. I was the one losing sleep."))
+ "By the fourth month, I couldn’t pretend anymore.",
+ "The lump behind his leg had gone from a grape to something closer to a golf ball. There was a new one on his side, and another on his chest. The skin over the biggest one had gone pink and sore, and he’d started licking at it.",
+ "<strong>I’d checked every single night. And all that checking hadn’t changed a thing.</strong>",
+ "I’d lie in bed afterwards, going over it in my head. Buster would be snoring at the foot of the bed, completely unbothered. I was the one losing sleep."))
 text("Stuck in the middle", P(
  "I asked about having it taken off. The answer was honest: for a dog his age, surgery means an anaesthetic, and it isn’t something you rush into for a lump that’s probably harmless. And I’d heard of people paying anywhere from $750 to $5,000.",
  "I didn’t want to put my old boy under. But I didn’t want to just sit there and watch, either.",
