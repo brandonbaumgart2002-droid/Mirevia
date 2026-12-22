@@ -90,7 +90,7 @@ BACKLOG = P(
  "Owners call it “acting old.”",
  "A lot of it is the backlog.")
 text("Something I could actually do", P(
- "Reading that, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.",
+ "Seeing it that way, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.",
  "For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.",
  "That’s how I found <strong>Lymphur™</strong> by Mirevia."))
 text("What’s inside", P(
@@ -215,6 +215,18 @@ bdict["image_blockage"] = {"type": "image", "settings": {"image": IMG("blockage"
 bdict["text_backlog"] = {"type": "text", "settings": {"heading": "", "text": BACKLOG}}
 _i = order.index(_k) + 1
 order[_i:_i] = ["image_blockage", "text_backlog"]
+bdict["text_common"] = {"type": "text", "settings": {"heading": "Why Common Solutions Fail (And Always Will)", "list_style": "cross", "text": P(
+ "Once I understood the drain, I went back through everything I’d tried for Buster and held each one up against it.") + UL(
+ "<strong>Watching and waiting.</strong> The drain stays slow, the waste keeps building and new lumps keep forming. Watching doesn’t move anything.",
+ "<strong>Surgery.</strong> It takes out one lump. The slow drain that let it form is still there, which is why so many owners end up hearing “there’s another one.”",
+ "<strong>Diet changes.</strong> Better food changes what goes in. It doesn’t clear out what’s already stuck in the tissue.",
+ "<strong>Weight loss.</strong> A leaner dog is a healthier dog. But fatty lumps tend to stay put when he slims down, which is why so many owners say the scale moved and the lumps didn’t.",
+ "<strong>More walks.</strong> The right idea, because moving is what pushes lymph along. But a slow, older drain needs more help than an extra lap of the block.",
+ "<strong>Turkey tail.</strong> It’s an immune mushroom. More immune support doesn’t help when the waste still has nowhere to go.",
+ "<strong>Turmeric and fish oil.</strong> They calm inflammation. They don’t move anything.") + P(
+ "<strong>Every one of them missed the same thing: the drain.</strong>",
+ "I don’t regret any of it. Good food and long walks are good for an old dog. But not one of those things was aimed at getting him flowing again.")}}
+order.insert(order.index("text_backlog") + 1, "text_common")
 tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "heading_font": "poppins_n7", "body_font": "poppins_n4", "cta_link": PDP,
   "masthead_title": "Senior Dog Journal", "masthead_badge": "Advertorial",

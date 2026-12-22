@@ -128,7 +128,7 @@
           "type": "text",
           "settings": {
             "heading": "Something I could actually do",
-            "text": "<p>Reading that, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.</p><p>For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.</p><p>That’s how I found <strong>Lymphur™</strong> by Mirevia.</p>"
+            "text": "<p>Seeing it that way, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.</p><p>For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.</p><p>That’s how I found <strong>Lymphur™</strong> by Mirevia.</p>"
           }
         },
         "text_15": {
@@ -405,6 +405,14 @@
             "heading": "",
             "text": "<p>The chest.</p><p>The armpits.</p><p>The flanks.</p><p>The belly.</p><p>The exact spots where I’d found every one of Buster’s lumps.</p><p><strong>Look at where your dog’s lumps are.</strong></p><p>That’s not a coincidence.</p><p>And it’s not just the lumps.</p><p>A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.</p><p>Owners call it “acting old.”</p><p>A lot of it is the backlog.</p>"
           }
+        },
+        "text_common": {
+          "type": "text",
+          "settings": {
+            "heading": "Why Common Solutions Fail (And Always Will)",
+            "list_style": "cross",
+            "text": "<p>Once I understood the drain, I went back through everything I’d tried for Buster and held each one up against it.</p><ul><li><strong>Watching and waiting.</strong> The drain stays slow, the waste keeps building and new lumps keep forming. Watching doesn’t move anything.</li><li><strong>Surgery.</strong> It takes out one lump. The slow drain that let it form is still there, which is why so many owners end up hearing “there’s another one.”</li><li><strong>Diet changes.</strong> Better food changes what goes in. It doesn’t clear out what’s already stuck in the tissue.</li><li><strong>Weight loss.</strong> A leaner dog is a healthier dog. But fatty lumps tend to stay put when he slims down, which is why so many owners say the scale moved and the lumps didn’t.</li><li><strong>More walks.</strong> The right idea, because moving is what pushes lymph along. But a slow, older drain needs more help than an extra lap of the block.</li><li><strong>Turkey tail.</strong> It’s an immune mushroom. More immune support doesn’t help when the waste still has nowhere to go.</li><li><strong>Turmeric and fish oil.</strong> They calm inflammation. They don’t move anything.</li></ul><p><strong>Every one of them missed the same thing: the drain.</strong></p><p>I don’t regret any of it. Good food and long walks are good for an old dog. But not one of those things was aimed at getting him flowing again.</p>"
+          }
         }
       },
       "block_order": [
@@ -428,6 +436,7 @@
         "text_13",
         "image_blockage",
         "text_backlog",
+        "text_common",
         "text_14",
         "text_15",
         "image_16",
