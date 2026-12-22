@@ -121,7 +121,7 @@
           "type": "text",
           "settings": {
             "heading": "",
-            "text": "<p>Now think about a senior dog.</p><p>He moves less every year. Shorter walks. Longer naps.</p><p>So the drain slows down.</p><p>And at the exact same time, the load goes up.</p><p>Years of processed kibble.</p><p>Lawn treatments he walks through and licks off his paws.</p><p>Less flow. More waste.</p><p><strong>That’s the lymphatic drainage blockage.</strong></p><p>The waste doesn’t leave. It gets stuck in the tissue.</p><p>And fat collects right along with it, under the skin, in the places where lymph naturally gathers.</p><p>The chest.</p><p>The armpits.</p><p>The flanks.</p><p>The belly.</p><p>The exact spots where I’d found every one of Buster’s lumps.</p><p><strong>Look at where your dog’s lumps are.</strong></p><p>That’s not a coincidence.</p><p>And it’s not just the lumps.</p><p>A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.</p><p>Owners call it “acting old.”</p><p>A lot of it is the backlog.</p>"
+            "text": "<p>Now think about a senior dog.</p><p>He moves less every year. Shorter walks. Longer naps.</p><p>So the drain slows down.</p><p>And at the exact same time, the load goes up.</p><p>Years of processed kibble.</p><p>Lawn treatments he walks through and licks off his paws.</p><p>Less flow. More waste.</p><p><strong>That’s the lymphatic drainage blockage.</strong></p><p>The waste doesn’t leave. It gets stuck in the tissue.</p><p>And fat collects right along with it, under the skin, in the places where lymph naturally gathers.</p>"
           }
         },
         "text_14": {
@@ -390,6 +390,21 @@
             "heading": "",
             "text": "<p>That’s why you see nothing… then a little something… then nothing again.</p><p><strong>Because the lump was never the real problem.</strong> I worked that out the slow way, with my own dog.</p>"
           }
+        },
+        "image_blockage": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-blockage.jpg",
+            "alt": "Under the skin: drainage slows, waste gets stuck, fat collects",
+            "caption": ""
+          }
+        },
+        "text_backlog": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>The chest.</p><p>The armpits.</p><p>The flanks.</p><p>The belly.</p><p>The exact spots where I’d found every one of Buster’s lumps.</p><p><strong>Look at where your dog’s lumps are.</strong></p><p>That’s not a coincidence.</p><p>And it’s not just the lumps.</p><p>A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.</p><p>Owners call it “acting old.”</p><p>A lot of it is the backlog.</p>"
+          }
         }
       },
       "block_order": [
@@ -411,6 +426,8 @@
         "text_11",
         "image_12",
         "text_13",
+        "image_blockage",
+        "text_backlog",
         "text_14",
         "text_15",
         "image_16",

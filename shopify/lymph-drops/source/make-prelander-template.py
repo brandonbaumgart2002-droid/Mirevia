@@ -75,7 +75,8 @@ text("", P(
  "Less flow. More waste.",
  "<strong>That’s the lymphatic drainage blockage.</strong>",
  "The waste doesn’t leave. It gets stuck in the tissue.",
- "And fat collects right along with it, under the skin, in the places where lymph naturally gathers.",
+ "And fat collects right along with it, under the skin, in the places where lymph naturally gathers."))
+BACKLOG = P(
  "The chest.", "The armpits.", "The flanks.", "The belly.",
  "The exact spots where I’d found every one of Buster’s lumps.",
  "<strong>Look at where your dog’s lumps are.</strong>",
@@ -83,7 +84,7 @@ text("", P(
  "And it’s not just the lumps.",
  "A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.",
  "Owners call it “acting old.”",
- "A lot of it is the backlog."))
+ "A lot of it is the backlog.")
 text("Something I could actually do", P(
  "Reading that, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.",
  "For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.",
@@ -205,6 +206,11 @@ beliefs = {
 }
 bdict.update(beliefs)
 order[1:1] = list(beliefs)
+_k = next(k for k in order if "naturally gathers." in bdict[k]["settings"].get("text", ""))
+bdict["image_blockage"] = {"type": "image", "settings": {"image": IMG("blockage"), "alt": "Under the skin: drainage slows, waste gets stuck, fat collects", "caption": ""}}
+bdict["text_backlog"] = {"type": "text", "settings": {"heading": "", "text": BACKLOG}}
+_i = order.index(_k) + 1
+order[_i:_i] = ["image_blockage", "text_backlog"]
 tpl = {"sections": {"main": {"type": "lp-adv", "settings": {
   "heading_font": "poppins_n7", "body_font": "poppins_n4", "cta_link": PDP,
   "masthead_title": "Senior Dog Journal", "masthead_badge": "Advertorial",
