@@ -543,3 +543,6 @@
 @media screen and (max-width: 749px) {
   .lp .lp-h1.lp-title__headline { font-size: 25px !important; line-height: 1.16; }
 }
+
+/* Bullets: avoid single-word last lines when they wrap */
+.lp .lp-bullets li > span { text-wrap: pretty; }
