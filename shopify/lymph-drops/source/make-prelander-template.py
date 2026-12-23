@@ -89,18 +89,29 @@ BACKLOG = P(
  "A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.",
  "Owners call it “acting old.”",
  "A lot of it is the backlog.")
-text("Something I could actually do", P(
- "Seeing it that way, I didn’t feel scared. I felt relieved. It wasn’t my fault and it wasn’t his. He’s getting older and moving less, like all of us.",
- "For the first time since that Tuesday, I had something to <em>work with</em>. I couldn’t turn back the clock. But I could support his body’s clean-up every single day, instead of just waiting for the next lump.",
- "That’s how I found <strong>Lymphur™</strong> by Mirevia."))
-text("What’s inside", P(
- "Lymphur is a <strong>vet-formulated blend of 7 herbs</strong> that have been used for generations to support healthy lymph flow. I liked that I could read every ingredient and understand why it’s there:"))
+text("What Finally Made Sense: The Backlog Flush", P(
+ "Once I saw the lumps as a drainage problem, the answer looked obvious.",
+ "You don’t need to boost anything.",
+ "<strong>You need to get the drain moving again.</strong>",
+ "And it has to happen in the right order, because a drain only clears from the open end.",
+ "That’s what I now call the Backlog Flush.",
+ "Three steps, every day.",
+ "<strong>1. Open the drain.</strong><br>Cleavers and red root. Two herbs used for generations to support healthy lymph flow.",
+ "<strong>2. Flush it out.</strong><br>Dandelion, burdock and milk thistle. Traditionally used to support the liver and kidneys, the two exits where the waste actually leaves.",
+ "<em>(The first sign it’s working is a funny one: more pee stops on walks in the first week.)</em>",
+ "<strong>3. Restore.</strong><br>Calendula and self-heal. They support the skin, coat and tissue the backlog has been sitting in.",
+ "<strong>Open. Flush. Restore.</strong>",
+ "Skip a step and you’re just moving the backlog around."))
+text("", P(
+ "And the form matters.",
+ "Powders and chews have to be broken down first. Half the time a senior dog won’t even eat them. Buster picked around his for six weeks.",
+ "Liquid drops need nothing broken down. A few drops on food and he licks the bowl.",
+ "When I went looking for something that did all three steps, in drops, for dogs…",
+ "I found exactly one.",
+ "It’s called <strong>Lymphur™</strong> by Mirevia."))
 image("inside", "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled")
-text("", UL(
- "<strong>Cleavers and red root.</strong> The classic lymph herbs, traditionally the first ones herbalists reach for to keep things moving.",
- "<strong>Dandelion and burdock.</strong> Traditional cleansing herbs, used for generations to support the body’s natural clearing.",
- "<strong>Calendula and self-heal.</strong> Gentle herbs traditionally used to support healthy skin and tissue.",
- "<strong>Milk thistle.</strong> It supports healthy liver function, the body’s main filter, and it has been studied in dogs.") + P(
+text("", P(
+ "All 7 herbs are on the label, so I knew exactly what I was giving him.",
  "It isn’t a pill. It’s a few drops on his dinner, dosed by his weight. It’s alcohol-free, and it tastes of bacon."))
 cta("See if Lymphur is available for your dog", "90-day money-back guarantee · Global free shipping")
 text("“Will he even take it?”", P(
