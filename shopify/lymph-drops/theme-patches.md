@@ -32,3 +32,13 @@ green/cream/orange palette. Edit it in the theme editor on the product page.
 - Packaging reference: images/packaging-v2/lymphur-packaging-v3.png. Hero, benefits, compare-us and tiers built from it by source/make-lymphur-composites.py; guarantee by make-guarantee-v2.py (GSRC=lymphur-life-lab.jpg).
 - Pre-landers v1 + v2 (commit acb7667f): "It's called Lymphur™." (no "by Mirevia"); lymphur-pl-inside-v2.jpg and lymphur-pl-offer-v2.jpg (new packaging; Burdock tag hand-fixed); image pair uses lymphur-dropper.jpg.
 - Product handle mirevia-pet-lymph-support-drops -> lymphur (23 Dec 2026). Shopify 301 redirect /products/mirevia-pet-lymph-support-drops -> /products/lymphur (keeps ?variant=). Pre-lander CTAs and lp-adv.liquid default link updated (theme commit 6654066c).
+
+## Lymphur header, menu, contact and policy pages (23 Dec 2026, theme commits 51372cb9, 30144a26, 50969e7e)
+- New store menu `lymphur-menu`: Home -> Lymphur product (follows the handle), Contact -> /pages/contact.
+- snippets/lymphur-scope.liquid (new): prints "lym" on product.lymph-drops, the lymph pre-landers, page.contact and every policy page.
+- sections/header.liquid: prepended a block that captures lym_scope and sets `logo_href` (/products/lymphur on Lymphur pages, else the logo_link setting) and `hdr_menu` (lymphur-menu on Lymphur pages, else the menu setting). Replaced `section.settings.logo_link | default: routes.root_url` with `logo_href`, the logo condition with `lym_scope == 'lym'`, and passes `menu: hdr_menu` to header-drawer / dropdown / mega menu.
+- snippets/header-drawer, header-dropdown-menu, header-mega-menu: `section.settings.menu.links` -> `menu.links`.
+- layout/theme.liquid: lym_scope captured next to site_brand; body gets `lym-site` and no `pp-site` on Lymphur pages; Lymphur footer (footer-pet-group) on all Lymphur pages; lp-pdp.css + lymphur-site.css loaded on contact and policy pages.
+- sections/custom-footer.liquid: pp_footer forced off on Lymphur pages (keeps the green Lymphur footer palette).
+- assets/lymphur-site.css (new) and templates/page.contact.json (Lymphur copy; FAQ answers reused from the product page FAQ).
+- Policies: the app has no write_legal_policies scope, so policy text is drafted in policies/ for pasting in Settings > Policies.

@@ -1,0 +1,51 @@
+/* Lymphur brand styling for the contact page and the store policies (loaded only there, body.lym-site). */
+@font-face { font-family: Poppins; font-weight: 400; font-style: normal; font-display: swap; src: url("/cdn/fonts/poppins/poppins_n4.0ba78fa5af9b0e1a374041b3ceaadf0a43b41362.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-style: normal; font-display: swap; src: url("/cdn/fonts/poppins/poppins_n6.aa29d4918bc243723d56b59572e18228ed0786f6.woff2") format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-style: normal; font-display: swap; src: url("/cdn/fonts/poppins/poppins_n7.56758dcf284489feb014a026f3727f2f20a54626.woff2") format("woff2"); }
+
+body.lym-site {
+  --lp-display-override: Poppins, sans-serif;
+  --lp-body-override: Poppins, sans-serif;
+  --mv-ink: #1d2a22;
+  --mv-ink-muted: #56645b;
+  --mv-canvas: #ffffff;
+  --mv-parchment: #F7F2E6;
+  --mv-blush: #E7EFE4;
+  --mv-tile: #1B4B43;
+  --mv-on-dark: #F7F2E6;
+  --mv-on-dark-muted: #CFE0D9;
+  --mv-hairline: #E6DEC9;
+  --mv-hairline-dark: rgba(247, 242, 230, 0.2);
+  --mv-accent: #D9772B;
+  --mv-accent-on-dark: #F2B47E;
+  --mv-btn: #D9772B;
+  --mv-btn-hover: #C0651F;
+  --mv-font-display: Poppins, sans-serif;
+  --mv-font-body: Poppins, sans-serif;
+  --mv-shadow-product: 3px 8px 30px rgba(27, 75, 67, 0.18);
+  background: #ffffff;
+  color: #1d2a22;
+  font-family: Poppins, sans-serif;
+}
+
+/* Contact page sections */
+.lym-site .mv :is(h1, h2, h3, .mv-h1, .mv-h2, .mv-h3) { font-family: Poppins, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em; color: #1B4B43; }
+.lym-site .mv :is(p, li, label, input, textarea, button, summary) { font-family: Poppins, sans-serif; }
+.lym-site .mv a:not([class*="btn"]) { color: #1B4B43; text-decoration-color: #D9772B; }
+.lym-site .mv :is(input, textarea):focus { border-color: #D9772B !important; box-shadow: 0 0 0 3px rgba(217, 119, 43, 0.2) !important; outline: none; }
+.lym-site .mv :is(button[type="submit"], .mv-btn) { background: #D9772B !important; border-color: #D9772B !important; color: #ffffff !important; font-weight: 600; }
+.lym-site .mv :is(button[type="submit"], .mv-btn):hover { background: #C0651F !important; border-color: #C0651F !important; }
+
+/* Policy pages */
+.lym-site .shopify-policy__container { font-family: Poppins, sans-serif; color: #1d2a22; max-width: 780px; padding: 48px 20px 80px; }
+.lym-site .shopify-policy__title { border-bottom: 3px solid #C9A13B; padding-bottom: 18px; margin-bottom: 28px; text-align: left; }
+.lym-site .shopify-policy__title h1 { font-family: Poppins, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.02em; color: #1B4B43; font-size: clamp(30px, 5vw, 42px); margin: 0; }
+.lym-site .shopify-policy__body { font-size: 16px; line-height: 1.7; }
+.lym-site .shopify-policy__body :is(h2, h3, h4) { font-family: Poppins, sans-serif !important; font-weight: 700 !important; color: #1B4B43; letter-spacing: -0.01em; margin: 32px 0 10px; }
+.lym-site .shopify-policy__body strong { color: #1B4B43; }
+.lym-site .shopify-policy__body a { color: #1B4B43; text-decoration: underline; text-decoration-color: #D9772B; text-underline-offset: 3px; }
+.lym-site .shopify-policy__body a:hover { color: #D9772B; }
+
+/* Headings: the theme's accent typography forces weight through --font-accent-weight */
+body.lym-site :is(.mv, .shopify-policy__container) { --font-accent-weight: 700; }
+body.lym-site .mv:not(#mv) :is(h1, h2, h3, h4, .mv-display, .mv-h2, .mv-h3), body.lym-site .shopify-policy__container :is(h1, h2, h3, h4) { color: #1B4B43 !important; font-weight: 700 !important; }

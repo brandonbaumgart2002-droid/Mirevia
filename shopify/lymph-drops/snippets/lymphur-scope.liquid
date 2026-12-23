@@ -1,0 +1,14 @@
+{%- comment -%} Outputs "lym" on pages that belong to the Lymphur brand: its product page, its pre-landers, the contact page and the store policies. {%- endcomment -%}
+{%- liquid
+  assign is_lym = false
+  if template.suffix == 'lymph-drops' or template.suffix contains 'lymph-prelander'
+    assign is_lym = true
+  elsif request.page_type == 'policy'
+    assign is_lym = true
+  elsif template.name == 'page' and template.suffix == 'contact'
+    assign is_lym = true
+  endif
+  if is_lym
+    echo 'lym'
+  endif
+-%}

@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "header": {
+      "type": "mirevia-page-header",
+      "settings": {
+        "eyebrow": "Contact",
+        "heading": "We're here to help",
+        "text": "Questions about your order, or not sure which bundle suits your dog? Send us a note and a real person will write back.",
+        "surface": "parchment"
+      }
+    },
+    "form": {
+      "type": "mirevia-contact",
+      "settings": {
+        "button_label": "Send message",
+        "success_text": "Thank you. We've got your message and will be in touch soon.",
+        "small_print": "We only use your details to reply to you.",
+        "aside_heading": "Before you write",
+        "surface": "canvas"
+      },
+      "blocks": {
+        "returns": {
+          "type": "link",
+          "settings": {
+            "title": "Returns and refunds",
+            "text": "90-day money-back guarantee. Nothing to send back.",
+            "link": "/policies/refund-policy"
+          }
+        },
+        "order": {
+          "type": "link",
+          "settings": {
+            "title": "Your order",
+            "text": "Sign in to see your orders and their status.",
+            "link": "/account/login"
+          }
+        },
+        "faq": {
+          "type": "link",
+          "settings": {
+            "title": "Common questions",
+            "text": "Dosing, shipping and what Lymphur™ is for.",
+            "link": "#faq"
+          }
+        },
+        "shop": {
+          "type": "link",
+          "settings": {
+            "title": "Choosing your bundle",
+            "text": "1, 2 or 3 bottles of Lymphur™ drops.",
+            "link": "shopify://products/lymphur"
+          }
+        }
+      },
+      "block_order": [
+        "returns",
+        "order",
+        "faq",
+        "shop"
+      ]
+    },
+    "faq": {
+      "type": "mirevia-faq",
+      "blocks": {
+        "what": {
+          "type": "question",
+          "settings": {
+            "question": "What is Lymphur™?",
+            "answer": "<p>A liquid herbal supplement for adult and senior dogs. You add it to their food once a day to support healthy lymph flow, comfortable movement and everyday energy. It's made for dogs whose vet has said a lump is probably fatty and to keep an eye on it.</p>"
+          }
+        },
+        "dose": {
+          "type": "question",
+          "settings": {
+            "question": "How much do I give?",
+            "answer": "<p>It depends on your dog's weight. See the dosage table on the <a href=\"/products/lymphur\">product page</a>, and always follow the directions on the label.</p>"
+          }
+        },
+        "ship": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are packed within 1-3 business days, then arrive in 6-12 business days. We email you tracking as soon as it ships. Global free shipping on every order.</p>"
+          }
+        },
+        "returns": {
+          "type": "question",
+          "settings": {
+            "question": "What if it's not right for us?",
+            "answer": "<p>You are covered by our 90-day money-back guarantee. Not happy within 90 days of delivery? Email us and we will refund you in full. You do not need to return anything.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "what",
+        "dose",
+        "ship",
+        "returns"
+      ],
+      "settings": {
+        "heading": "Quick answers",
+        "contact_text": "",
+        "contact_link": "/pages/contact",
+        "surface": "parchment"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "form",
+    "faq"
+  ]
+}
