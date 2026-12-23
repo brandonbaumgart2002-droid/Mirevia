@@ -1,0 +1,575 @@
+{
+  "sections": {
+    "main": {
+      "type": "lp-adv",
+      "settings": {
+        "heading_font": "poppins_n7",
+        "body_font": "poppins_n4",
+        "cta_link": "/products/mirevia-pet-lymph-support-drops",
+        "masthead_title": "Senior Dog Journal",
+        "masthead_badge": "Advertorial",
+        "eyebrow": "Senior dog care",
+        "headline": "The Hidden Lymphatic Drainage Blockage Causing Your Dog’s Fatty Lumps (And Why Watching It or Cutting It Out Always Fails)",
+        "subhead": "When I found the first soft lump on my 9-year-old Lab, watching and waiting felt like doing nothing. Here’s what I started to do that night instead.",
+        "byline": "By Diane, dog mum to Buster (9)",
+        "byline_note": "",
+        "date": "Updated December 2026 · 12 min read",
+        "hero_image": "shopify://shop_images/lymphur-pl-hero-split.jpg",
+        "hero_alt": "What you feel: a soft lump behind Buster’s front leg. What’s going on underneath: lymph moving slowly at the armpit",
+        "hero_caption": "",
+        "skip_text": "Want to skip ahead? Click to see what finally helped Buster",
+        "sticky_text": "Lymphur · 90-day money-back guarantee",
+        "sticky_label": ""
+      },
+      "blocks": {
+        "text_intro": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>If your dog has fatty lumps, you’ve probably been told the same thing every owner hears.</p><p>“It’s just a lipoma.”</p><p>“It’s harmless.”</p><p>“Just keep an eye on it.”</p><p>So you keep an eye on it.</p><p>And then you find another one.</p><p>And another.</p>"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "heading": "It started with a belly rub",
+            "text": "<p>It was a Tuesday night. Buster was flopped on his back on the rug, the way he’s done every night for nine years, waiting for his belly rub.</p><p>Then my fingers found it. A soft, squishy lump about the size of a grape, just behind his front leg.</p><p>He didn’t even notice. He just kicked his back leg like he always does, wanting me to keep going. I kept rubbing, but my mind was somewhere else.</p><p>If you’ve found one too, you know exactly how that moment feels.</p>"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "heading": "“Let’s just keep an eye on it”",
+            "text": "<p>I got him into our vet two days later. She felt it, checked it carefully and did a quick needle test.</p><p>“It looks like a fatty lump,” she said. “They’re very common in older dogs. Let’s just keep an eye on it.”</p>"
+          }
+        },
+        "image_3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-waiting-room.jpg",
+            "alt": "Diane and Buster waiting together in the vet clinic waiting room",
+            "caption": ""
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>She was calm and kind, and I trusted her. I was so relieved I nearly cried in the car park.</p><p>But by the time I got home, a quieter feeling had crept in. I felt helpless.</p>"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "heading": "The nightly check",
+            "text": "<p>So I kept an eye on it, exactly like I was told. Every night after dinner, I’d run my hand over that spot behind his leg.</p><p><em>Is it the same? Is it bigger? Is that a new one, or am I imagining it?</em></p><p>For the first few weeks, I told myself it hadn’t changed.</p>"
+          }
+        },
+        "image_6": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-nightly-split.jpg",
+            "alt": "The same photo of Buster asleep on the rug in month 1 and month 4: by month 4 the lump behind his leg is bigger, there are two new lumps and the skin over the biggest one is red",
+            "caption": ""
+          }
+        },
+        "text_7": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>By the fourth month, I couldn’t pretend anymore.</p><p>The lump behind his leg had gone from a grape to something closer to a golf ball. There was a new one on his side, and another on his chest. The skin over the biggest one had gone pink and sore, and he’d started licking at it.</p><p><strong>I’d checked every single night. And all that checking hadn’t changed a thing.</strong></p><p>I’d lie in bed afterwards, going over it in my head. Buster would be snoring at the foot of the bed, completely unbothered. I was the one losing sleep.</p>",
+            "box": "problem"
+          }
+        },
+        "text_8": {
+          "type": "text",
+          "settings": {
+            "heading": "Stuck in the middle",
+            "text": "<p>I asked about having it taken off. The answer was honest: for a dog his age, surgery means an anaesthetic, and it isn’t something you rush into for a lump that’s probably harmless. And I’d heard of people paying anywhere from $750 to $5,000.</p><p>I didn’t want to put my old boy under. But I didn’t want to just sit there and watch, either.</p><p>It felt like I only had two choices: do nothing, or do surgery. Neither felt right.</p><p>What I wanted was simple. I wanted to <em>do</em> something for him. Something gentle. Something I could start now, not later.</p>"
+          }
+        },
+        "text_9": {
+          "type": "text",
+          "settings": {
+            "heading": "Searching at 11pm",
+            "text": "<p>I did what we all do. I went looking online late at night.</p><p>Most of what I found didn’t help. Supplement ads with stock photos, reviews that read like they were written by robots, and not one single real picture of a real dog.</p><p>I nearly gave up. Then I came across something that changed how I saw the whole thing. It wasn’t about the lump at all. It was about what’s happening underneath the skin.</p>"
+          }
+        },
+        "text_10": {
+          "type": "text",
+          "settings": {
+            "heading": "The Shocking Hidden Cause: Lymphatic Drainage Blockage",
+            "text": "<p>We’ve been looking at this backwards.</p><ul><li>It’s not “just old age.”</li><li>It’s not “just bad Lab genes.”</li><li>It’s not “just too much kibble.”</li></ul><p><strong>Here’s what’s actually happening.</strong></p>",
+            "list_style": "cross"
+          }
+        },
+        "text_11": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>Your dog has a drain.</p><p>It’s called the lymphatic system.</p><p>Its job is to collect waste from his tissues: old cells, extra fat, leftovers from everything he eats, swallows and absorbs. Then it carries all of it back into his bloodstream, so his liver and kidneys can clear it out of his body.</p><p>But this drain has one strange weakness.</p><p><strong>It has no pump.</strong></p><p>His heart pumps blood. Nothing pumps lymph.</p><p><strong>Lymph only moves when your dog moves.</strong></p><p>Every step, every stretch, every zoomie squeezes it along.</p>"
+          }
+        },
+        "image_12": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-diagram.jpg",
+            "alt": "How lymph moves: it keeps flowing when a dog walks and slows down when it rests a lot",
+            "caption": ""
+          }
+        },
+        "text_13": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>Now think about a senior dog.</p><p>He moves less every year. Shorter walks. Longer naps.</p><p>So the drain slows down.</p><p>And at the exact same time, the load goes up.</p><p>Years of monthly flea and tick chews.</p><p>Heartworm pills.</p><p>Rounds of antibiotics and steroids.</p><p>Processed kibble.</p><p>Lawn treatments he walks through and licks off his paws.</p><p><em>One important note: please don’t stop any of these. Flea, tick and heartworm prevention protects your dog from serious illness, and his medication is your vet’s call. I kept every one of Buster’s. This is about helping his body clear the load, not cutting things out.</em></p><p>Less flow. More waste.</p><p><strong>That’s the lymphatic drainage blockage.</strong></p><p>The waste doesn’t leave. It gets stuck in the tissue.</p><p>And fat collects right along with it, under the skin, in the places where lymph naturally gathers.</p>"
+          }
+        },
+        "text_14": {
+          "type": "text",
+          "settings": {
+            "heading": "What Finally Made Sense: The Backlog Flush",
+            "text": "<p>Once I saw the lumps as a drainage problem, the answer looked obvious.</p><p>You don’t need to boost anything.</p><p><strong>You need to get the drain moving again.</strong></p><p>And it has to happen in the right order, because a drain only clears from the open end.</p><p>That’s what I now call the Backlog Flush. Three steps, every day:</p><ul><li><strong>Open the drain</strong>Cleavers and red root. Two herbs used for generations to support healthy lymph flow.<em>Best for: getting a sluggish drain moving again.</em></li><li><strong>Flush it out</strong>Dandelion, burdock and milk thistle. Traditionally used to support the liver and kidneys, the two exits where the waste actually leaves. (The first sign it’s working is a funny one: more pee stops on walks in the first week.)<em>Best for: helping the waste actually leave.</em></li><li><strong>Restore</strong>Calendula and self-heal. They support the skin, coat and tissue the backlog has been sitting in.<em>Best for: skin, coat and the tissue around the lumps.</em></li></ul><p><strong>Open. Flush. Restore.</strong> Skip a step and you’re just moving the backlog around.</p>",
+            "list_style": "steps"
+          }
+        },
+        "text_15": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>And the form matters.</p><p>Powders and chews have to be broken down first. Half the time a senior dog won’t even eat them. Buster picked around his for six weeks.</p><p>Liquid drops need nothing broken down. A few drops on food and he licks the bowl.</p><p>When I went looking for something that did all three steps, in drops, for dogs…</p><p>I found exactly one.</p><p>It’s called <strong>Lymphur™</strong> by Mirevia.</p>"
+          }
+        },
+        "image_16": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-inside.jpg",
+            "alt": "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled",
+            "caption": ""
+          }
+        },
+        "text_17": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>All 7 herbs are on the label, so I knew exactly what I was giving him. No pills, no wrestling, no hiding things in cheese.</p>"
+          }
+        },
+        "cta_18": {
+          "type": "cta",
+          "settings": {
+            "label": "Try Lymphur risk-free for 90 days",
+            "note": "90-day money-back guarantee · Global free shipping"
+          }
+        },
+        "text_19": {
+          "type": "text",
+          "settings": {
+            "heading": "“Will he even take it?”",
+            "text": "<p>That was my first worry. Buster can find a pill hidden in a meatball from across the room and spit it out in total disgust.</p><p>I put the drops on his dinner that first night. He licked the bowl clean and didn’t sniff twice.</p>"
+          }
+        },
+        "image_pair_20": {
+          "type": "image_pair",
+          "settings": {
+            "image_1": "shopify://shop_images/mirevia-lymphur-dropper.jpg",
+            "alt_1": "Lymphur drops going onto a dog's dinner",
+            "caption_1": "A few drops on dinner",
+            "image_2": "shopify://shop_images/lymphur-pl-bowl.jpg",
+            "alt_2": "Buster licking his empty bowl clean",
+            "caption_2": "…and the bowl, licked clean"
+          }
+        },
+        "text_21": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>And for the first time in weeks, I went to bed feeling like I’d done something for him instead of just watching.</p>"
+          }
+        },
+        "text_22": {
+          "type": "text",
+          "settings": {
+            "heading": "“Is it safe for an old dog?”",
+            "text": "<p>That mattered most to me. Lymphur is made from herbs with a long history of traditional use. It’s alcohol-free and dosed by weight, so a 30 kg Lab and a 6 kg terrier each get the right amount.</p><p>I still checked with our vet before starting, and I’d tell anyone to do the same, especially if your dog is on other medication.</p>"
+          }
+        },
+        "text_23": {
+          "type": "text",
+          "settings": {
+            "heading": "“Isn’t it just another supplement?”",
+            "text": "<p>I asked myself that too. Here’s what made it different for me:</p><ul><li><strong>It has a reason.</strong> It’s built around one idea I could understand: supporting healthy lymph flow in a dog who moves less than he used to.</li><li><strong>It’s gentle.</strong> Herbs with a long history of traditional use, not a harsh cleanse.</li><li><strong>It’s easy.</strong> No pills, no wrestling, no hiding things in cheese. A few drops on dinner, about five seconds a day.</li></ul>"
+          }
+        },
+        "text_24": {
+          "type": "text",
+          "settings": {
+            "heading": "What I tracked, week by week",
+            "text": "<p>I’m a list person, so I kept a notebook. Every Sunday I measured the lump with a soft sewing tape and took a photo in the same spot and the same light. I send those photos to our vet before each check-up, so she sees the whole picture.</p>"
+          }
+        },
+        "image_25": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-notebook.jpg",
+            "alt": "Diane's notebook of weekly notes, a sewing tape and a phone photo of Buster on a walk",
+            "caption": ""
+          }
+        },
+        "text_26": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>What a supplement does to a lump is your vet’s call, not mine. But here’s what I wrote down about Buster himself:</p><ul><li><strong>Week 1:</strong> He wanted out for a wee a little more often for the first few days. I’d read this can be a gentle sign a blend like this is starting, and it settled quickly. Mostly he was his usual self, and I felt calmer.</li><li><strong>Week 2:</strong> He was waiting by the door for his walk before I’d even picked up the lead. He hadn’t done that in months.</li><li><strong>Week 3:</strong> We added a second lap of the block. His idea, not mine. More movement, which is exactly what that drain likes.</li><li><strong>Week 4:</strong> My sister came over and said, “His coat’s shiny. What are you feeding him?” He just seems more comfortable in himself.</li></ul><p>Energy often shows within days, and coat and comfort tend to come through in weeks 2 to 4. Every dog is different, so I treat it as a daily habit, not a quick fix.</p>",
+            "box": "solution"
+          }
+        },
+        "text_27": {
+          "type": "text",
+          "settings": {
+            "heading": "What our vet said",
+            "text": "<p>At Buster’s next check-up, I showed our vet the bottle and my notebook. She looked over my photos and told me to keep doing what I was doing: the drops, the walks and the check-ups.</p>"
+          }
+        },
+        "quote_28": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/mirevia-vet-emily-hartwell.jpg",
+            "quote": "Supporting a healthy lymphatic system becomes increasingly important as dogs age. Gentle daily support, alongside regular veterinary check-ups, may help maintain their overall health, comfort and wellbeing.",
+            "name": "Dr. Emily Hartwell",
+            "role": "veterinarian"
+          }
+        },
+        "text_29": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>That’s how veterinarian Dr. Emily Hartwell puts it, and it’s exactly what I needed to hear: keep the check-ups, and add gentle support every day.</p>"
+          }
+        },
+        "text_30": {
+          "type": "text",
+          "settings": {
+            "heading": "What other dog parents are saying",
+            "text": ""
+          },
+          "disabled": true
+        },
+        "testimonial_31": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Every time I gave Charlie a belly rub, I found myself worrying about his fatty lumps. I came across Lymphur™ while looking for ways to support his health as he gets older. I just want to give him the best possible care in his golden years.",
+            "name": "Susan",
+            "dog": "Charlie (11)"
+          },
+          "disabled": true
+        },
+        "testimonial_32": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Bella has been by my side for 12 years, and watching her get older isn’t easy. I wanted something gentle that I could incorporate into her daily wellness routine alongside her regular vet visits. Lymphur™ caught my attention for exactly that reason.",
+            "name": "Michelle",
+            "dog": "Bella (12)"
+          },
+          "disabled": true
+        },
+        "testimonial_33": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Max is getting older, but he’ll always be my little puppy. I’ve become much more conscious of his health over the past few years. Looking after his lymphatic health is something I wanted to discuss with our vet as part of his everyday care.",
+            "name": "David",
+            "dog": "Max (10)"
+          },
+          "disabled": true
+        },
+        "text_34": {
+          "type": "text",
+          "settings": {
+            "heading": "More good walks, more good years",
+            "text": "<p>Buster turned ten last month. He still flops on the rug every night for his belly rub, and I still check that spot, because I always will.</p><p>But it feels different now. I’m not just watching and worrying. I’m doing something for him every day, at dinner, in about five seconds.</p>"
+          }
+        },
+        "image_35": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-walk.jpg",
+            "alt": "Diane and Buster on a slow evening walk at golden hour",
+            "caption": ""
+          }
+        },
+        "text_36": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>The second lap of the block is ours now. So is the sunny spot at the park where he likes to lie and watch the other dogs. I want as many more of those walks as I can get.</p><p>I’ve made peace with something, too. I’ve stopped dreading every birthday and stopped blaming myself for not finding that lump sooner. He’s getting older. So am I. We’re doing it together, and I’m doing what I can for him.</p><p>If your vet has told you to keep an eye on it, and you’ve been checking that spot every night, I hope this helps.</p><p><strong>Keep an eye on it, yes. And then do something.</strong></p>"
+          }
+        },
+        "text_37": {
+          "type": "text",
+          "settings": {
+            "heading": "Tonight, after dinner",
+            "text": "<p>But I know where you might be right now, because I was there.</p><p>Tonight, after dinner, your hand will find that spot again. You’ll feel for it, and you’ll wonder whether it’s the same. Then you’ll lie awake going over it.</p>"
+          }
+        },
+        "image_38": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-tonight.jpg",
+            "alt": "A hand on a sleeping dog's side late at night",
+            "caption": ""
+          }
+        },
+        "text_39": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>And you’ll still be stuck between the same two choices: keep watching and waiting, or think about surgery for a dog his age.</p><p><strong>There’s a third choice.</strong> It’s gentle, it’s daily, and you can start it at dinner tonight.</p>"
+          }
+        },
+        "offer_40": {
+          "type": "offer",
+          "settings": {
+            "heading": "Try Lymphur for your dog",
+            "image": "shopify://shop_images/lymphur-pl-offer.jpg",
+            "alt": "Three bottles of Lymphur with the free Gentle Massage Brush and Soothing Massage Gel",
+            "badge_top": "Money-back",
+            "badge_big": "90",
+            "badge_small": "Day guarantee",
+            "text": "<p>Most owners start with the <strong>90-Day Course</strong> (3 bottles), because a daily habit needs time to settle in. It’s the one I’d recommend.</p><p>With the 90-Day Course you also get 2 free gifts:</p>",
+            "gifts": "Gentle Massage Brush | For a gentle daily massage that keeps lymph moving. Buster thinks it’s just extra pats.\nSoothing Massage Gel | For dry, irritated skin on older dogs.",
+            "perks_heading": "You also get:",
+            "perks": "Global free shipping | on every order\nA 90-day money-back guarantee. | Try it for the full course. If you’re not happy, you get your money back.",
+            "urgency": "The free gifts are limited while stock lasts, so if you’d like the brush and the gel, the 90-Day Course is the one to choose now.",
+            "label": "Start his 90-Day Course + free gifts",
+            "link": "/products/mirevia-pet-lymph-support-drops?variant=53842095243544",
+            "note": "Takes you to the Lymphur page to choose your bundle"
+          }
+        },
+        "cta_41": {
+          "type": "cta",
+          "settings": {
+            "label": "Try Lymphur risk-free for 90 days",
+            "note": "90-day money-back guarantee · Global free shipping"
+          }
+        },
+        "ps_42": {
+          "type": "ps",
+          "settings": {
+            "text": "<p><strong>P.S.</strong> Tonight, when your hand finds that spot again, you can keep wondering, or you can know you’ve started doing something for him. If it isn’t right for your dog, the 90-day guarantee means you get your money back.</p>"
+          }
+        },
+        "disclaimer_43": {
+          "type": "disclaimer",
+          "settings": {
+            "text": "<p>Always have any new lump checked by your vet. Lymphur is a herbal supplement that supports healthy lymphatic function. It is not intended to diagnose, treat, cure or prevent any disease, and it is not a substitute for veterinary care. Talk to your vet before starting any supplement, especially if your dog is pregnant, nursing or on medication. Individual results vary.</p><p>This is a dramatised story. Diane and Buster are illustrative, and their photos are illustrations, not customer photos.</p>"
+          }
+        },
+        "text_tried": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>Maybe you’ve paid for the needle test, then the recheck, then the next recheck.</p><p>Maybe you’ve been quoted a couple of thousand dollars to have one cut out.</p><p>Maybe you’ve switched his food, trimmed his portions and added an extra walk, because someone told you a leaner dog gets fewer lumps.</p><p>Maybe there’s turmeric, fish oil or turkey tail going into his bowl right now.</p><p>And still, every few months, your hand finds something new.</p><p><strong>You’re not doing anything wrong. And you’re not imagining it.</strong></p><p>I was right there with Buster. What finally changed things for me was noticing that almost everything I’d tried was aimed at the lump. Nothing was aimed at the reason they kept turning up.</p>"
+          }
+        },
+        "text_wrong": {
+          "type": "text",
+          "settings": {
+            "heading": "Why Nothing You’ve Tried Has Worked",
+            "list_style": "cross",
+            "text": "<p>It tends to go the same way. A soft lump on his chest. Then one on his side. Then one tucked behind his front leg.</p><p>So you do what you’re told, or what the internet tells you. And here’s what you get:</p><ul><li><strong>Watching and waiting</strong> → nothing changes, so the lumps keep coming.</li><li><strong>Surgery</strong> → one lump gone, and nothing done about why it formed. So many owners find a new one a few months later.</li><li><strong>Diet changes</strong> → they change what goes into the bowl. They don’t touch what’s already sitting in the tissue.</li><li><strong>Weight loss</strong> → his waist gets smaller. The lumps don’t.</li><li><strong>Turkey tail</strong> → made for immune support. A soft fatty lump isn’t an immune problem.</li><li><strong>Turmeric and fish oil</strong> → aimed at inflammation. Lovely for a shiny coat. The lumps stay where they are.</li></ul>"
+          }
+        },
+        "image_tried": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-tried.jpg",
+            "alt": "Everything an owner tried for their dog’s lumps, each crossed out in red marker",
+            "caption": ""
+          }
+        },
+        "text_never": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>That’s why you see nothing… then a little something… then nothing again.</p><p><strong>Because the lump was never the real problem.</strong> I worked that out the slow way, with my own dog.</p>"
+          }
+        },
+        "image_blockage": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-blockage.jpg",
+            "alt": "Under the skin: drainage slows, waste gets stuck, fat collects",
+            "caption": ""
+          }
+        },
+        "text_backlog": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>The chest.</p><p>The armpits.</p><p>The flanks.</p><p>The belly.</p><p>The exact spots where I’d found every one of Buster’s lumps.</p><p><strong>Look at where your dog’s lumps are.</strong></p><p>That’s not a coincidence.</p><p>And it’s not just the lumps.</p><p>A backed-up drain makes a dog feel heavy. Stiff in the morning. Slow to get up. Tired on walks he used to love.</p><p>Owners call it “acting old.”</p><p>A lot of it is the backlog.</p>"
+          }
+        },
+        "text_common": {
+          "type": "text",
+          "settings": {
+            "heading": "Why Common Solutions Fail (And Always Will)",
+            "list_style": "cross",
+            "text": "<p>Once I understood the drain, I went back through everything I’d tried for Buster and held each one up against it.</p><ul><li><strong>Watching and waiting.</strong> The drain stays slow, the waste keeps building and new lumps keep forming. Watching doesn’t move anything.</li><li><strong>Surgery.</strong> It takes out one lump. The slow drain that let it form is still there, which is why so many owners end up hearing “there’s another one.”</li><li><strong>Diet changes.</strong> Better food changes what goes in. It doesn’t clear out what’s already stuck in the tissue.</li><li><strong>Weight loss.</strong> A leaner dog is a healthier dog. But fatty lumps tend to stay put when he slims down, which is why so many owners say the scale moved and the lumps didn’t.</li><li><strong>More walks.</strong> The right idea, because moving is what pushes lymph along. But a slow, older drain needs more help than an extra lap of the block.</li><li><strong>Turkey tail.</strong> It’s an immune mushroom. More immune support doesn’t help when the waste still has nowhere to go.</li><li><strong>Turmeric and fish oil.</strong> They calm inflammation. They don’t move anything.</li></ul><p><strong>Every one of them missed the same thing: the drain.</strong></p><p>I don’t regret any of it. Good food and long walks are good for an old dog. But not one of those things was aimed at getting him flowing again.</p>"
+          }
+        },
+        "image_scale": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-scale.jpg",
+            "alt": "Buster on the bathroom scale at 28.6 kg, leaner than before, with his fatty lumps still showing",
+            "caption": "Leaner, and the lumps were still there."
+          }
+        },
+        "text_signs": {
+          "type": "text",
+          "settings": {
+            "heading": "Does Your Dog Have Any of These?",
+            "text": "<ul><li>Soft lumps under the skin, especially on his chest, armpits, sides or belly</li><li>A new lump every few months, or old ones slowly getting bigger</li><li>Licking or nibbling at the same spot</li><li>Stiff and slow to get up in the morning</li><li>Tired halfway through walks he used to love</li><li>Looking heavier or puffier, even though he isn’t eating more</li><li>Napping more and playing less, so it just looks like he’s “getting old”</li></ul>",
+            "list_style": "checkbox",
+            "box": "problem"
+          }
+        },
+        "text_signs_after": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p>Three or more?</p><p>Most owners treat these as separate things. The lump goes to the vet. The stiffness gets put down to age. The tiredness gets put down to the weather.</p><p>At every check-up, Buster’s lumps got felt and measured. Nobody ever talked about what was going on underneath them.</p><p><strong>What if they all trace back to one system inside his body that nobody was looking at?</strong></p>"
+          }
+        },
+        "text_waiting": {
+          "type": "text",
+          "settings": {
+            "heading": "What Happens If You Just Keep Waiting",
+            "text": "<p>Fatty lumps are usually harmless. But “harmless” and “nothing to worry about” aren’t the same thing.</p><p>Left alone, this doesn’t usually stay the same. It builds.</p>"
+          }
+        },
+        "text_waiting_list": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<ul><li><strong>More lumps.</strong> One becomes two, then four. Every few months there’s a new one to find.</li><li><strong>Bigger lumps.</strong> They keep growing slowly. And the bigger they get, the bigger the surgery if he ever needs one taken out.</li><li><strong>Lumps in the way.</strong> One in the armpit or between the legs can start to rub, and change the way he walks and lies down.</li><li><strong>A slower dog.</strong> Shorter walks mean less movement. Less movement means a slower drain. And a slower drain means more backlog.</li></ul>",
+            "list_style": "cross",
+            "box": "problem"
+          }
+        },
+        "image_loop": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/lymphur-pl-loop.jpg",
+            "alt": "The lump loop: less movement, a slower drain, more backlog, more lumps, and round again",
+            "caption": ""
+          }
+        },
+        "text_waiting_end": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p><strong>It’s a loop. And every month you wait, it goes round again.</strong></p>"
+          }
+        },
+        "text_benefits": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<ul><li>Supports healthy lymph flow</li><li>Supports the liver and kidneys, where waste leaves the body</li><li>Supports skin, coat and everyday comfort</li><li>A few drops on dinner, dosed by his weight</li><li>Alcohol-free, and it tastes of bacon</li></ul>",
+            "list_style": "check",
+            "box": "solution"
+          }
+        },
+        "cta_vet": {
+          "type": "cta",
+          "settings": {
+            "label": "Try Lymphur risk-free for 90 days",
+            "note": "90-day money-back guarantee · Global free shipping"
+          }
+        },
+        "text_decision": {
+          "type": "text",
+          "settings": {
+            "heading": "The Decision I Almost Didn’t Make",
+            "text": "<p>Between the needle test, the rechecks and the surgery quotes, I’d already been looking at hundreds of dollars, and maybe thousands.</p><p>The 90-Day Course works out to less than a coffee a day. And it comes with a 90-day money-back guarantee.</p><p><strong>Not trying it would have been the strange decision.</strong></p><p>He’s not just getting old. He’s backed up. And that’s something you can actually do something about.</p>"
+          }
+        },
+        "faq_main": {
+          "type": "faq",
+          "settings": {
+            "heading": "Questions owners ask",
+            "items": "How soon will I notice anything? | Every dog is different. Some owners notice more energy and more pee stops on walks in the first week. Coat and comfort tend to come through over weeks 2 to 4, which is why most owners start with the 90-Day Course.\nWill it make his lumps go away? | We can’t promise that, and nobody honest can. Any lump should be checked by your vet, and what happens to a lump is your vet’s call. Lymphur is gentle daily support for healthy lymph flow.\nIs it safe with his other medication? | It’s made from herbs with a long history of traditional use, and it’s alcohol-free. Check with your vet before starting, especially if he’s on medication, and please don’t stop anything your vet has prescribed.\nHow do I give it? | A few drops on his dinner once a day, dosed by his weight. No pills, and nothing to hide in cheese.\nWhat does it taste like? | Bacon. Most dogs lick the bowl clean.\nWhat’s in it? | Cleavers, red root, dandelion, burdock, milk thistle, calendula and self-heal. All 7 herbs are on the label.\nWhat if it doesn’t work for my dog? | You’re covered by a 90-day money-back guarantee. If you’re not happy, you get your money back."
+          }
+        }
+      },
+      "block_order": [
+        "text_intro",
+        "text_tried",
+        "text_wrong",
+        "image_tried",
+        "text_never",
+        "text_1",
+        "text_2",
+        "image_3",
+        "text_4",
+        "text_5",
+        "image_6",
+        "text_7",
+        "text_8",
+        "text_9",
+        "text_signs",
+        "text_signs_after",
+        "text_10",
+        "text_11",
+        "image_12",
+        "text_13",
+        "image_blockage",
+        "text_backlog",
+        "text_waiting",
+        "text_waiting_list",
+        "image_loop",
+        "text_waiting_end",
+        "text_common",
+        "image_scale",
+        "text_14",
+        "text_15",
+        "image_16",
+        "text_benefits",
+        "text_17",
+        "cta_18",
+        "text_19",
+        "image_pair_20",
+        "text_21",
+        "text_22",
+        "text_23",
+        "text_24",
+        "image_25",
+        "text_26",
+        "text_27",
+        "quote_28",
+        "text_29",
+        "cta_vet",
+        "text_30",
+        "testimonial_31",
+        "testimonial_32",
+        "testimonial_33",
+        "text_34",
+        "image_35",
+        "text_36",
+        "text_37",
+        "image_38",
+        "text_39",
+        "text_decision",
+        "offer_40",
+        "cta_41",
+        "faq_main",
+        "ps_42",
+        "disclaimer_43"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

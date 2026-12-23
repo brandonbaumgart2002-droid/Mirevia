@@ -162,3 +162,38 @@
   .adv-seal__top, .adv-seal__small { font-size: 8px; }
   .adv-sticky__text { font-size: 13px; }
 }
+
+/* Callout boxes */
+.adv-box { margin: 8px 0 26px; padding: 20px 20px 4px; border-radius: 14px; }
+.adv-box > .adv-h2:first-child { margin-top: 0; }
+.adv-box--problem { background: #FCEFEC; border: 1.5px dashed #D27C6C; }
+.adv-box--problem strong { color: var(--adv-rust); }
+.adv-box--solution { background: #EEF5F1; border: 1.5px solid #9BC3AF; }
+.adv-box--solution strong { color: var(--adv-green); }
+
+/* Green ticks */
+.adv-text--check ul li { padding-left: 34px; }
+.adv-text--check ul li::before { content: "✓"; left: 0; top: 0.15em; width: 22px; height: 22px; border-radius: 50%; background: var(--adv-green); box-shadow: none; color: #fff; font-size: 13px; font-weight: 800; line-height: 22px; text-align: center; }
+
+/* Checklist boxes */
+.adv-text--checkbox ul li { padding-left: 36px; }
+.adv-text--checkbox ul li::before { content: ""; left: 0; top: 0.15em; width: 20px; height: 20px; border-radius: 5px; background: #fff; border: 2px solid var(--adv-rust); box-shadow: none; }
+
+/* Step cards */
+.adv-text--steps ul { gap: 14px; }
+.adv-text--steps ul { counter-reset: adv-step; }
+.adv-text--steps ul li { counter-increment: adv-step; padding: 16px 18px 16px; background: #EEF5F1; border: 1.5px solid #9BC3AF; border-radius: 14px; }
+.adv-text--steps ul li::before { content: "Step " counter(adv-step); position: static; display: inline-block; width: auto; height: auto; margin: 0 0 8px; padding: 3px 10px; border-radius: 6px; background: var(--adv-green); box-shadow: none; color: #fff; font-family: var(--adv-display); font-size: 12px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; }
+.adv-text--steps ul li strong:first-child { display: block; font-family: var(--adv-display); font-size: 18px; color: var(--adv-green); margin-bottom: 2px; }
+.adv-text--steps ul li em { display: block; margin-top: 8px; color: var(--adv-green); font-style: normal; font-weight: 600; font-size: 15px; }
+
+/* FAQ */
+.adv-faq { margin: 8px 0 26px; }
+.adv-faq__item { border-top: 1px solid var(--adv-line); }
+.adv-faq__item:last-child { border-bottom: 1px solid var(--adv-line); }
+.adv-faq__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 2px; font-family: var(--adv-display); font-weight: 600; font-size: 16px; color: var(--adv-ink); }
+.adv-faq__item summary::-webkit-details-marker { display: none; }
+.adv-faq__item summary::after { content: "+"; flex: 0 0 auto; font-size: 22px; font-weight: 400; color: var(--adv-green); line-height: 1; }
+.adv-faq__item[open] summary::after { content: "–"; }
+.adv-faq__item summary:focus-visible { outline: 3px solid var(--adv-orange); outline-offset: 2px; }
+.adv-faq__a p { margin: 0 0 16px; color: var(--adv-ink); }
