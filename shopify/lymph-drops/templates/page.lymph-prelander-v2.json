@@ -137,13 +137,13 @@
           "type": "text",
           "settings": {
             "heading": "",
-            "text": "<p>And the form matters.</p><p>Powders and chews have to be broken down first. Half the time a senior dog won’t even eat them. Buster picked around his for six weeks.</p><p>Liquid drops need nothing broken down. A few drops on food and he licks the bowl.</p><p>When I went looking for something that did all three steps, in drops, for dogs…</p><p>I found exactly one.</p><p>It’s called <strong>Lymphur™</strong> by Mirevia.</p>"
+            "text": "<p>And the form matters.</p><p>Powders and chews have to be broken down first. Half the time a senior dog won’t even eat them. Buster picked around his for six weeks.</p><p>Liquid drops need nothing broken down. A few drops on food and he licks the bowl.</p><p>When I went looking for something that did all three steps, in drops, for dogs…</p><p>I found exactly one.</p><p>It’s called <strong>Lymphur™</strong>.</p>"
           }
         },
         "image_16": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-inside.jpg",
+            "image": "shopify://shop_images/lymphur-pl-inside-v2.jpg",
             "alt": "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled",
             "caption": ""
           }
@@ -172,7 +172,7 @@
         "image_pair_20": {
           "type": "image_pair",
           "settings": {
-            "image_1": "shopify://shop_images/mirevia-lymphur-dropper.jpg",
+            "image_1": "shopify://shop_images/lymphur-dropper.jpg",
             "alt_1": "Lymphur drops going onto a dog's dinner",
             "caption_1": "A few drops on dinner",
             "image_2": "shopify://shop_images/lymphur-pl-bowl.jpg",
@@ -330,7 +330,7 @@
           "type": "offer",
           "settings": {
             "heading": "Try Lymphur for your dog",
-            "image": "shopify://shop_images/lymphur-pl-offer.jpg",
+            "image": "shopify://shop_images/lymphur-pl-offer-v2.jpg",
             "alt": "Three bottles of Lymphur with the free Gentle Massage Brush and Soothing Massage Gel",
             "badge_top": "Money-back",
             "badge_big": "90",

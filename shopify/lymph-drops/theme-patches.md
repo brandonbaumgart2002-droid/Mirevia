@@ -30,3 +30,4 @@ green/cream/orange palette. Edit it in the theme editor on the product page.
 - Product template now references lymphur-tier-1/2/3.png, lymphur-compare-us.jpg, lymphur-bundle-cream.jpg, lymphur-life-lab/boxer/sofa.jpg.
 - Product gallery: 8 new lymphur-*.jpg images (images/lymphur-v3); old mirevia-lymphur-* images detached from the product but kept in Files. Vendor "Mirevia Pet" -> "Lymphur".
 - Packaging reference: images/packaging-v2/lymphur-packaging-v3.png. Hero, benefits, compare-us and tiers built from it by source/make-lymphur-composites.py; guarantee by make-guarantee-v2.py (GSRC=lymphur-life-lab.jpg).
+- Pre-landers v1 + v2 (commit acb7667f): "It's called Lymphur™." (no "by Mirevia"); lymphur-pl-inside-v2.jpg and lymphur-pl-offer-v2.jpg (new packaging; Burdock tag hand-fixed); image pair uses lymphur-dropper.jpg.

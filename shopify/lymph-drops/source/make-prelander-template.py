@@ -108,8 +108,8 @@ text("", P(
  "Liquid drops need nothing broken down. A few drops on food and he licks the bowl.",
  "When I went looking for something that did all three steps, in drops, for dogs…",
  "I found exactly one.",
- "It’s called <strong>Lymphur™</strong> by Mirevia."))
-image("inside", "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled")
+ "It’s called <strong>Lymphur™</strong>."))
+image("inside-v2", "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled")
 text("", P(
  "All 7 herbs are on the label, so I knew exactly what I was giving him.",
  "It isn’t a pill. It’s a few drops on his dinner, dosed by his weight. It’s alcohol-free, and it tastes of bacon."))
@@ -117,7 +117,7 @@ cta("See if Lymphur is available for your dog", "90-day money-back guarantee · 
 text("“Will he even take it?”", P(
  "That was my first worry. Buster can find a pill hidden in a meatball from across the room and spit it out in total disgust.",
  "I put the drops on his dinner that first night. He licked the bowl clean and didn’t sniff twice."))
-blocks.append(("image_pair", {"image_1": "shopify://shop_images/mirevia-lymphur-dropper.jpg", "alt_1": "Lymphur drops going onto a dog's dinner", "caption_1": "A few drops on dinner",
+blocks.append(("image_pair", {"image_1": "shopify://shop_images/lymphur-dropper.jpg", "alt_1": "Lymphur drops going onto a dog's dinner", "caption_1": "A few drops on dinner",
   "image_2": IMG("bowl"), "alt_2": "Buster licking his empty bowl clean", "caption_2": "…and the bowl, licked clean"}))
 text("", P("And for the first time in weeks, I went to bed feeling like I’d done something for him instead of just watching."))
 text("“Is it safe for an old dog?”", P(
@@ -170,7 +170,7 @@ text("", P(
  "<strong>There’s a third choice.</strong> It’s gentle, it’s daily, and you can start it at dinner tonight."))
 blocks.append(("offer", {
  "heading": "Try Lymphur for your dog",
- "image": IMG("offer"), "alt": "Three bottles of Lymphur with the free Gentle Massage Brush and Soothing Massage Gel",
+ "image": IMG("offer-v2"), "alt": "Three bottles of Lymphur with the free Gentle Massage Brush and Soothing Massage Gel",
  "badge_top": "Money-back", "badge_big": "90", "badge_small": "Day guarantee",
  "text": P("Most owners start with the <strong>90-Day Course</strong> (3 bottles), because a daily habit needs time to settle in. It’s the one I’d recommend.", "With the 90-Day Course you also get 2 free gifts:"),
  "gifts": "Gentle Massage Brush | For a gentle daily massage that keeps lymph moving. Buster thinks it’s just extra pats.\nSoothing Massage Gel | For dry, irritated skin on older dogs.",
