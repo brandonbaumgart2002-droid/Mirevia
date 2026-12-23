@@ -1,6 +1,6 @@
 import json
 IMG = lambda n: f"shopify://shop_images/lymphur-pl-{n}.jpg"
-PDP = "/products/mirevia-pet-lymph-support-drops"
+PDP = "/products/lymphur"
 PDP3 = PDP + "?variant=53842095243544"
 blocks = []
 def text(h, html, ls=None):
