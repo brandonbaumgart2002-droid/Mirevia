@@ -1,0 +1,180 @@
+/* Lymphur product page: premium design pass.
+   Quiet serif section headings with one italic phrase, a two-colour palette (deep green + warm cream),
+   dark green buttons, hairline cards and less orange. Loaded only on product.lymph-drops, after lp-pdp.css;
+   every selector starts with body.lym-site so it wins over the base rules. */
+
+body.lym-site {
+  --pm-green: #163f33;
+  --pm-green-2: #1b4b43;
+  --pm-green-hover: #0f2f26;
+  --pm-cream: #f7f2e8;
+  --pm-cream-2: #efe8d8;
+  --pm-mint: #e4eee6;
+  --pm-ink: #1e2622;
+  --pm-muted: #5a645e;
+  --pm-line: #e4dccb;
+  --pm-gold: #c9a13b;
+  --pm-orange: #c8692b;
+  --pm-serif: var(--lp-serif, "Libre Baskerville"), Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Section rhythm: cream / white / deep green ---------- */
+body.lym-site .lp--sage,
+body.lym-site .lp--cream { --lp-bg: var(--pm-cream); }
+body.lym-site .lp--green { --lp-bg: var(--pm-green); }
+body.lym-site .lp--green + .lp--green { border-top: 1px solid rgba(247, 242, 232, 0.08); }
+body.lym-site main .shopify-section:has(> .lp--green) { position: relative; z-index: 1; }
+body.lym-site .lp.lp--green { border-radius: 28px 28px 0 0; margin-top: -28px; }
+
+/* ---------- Type ---------- */
+body.lym-site .lp .lp-h2 {
+  font-family: var(--pm-serif) !important;
+  font-weight: 400 !important;
+  font-size: clamp(28px, 4vw, 44px) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.012em !important;
+  color: var(--pm-green) !important;
+  text-wrap: balance;
+}
+body.lym-site .lp.lp--green .lp-h2 { color: var(--pm-cream) !important; }
+body.lym-site .lp .lp-h2 .lp-em { font-style: italic; font-weight: 400; }
+body.lym-site .lp .lp-h3,
+body.lym-site .lp .lp-tl__title,
+body.lym-site .lp .lp-vet__card-title {
+  font-weight: 600 !important;
+  font-size: 18px !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+body.lym-site .lp .lp-lede,
+body.lym-site .lp .lp-head p,
+body.lym-site .lp .lp-vet__text,
+body.lym-site .lp .lp-risk__text { font-size: 16px !important; line-height: 1.65 !important; color: var(--lp-muted); }
+body.lym-site .lp .lp-head { max-width: 620px; margin-inline: auto; }
+body.lym-site .lp .lp-head--left { margin-inline: 0; }
+
+/* Product title: clean sans, accent in serif italic green */
+body.lym-site .lp .lp-h1.lp-title__name {
+  font-weight: 600 !important;
+  font-size: clamp(26px, 2.6vw, 36px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--pm-ink) !important;
+}
+body.lym-site .lp .lp-title__accent {
+  display: block;
+  font-family: var(--pm-serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+  color: var(--pm-green-2) !important;
+}
+body.lym-site .lp .lp-title__name strong,
+body.lym-site .lp .lp-product strong { color: var(--pm-green-2) !important; }
+
+/* Eyebrows: small caps text, no pill */
+body.lym-site .lp .lp-vet__eyebrow,
+body.lym-site .lp .lp-risk__eyebrow {
+  background: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+  color: #2f6b55 !important;
+}
+body.lym-site .lp.lp--green .lp-vet__eyebrow,
+body.lym-site .lp.lp--green .lp-risk__eyebrow { color: #b9d3c6 !important; }
+
+/* ---------- Buttons: deep green, softly rounded ---------- */
+body.lym-site .lp .lp-btn,
+body.lym-site .lp-sticky .lp-btn {
+  background: var(--pm-green) !important;
+  color: var(--pm-cream) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+body.lym-site .lp .lp-btn:hover,
+body.lym-site .lp-sticky .lp-btn:hover { background: var(--pm-green-hover) !important; }
+body.lym-site .lp.lp--green .lp-btn { background: var(--pm-cream) !important; color: var(--pm-green) !important; }
+body.lym-site .lp.lp--green .lp-btn:hover { background: #ffffff !important; }
+
+/* ---------- Accents: mint and gold instead of orange ---------- */
+body.lym-site .lp .lp-step__num,
+body.lym-site .lp .lp-featgrid__icon,
+body.lym-site .lp .lp-vet__icon,
+body.lym-site .lp .lp-risk__tick {
+  background: var(--pm-mint) !important;
+  color: var(--pm-green) !important;
+  box-shadow: none !important;
+}
+body.lym-site .lp.lp--green .lp-step__num,
+body.lym-site .lp.lp--green .lp-vet__icon,
+body.lym-site .lp.lp--green .lp-featgrid__icon { background: rgba(247, 242, 232, 0.12) !important; color: var(--pm-cream) !important; }
+body.lym-site .lp .lp-vet__quote { border-left-color: var(--pm-gold) !important; box-shadow: none !important; }
+body.lym-site .lp .lp-vet__quote blockquote,
+body.lym-site .lp .lp-vet__quote p {
+  font-family: var(--pm-serif) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: 19px !important;
+  line-height: 1.5 !important;
+  color: var(--pm-green) !important;
+}
+body.lym-site .lp .lp-tl__item:last-child .lp-tl__dot,
+body.lym-site .lp .lp-tl--anim .lp-tl__item.is-lit:last-child .lp-tl__dot { background: var(--pm-gold) !important; }
+body.lym-site .lp .lp-tl--anim .is-current .lp-tl__card { border-color: var(--pm-green-2) !important; box-shadow: 0 12px 28px -18px rgba(22, 63, 51, 0.55) !important; }
+body.lym-site .lp .lp-risk__seal { box-shadow: 0 0 0 5px var(--pm-gold), 0 8px 18px -10px rgba(0, 0, 0, 0.35) !important; }
+body.lym-site .lp .lp-stars::after { color: var(--pm-gold) !important; }
+
+/* ---------- Cards: hairline borders, no heavy shadows ---------- */
+body.lym-site .lp :is(.lp-card, .lp-step, .lp-tl__card, .lp-vet__card, .lp-ingr__card, .lp-map__item, .lp-map__card, .lp-acc, .lp-faq details, .lp-table-wrap) {
+  box-shadow: none !important;
+  border-radius: 16px;
+}
+body.lym-site .lp:not(.lp--green) :is(.lp-card, .lp-step, .lp-tl__card, .lp-vet__card, .lp-ingr__card, .lp-map__item, .lp-map__card, .lp-table-wrap) {
+  background: #ffffff;
+  border: 1px solid var(--pm-line) !important;
+}
+body.lym-site .lp.lp--green :is(.lp-card, .lp-step, .lp-vet__card) { border: 1px solid rgba(247, 242, 232, 0.12) !important; background: rgba(255, 255, 255, 0.05) !important; }
+body.lym-site .lp .lp-vet__card--hl { background: var(--pm-green) !important; border-color: var(--pm-green) !important; }
+body.lym-site .lp .lp-ingr__tag { background: var(--pm-mint) !important; color: var(--pm-green) !important; letter-spacing: 0.1em; }
+
+/* ---------- Buy box ---------- */
+body.lym-site .lp .lp-tier { border: 1px solid var(--pm-line) !important; border-radius: 12px !important; background: #ffffff !important; box-shadow: none !important; }
+body.lym-site .lp .lp-tier__input:checked + .lp-tier { border: 1.5px solid var(--pm-green) !important; background: #fbfaf6 !important; }
+body.lym-site .lp .lp-tier__badge { background: var(--pm-green) !important; color: var(--pm-cream) !important; border-radius: 999px !important; letter-spacing: 0.08em; }
+body.lym-site .lp .lp-tier__now { color: var(--pm-ink) !important; }
+body.lym-site .lp .lp-tiers__rule span { font-weight: 600; letter-spacing: 0.02em; color: var(--pm-green); }
+body.lym-site .lp .lp-acc summary { font-weight: 600; letter-spacing: -0.005em; }
+
+@media (max-width: 749px) {
+  body.lym-site .lp.lp--green { border-radius: 22px 22px 0 0; margin-top: -22px; }
+  body.lym-site .lp .lp-h2 { font-size: 28px !important; }
+  body.lym-site .lp .lp-h1.lp-title__name { font-size: 26px !important; }
+}
+
+/* ---------- Benefit rows (icon | title | one line) ---------- */
+body.lym-site .lp .lp-featgrid:has(.lp-featgrid__desc) { grid-template-columns: 1fr; gap: 14px; margin: 4px 0 6px; }
+body.lym-site .lp .lp-featgrid:has(.lp-featgrid__desc) li { align-items: flex-start; gap: 12px; }
+body.lym-site .lp .lp-featgrid:has(.lp-featgrid__desc) .lp-featgrid__icon { flex-basis: 34px; width: 34px; height: 34px; }
+body.lym-site .lp .lp-featgrid:has(.lp-featgrid__desc) .lp-featgrid__icon svg { width: 18px; height: 18px; }
+body.lym-site .lp .lp-featgrid__label { display: flex; flex-direction: column; gap: 2px; font-size: 15px !important; font-weight: 600 !important; color: var(--pm-ink) !important; text-wrap: pretty; }
+body.lym-site .lp .lp-featgrid__desc { font-family: var(--lp-font-body); font-size: 13.5px; font-weight: 400; line-height: 1.45; color: var(--pm-muted); }
+
+/* ---------- FAQ cards: lighter ---------- */
+body.lym-site .lp.lp-faq .lp-acc { border: 1px solid var(--pm-line) !important; border-radius: 12px !important; }
+body.lym-site .lp.lp-faq .lp-acc summary { font-size: 16px; padding: 19px 0; }
+
+/* ---------- Pass 2: serif italics, last orange accents ---------- */
+body.lym-site .lp .lp-h2 .lp-em { font-family: var(--pm-serif) !important; font-style: italic !important; font-weight: 400 !important; }
+body.lym-site .lp.lp-product strong { color: var(--pm-green-2) !important; }
+body.lym-site .lp-product .lp-tiers--v2 .lp-tier__save { background: var(--pm-mint) !important; color: var(--pm-green) !important; }
+body.lym-site .lp-product .lp-tiers--v2 .lp-tier__badge--value { background: var(--pm-gold) !important; color: #1e2622 !important; }
+body.lym-site .lp-product .lp-gift { border: 1px solid var(--pm-line) !important; }
+body.lym-site .lp-product .lp-gift__tag { background: var(--pm-green) !important; color: var(--pm-cream) !important; }
+body.lym-site .lp .lp-tl__when { background: var(--pm-mint) !important; color: var(--pm-green) !important; }

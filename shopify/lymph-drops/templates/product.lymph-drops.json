@@ -33,13 +33,13 @@
         "bullets_4": {
           "type": "bullets",
           "settings": {
-            "lines": "Supports healthy lymph flow, which slows with age\nA gentle daily step alongside your vet. No anaesthetic\nSix traditional herbs, a few drops on dinner\nSupports comfortable movement and energy"
+            "lines": "drop | Healthy lymph flow | Gentle daily support for your dog’s natural drainage.\nshield | Their clean-up crew | Seven traditional herbs that support the lymph nodes.\npaw | More good walks | Supports comfort and get-up-and-go in older dogs."
           }
         },
         "tiers_5": {
           "type": "tiers",
           "settings": {
-            "heading": "Choose your bundle",
+            "heading": "Choose your supply",
             "note_1": "1-month supply",
             "note_2": "2-month supply",
             "badge_2": "Most popular",
@@ -57,7 +57,7 @@
         "buy_buttons_7": {
           "type": "buy_buttons",
           "settings": {
-            "label": "Add to cart",
+            "label": "Secure Checkout – Buy Now",
             "assure_1": "60-day money-back guarantee",
             "assure_2": "One-time purchase. No subscription.",
             "show_payments": true
@@ -109,6 +109,11 @@
             "content": "<p>See our <a href=\"/policies/shipping-policy\">shipping policy</a> and <a href=\"/policies/refund-policy\">refund policy</a>.</p>",
             "open": false
           }
+        },
+        "trust_14": {
+          "settings": {
+            "ship_text": "Packed in 1–3 business days · Free tracked shipping"
+          }
         }
       },
       "block_order": [
@@ -130,7 +135,7 @@
     "problem": {
       "type": "lp-problem",
       "settings": {
-        "heading": "Sound familiar?",
+        "heading": "Sound [familiar?]",
         "text": "<p>You've noticed your dog changing, and you'd rather do something than just wait and see.</p>",
         "footnote": "<p>As dogs get older and move less, their lymphatic system can slow down too. Daily support can help.</p>",
         "image_right": false,
@@ -180,7 +185,7 @@
     "mechanism": {
       "type": "lp-mechanism",
       "settings": {
-        "heading": "Meet your dog's clean-up crew",
+        "heading": "Why lumps keep showing up [as he slows down]",
         "text": "<p>The lymphatic system carries fluid, waste and immune cells around your dog's body. Unlike blood, lymph has no heart to pump it. It moves when your dog moves.</p>",
         "good_heading": "When lymph flows well",
         "bad_heading": "When lymph slows down",
@@ -285,7 +290,7 @@
     "ingredients": {
       "type": "lp-ingredients",
       "settings": {
-        "heading": "Six herbs. One daily drop.",
+        "heading": "Seven herbs. [One daily drop.]",
         "text": "<p>Herbs traditionally used in Western herbal medicine to support the lymphatic system.</p>",
         "show_images": true,
         "tone": "sage",
@@ -366,7 +371,7 @@
     "stories": {
       "type": "lp-stories",
       "settings": {
-        "heading": "From dog parents like you",
+        "heading": "From dog parents [like you]",
         "tone": "cream",
         "pad_top": 64,
         "pad_bottom": 64
@@ -410,7 +415,7 @@
     "timeline": {
       "type": "lp-steps",
       "settings": {
-        "heading": "What to expect",
+        "heading": "What to [watch for]",
         "text": "<p>Herbal support works with your dog's body over time. Here's what a typical routine looks like.</p>",
         "cta_label": "Start their routine",
         "note": "Every dog is different and results vary.",
@@ -462,7 +467,7 @@
     "howto": {
       "type": "lp-steps",
       "settings": {
-        "heading": "As easy as dinner time",
+        "heading": "As easy as [dinner time]",
         "cta_label": "Shop now",
         "tone": "cream",
         "pad_top": 64,
@@ -500,7 +505,7 @@
     "compare": {
       "type": "lp-compare",
       "settings": {
-        "heading": "Why owners choose daily support",
+        "heading": "Support the drain, [don’t just watch the lump]",
         "col_us": "Mirevia Pet Drops",
         "col_a": "Wait and see",
         "col_b": "Chews & tablets",
@@ -568,7 +573,7 @@
       "settings": {
         "seal_big": "60",
         "seal_small": "Day guarantee",
-        "heading": "Try it for 90 days. Love it, or it’s free.",
+        "heading": "Try it for 90 days. [Love it, or it’s free.]",
         "text": "<p>We want you to see the difference in your own dog, on your own time. If you’re not happy within 90 days, you get every cent back.</p>",
         "cta_label": "Try Lymphur risk-free",
         "tone": "white",
@@ -584,7 +589,7 @@
     "faq": {
       "type": "lp-faq",
       "settings": {
-        "heading": "Questions, answered",
+        "heading": "Questions, [answered]",
         "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
         "tone": "sage",
         "pad_top": 64,
@@ -666,7 +671,7 @@
         "image_alt": "Dr. Emily Hartwell, veterinarian, in her clinic",
         "badge": "Vet-formulated",
         "eyebrow": "A word from our vet",
-        "heading": "Why our vet wants you to look after your dog’s lymph",
+        "heading": "Why our vet wants you to look after [your dog’s lymph]",
         "text": "<p>Dr. Emily Hartwell sees it every week: an older dog, a soft lump, and an owner told to “just keep an eye on it”. Here’s what she wants every owner of an ageing dog to know.</p>",
         "quote": "An ageing dog’s lymphatic health deserves just as much attention as their joint and digestive health. Lymphur™ was formulated to provide gentle daily lymphatic support.",
         "vet_name": "Dr. Emily Hartwell",
@@ -721,6 +726,11 @@
         "risk",
         "why"
       ]
+    },
+    "lymph_map": {
+      "settings": {
+        "heading": "Your dog drains lymph through [10 zones]"
+      }
     }
   },
   "order": [

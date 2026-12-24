@@ -12,7 +12,7 @@
       </div>
       <div class="lp-risk__body">
         {%- if section.settings.eyebrow != blank -%}<p class="lp-risk__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
-        {%- if section.settings.heading != blank -%}<h2 class="lp-h2 lp-risk__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="lp-h2 lp-risk__title">{{ section.settings.heading | escape | replace: '[', '<em class="lp-em">' | replace: ']', '</em>' }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="lp-risk__text">{{ section.settings.text }}</div>{%- endif -%}
         {%- if section.settings.points != blank -%}
           {%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
@@ -43,7 +43,7 @@
         </div>
       {%- endif -%}
       <div>
-        {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape | replace: '[', '<em class="lp-em">' | replace: ']', '</em>' }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
         {%- if section.settings.cta_label != blank -%}
           <div class="lp-cta"><a class="lp-btn" href="{{ section.settings.cta_link | default: '#buy' }}">{{ section.settings.cta_label | escape }}</a></div>

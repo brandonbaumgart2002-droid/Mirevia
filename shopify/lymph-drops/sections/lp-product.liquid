@@ -2,6 +2,7 @@
   Mirevia Pet long-form product page: gallery + buy box with bundle tiers + sticky add-to-cart bar.
 {%- endcomment -%}
 {{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'lp-premium.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'lp-pdp.js' | asset_url }}" defer></script>
 {%- assign lp_font = section.settings.display_font -%}
 {%- assign lp_font_bold = lp_font | font_modify: 'weight', '600' -%}
@@ -10,6 +11,9 @@
   {{ lp_font_bold | font_face: font_display: 'swap' }}
   {{ lp_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
   {{ lp_font | font_modify: 'weight', '700' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ section.settings.serif_font | font_face: font_display: 'swap' }}
+  {{ section.settings.serif_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  :root { --lp-serif: {{ section.settings.serif_font.family }}, {{ section.settings.serif_font.fallback_families }}; }
   {{ section.settings.body_font | font_face: font_display: 'swap' }}
   {{ section.settings.body_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
   :root { --lp-display-override: {{ lp_font.family }}, {{ lp_font.fallback_families }}; --lp-body-override: {{ section.settings.body_font.family }}, {{ section.settings.body_font.fallback_families }}; }
@@ -149,11 +153,13 @@
                     {%- if parts.size > 1 -%}
                       {%- assign icon = parts[0] | strip | downcase -%}
                       {%- assign label = parts[1] | strip -%}
+                      {%- assign desc = parts[2] | strip -%}
                     {%- else -%}
                       {%- assign icon = 'check' -%}
                       {%- assign label = clean -%}
+                      {%- assign desc = blank -%}
                     {%- endif -%}
-                    <li><span class="lp-featgrid__icon">{% render 'lp-icon', name: icon %}</span><span class="lp-featgrid__label">{{ label | escape }}</span></li>
+                    <li><span class="lp-featgrid__icon">{% render 'lp-icon', name: icon %}</span><span class="lp-featgrid__label">{{ label | escape }}{%- if desc != blank -%}<span class="lp-featgrid__desc">{{ desc | escape }}</span>{%- endif -%}</span></li>
                   {%- endif -%}
                 {%- endfor -%}
               </ul>
@@ -444,6 +450,7 @@
     { "type": "checkbox", "id": "sticky_bar", "label": "Show add-to-cart bar when scrolling", "default": true },
     { "type": "text", "id": "sticky_label", "label": "Bar button label", "default": "Add to cart" },
     { "type": "font_picker", "id": "display_font", "label": "Heading font (whole page)", "default": "poppins_n6" },
+    { "type": "font_picker", "id": "serif_font", "label": "Section heading serif (whole page)", "default": "libre_baskerville_n4" },
     { "type": "font_picker", "id": "body_font", "label": "Body font (whole page)", "default": "poppins_n4" }
   ],
   "blocks": [

@@ -2,7 +2,7 @@
 <section class="lp lp--{{ section.settings.tone }}" id="reviews" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
   <div class="lp-wrap">
     <div class="lp-head">
-      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape | replace: '[', '<em class="lp-em">' | replace: ']', '</em>' }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<div class="lp-lede">{{ section.settings.text }}</div>{%- endif -%}
     </div>
     <div class="lp-strip" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">

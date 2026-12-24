@@ -6,7 +6,7 @@
 <section class="lp lp--{{ section.settings.tone }} lp-map" id="lp-map-{{ section.id }}" style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
   <div class="lp-wrap">
     <div class="lp-head">
-      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="lp-h2">{{ section.settings.heading | escape | replace: '[', '<em class="lp-em">' | replace: ']', '</em>' }}</h2>{%- endif -%}
       {%- if section.settings.text != blank -%}<p class="lp-lede">{{ section.settings.text | escape }}</p>{%- endif -%}
     </div>
     <div class="lp-map__card">
