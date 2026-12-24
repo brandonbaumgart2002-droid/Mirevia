@@ -53,3 +53,6 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Buy box benefit rows now take `icon | title | one-line description`.
 - Copy: headings get one italic phrase; benefit rows rewritten; "Low stock - selling fast" -> "Choose your supply"; shipping line "Packed in 1–3 business days · Free tracked shipping".
 - Note: lp-product.liquid, lp-lymph-map.liquid and templates/product.lymph-drops.json had small differences between repo and theme before this pass. The same edits were applied to both; the theme copy is the source of truth.
+- Orange in the product images recoloured to green and gold by source/recolor-badges.py (images/lymphur-v4): hero (headline + 90-day badge), guarantee, vs-tried ticks, herbs (labels + circle rims), signs (circle round "lymph"). Photos untouched.
+  New Shopify files lymphur-hero-v4 / -guarantee-v4 / -vs-tried-v4 / -herbs-v4 / -signs-v4 swapped into the product gallery in the same positions; the old files are detached but kept in Files. The problem section now uses lymphur-signs-v4.jpg (theme commit 470bb017).
+  Note: the product gallery is store-wide, so these show on every theme, not just the draft.
