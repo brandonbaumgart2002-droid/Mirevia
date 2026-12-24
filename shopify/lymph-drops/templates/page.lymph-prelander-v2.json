@@ -18,8 +18,9 @@
         "hero_alt": "What you feel: a soft lump behind Buster’s front leg. What’s going on underneath: lymph moving slowly at the armpit",
         "hero_caption": "",
         "skip_text": "Want to skip ahead? Click to see what finally helped Buster",
-        "sticky_text": "Lymphur · 90-day money-back guarantee",
-        "sticky_label": ""
+        "sticky_text": "Free gifts with the 90‑Day Course",
+        "sticky_label": "Check Availability",
+        "sticky_link": "/products/lymphur?variant=53842095243544"
       },
       "blocks": {
         "text_intro": {
@@ -345,13 +346,6 @@
             "note": "Takes you to the Lymphur page to choose your bundle"
           }
         },
-        "cta_41": {
-          "type": "cta",
-          "settings": {
-            "label": "Get more good walks together",
-            "note": "90-day money-back guarantee · Global free shipping"
-          }
-        },
         "ps_42": {
           "type": "ps",
           "settings": {
@@ -523,6 +517,10 @@
             "heading": "",
             "text": "<p>The house went very quiet after that.</p><p>Buster is the reason I still get up at the same time every morning. The reason I still walk the block, still cook a proper dinner, still talk out loud in the kitchen. Some nights he’s the only one I say goodnight to.</p><p>People say, “He’s just a dog.” He isn’t. He’s family. He’s the last one at home.</p><p>If your dog has grown up alongside your family, I think you already know what I mean. Maybe he waited at the school gate. Maybe he was there when everyone else had moved on. Maybe, like mine, he’s the one who’s there when the house goes quiet.</p><p><strong>When a dog like that gets older, every new lump feels like the start of a goodbye you’re not ready for.</strong></p>"
           }
+        },
+        "sticky_start": {
+          "type": "sticky_start",
+          "settings": {}
         }
       },
       "block_order": [
@@ -543,6 +541,7 @@
         "text_7",
         "text_8",
         "text_9",
+        "sticky_start",
         "text_signs",
         "text_signs_after",
         "text_10",
@@ -587,7 +586,6 @@
         "text_39",
         "text_decision",
         "offer_40",
-        "cta_41",
         "faq_main",
         "ps_42",
         "disclaimer_43"

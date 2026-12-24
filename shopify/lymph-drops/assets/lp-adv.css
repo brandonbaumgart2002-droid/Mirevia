@@ -197,3 +197,13 @@
 .adv-faq__item[open] summary::after { content: "–"; }
 .adv-faq__item summary:focus-visible { outline: 3px solid var(--adv-orange); outline-offset: 2px; }
 .adv-faq__a p { margin: 0 0 16px; color: var(--adv-ink); }
+
+/* Sticky bar: white bar, bold offer line on the left, orange rounded button on the right */
+.adv-sticky__text { color: #1d2a22; font-weight: 700; font-size: 15px; }
+.adv-sticky .adv-btn--sm { border-radius: 10px; padding-inline: 18px; }
+.adv-sticky-space { height: 84px; }
+@media (max-width: 749px) { .adv-sticky__text { font-size: 14px; } }
+.adv-sticky-start, .adv-sticky-space { display: block !important; }
+.adv-sticky-start { height: 0; }
+.adv-sticky .adv-sticky__text { font-weight: 700 !important; }
+.adv-sticky { background: #ffffff; }

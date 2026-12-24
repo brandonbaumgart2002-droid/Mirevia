@@ -171,5 +171,11 @@ B["cta_vet"]["settings"]["label"] = "See if Lymphur is right for your dog"
 B["offer_40"]["settings"]["label"] = "See if the free gifts are still available"
 B["cta_41"]["settings"]["label"] = "Get more good walks together"
 
+# 12. Remove the last CTA; sticky bar appears once the reader is past "Searching at 11pm"
+order.remove("cta_41"); del B["cta_41"]
+after("text_9", ("sticky_start", {"type": "sticky_start", "settings": {}}))
+main["settings"].update({"sticky_text": "Free gifts with the 90‑Day Course", "sticky_label": "Check Availability",
+                         "sticky_link": "/products/lymphur?variant=53842095243544"})
+
 print(len(order), "blocks")
 json.dump(tpl, open(ROOT + "page.lymph-prelander-v2.json", "w"), ensure_ascii=False, indent=2)

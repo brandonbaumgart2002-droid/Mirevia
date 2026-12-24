@@ -193,6 +193,8 @@
         {%- when 'ps' -%}
           <div class="adv-ps" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
+        {%- when 'sticky_start' -%}
+          <div class="adv-sticky-start" data-adv-sticky-start aria-hidden="true"></div>
         {%- when 'disclaimer' -%}
           <div class="adv-disclaimer" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
       {%- endcase -%}
@@ -200,10 +202,11 @@
   </div>
 
   {%- if section.settings.sticky_label != blank -%}
+    <div class="adv-sticky-space" aria-hidden="true"></div>
     <div class="adv-sticky" data-adv-sticky aria-hidden="true">
       <div class="adv-sticky__inner">
         <p class="adv-sticky__text">{{ section.settings.sticky_text | escape }}</p>
-        <a class="adv-btn adv-btn--sm" href="{{ cta_link }}" tabindex="-1">{{ section.settings.sticky_label | escape }}</a>
+        <a class="adv-btn adv-btn--sm" href="{{ section.settings.sticky_link | default: cta_link }}" tabindex="-1">{{ section.settings.sticky_label | escape }}</a>
       </div>
     </div>
     <script>
@@ -222,7 +225,14 @@
           var link = bar.querySelector('a');
           if (link) link.tabIndex = show ? 0 : -1;
         }
-        new IntersectionObserver(function (e) { pastHead = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update(); }).observe(head);
+        var start = root.querySelector('[data-adv-sticky-start]');
+        if (start) {
+          var onScroll = function () { pastHead = start.getBoundingClientRect().top < window.innerHeight * 0.5; update(); };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        } else {
+          new IntersectionObserver(function (e) { pastHead = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update(); }).observe(head);
+        }
         if (offer) new IntersectionObserver(function (e) { offerVisible = e[0].isIntersecting; update(); }, { threshold: 0.15 }).observe(offer);
       })();
     </script>
@@ -252,7 +262,8 @@
     { "type": "text", "id": "skip_text", "label": "Skip-ahead bar under hero", "default": "Want to skip ahead? Click to see what finally helped Buster" },
     { "type": "url", "id": "skip_link", "label": "Skip-ahead link (optional)" },
     { "type": "text", "id": "sticky_text", "label": "Sticky bar text", "default": "Lymphur · 90-day money-back guarantee" },
-    { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "See if it's available" }
+    { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "See if it's available" },
+    { "type": "url", "id": "sticky_link", "label": "Sticky bar link" }
   ],
   "blocks": [
     {
@@ -342,6 +353,9 @@
     {
       "type": "disclaimer", "name": "Disclaimer",
       "settings": [ { "type": "richtext", "id": "text", "label": "Text" } ]
+    },
+    {
+      "type": "sticky_start", "name": "Sticky bar starts here", "limit": 1, "settings": []
     }
   ],
   "presets": [ { "name": "Story pre-lander" } ]
