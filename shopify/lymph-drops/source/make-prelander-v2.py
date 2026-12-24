@@ -124,5 +124,46 @@ after("cta_41",
     "What if it doesn’t work for my dog? | You’re covered by a 90-day money-back guarantee. If you’re not happy, you get your money back.",
   ])}}))
 
+# 10. Emotional backstory: Buster is family, and the last one at home
+after("text_never",
+  ("text_family", text("He’s Not “Just a Dog”", P(
+    "Buster came home at eight weeks old. A wriggly yellow pup who fitted in my husband Rob’s two hands, and chewed through both kids’ school shoes in his first month.",
+    "He’s been there for all of it. First days of school. Footy in the rain on Saturday mornings. Driving lessons. Exam nights, when he’d lie across whoever was studying so they couldn’t get up.",
+    "Then the kids grew up and moved away, one after the other. The day our youngest left, Buster sat by the front door until dark, waiting for a car that wasn’t coming back.",
+    "Three years ago, I lost Rob."))),
+  ("image_door", {"type": "image", "settings": {"image": IMG("door"), "alt": "Buster lying in the hallway by the front door, under the family photos, beside Rob’s old cap and jacket", "caption": "Rob’s jacket is still on the hook. Buster still waits by the door some evenings."}}),
+  ("text_family_2", text("", P(
+    "The house went very quiet after that.",
+    "Buster is the reason I still get up at the same time every morning. The reason I still walk the block, still cook a proper dinner, still talk out loud in the kitchen. Some nights he’s the only one I say goodnight to.",
+    "People say, “He’s just a dog.” He isn’t. He’s family. He’s the last one at home.",
+    "If your dog has grown up alongside your family, I think you already know what I mean. Maybe he waited at the school gate. Maybe he was there when everyone else had moved on. Maybe, like mine, he’s the one who’s there when the house goes quiet.",
+    "<strong>When a dog like that gets older, every new lump feels like the start of a goodbye you’re not ready for.</strong>"))))
+
+B["text_4"]["settings"]["text"] = P(
+  "She was calm and kind, and I trusted her. I was so relieved I nearly cried in the car park.",
+  "But by the time I got home, a quieter feeling had crept in. I felt helpless.",
+  "I’d already said one goodbye I wasn’t ready for. I couldn’t face the thought of another.")
+B["text_5"]["settings"]["text"] = P(
+  "After dinner it’s just the two of us now. Him on the rug, me on the couch, in the spot where Rob used to sit.",
+  "So I kept an eye on it, exactly like I was told. Every night, I’d run my hand over that spot behind his leg.",
+  "<em>Is it the same? Is it bigger? Is that a new one, or am I imagining it?</em>",
+  "For the first few weeks, I told myself it hadn’t changed.")
+B["text_7"]["settings"]["text"] = B["text_7"]["settings"]["text"].replace(
+  "Buster would be snoring at the foot of the bed, completely unbothered.",
+  "Buster would be snoring on Rob’s side of the bed, completely unbothered.")
+B["text_34"]["settings"]["text"] = P(
+  "Buster turned ten last month. He still flops on the rug every night for his belly rub, and I still check that spot, because I always will.",
+  "But it feels different now. I’m not just watching and worrying. I’m doing something for him every day, at dinner, in about five seconds.",
+  "When the kids ring on a Sunday, the first thing they still ask is “How’s Buster?” Now I’ve got more to tell them than “I’m keeping an eye on it.”")
+B["text_36"]["settings"]["text"] = B["text_36"]["settings"]["text"].replace(
+  "We’re doing it together, and I’m doing what I can for him.</p>",
+  "We’re doing it together, and I’m doing what I can for him. I think Rob would have liked that.</p>")
+B["text_37"]["settings"]["text"] = P(
+  "But I know where you might be right now, because I was there.",
+  "Tonight, after dinner, your hand will find that spot again. You’ll feel for it, and you’ll wonder whether it’s the same. Then you’ll lie awake going over it.",
+  "He’s spent his whole life looking after your family. <strong>Now it’s your turn to look after him.</strong>")
+B["ps_42"]["settings"]["text"] = P(
+  "<strong>P.S.</strong> He’s been there for every chapter of your family’s story. Tonight, when your hand finds that spot again, you can keep wondering, or you can know you’ve started doing something for him. If it isn’t right for your dog, the 90-day guarantee means you get your money back.")
+
 print(len(order), "blocks")
 json.dump(tpl, open(ROOT + "page.lymph-prelander-v2.json", "w"), ensure_ascii=False, indent=2)
