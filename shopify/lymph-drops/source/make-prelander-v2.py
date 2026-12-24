@@ -165,5 +165,11 @@ B["text_37"]["settings"]["text"] = P(
 B["ps_42"]["settings"]["text"] = P(
   "<strong>P.S.</strong> He’s been there for every chapter of your family’s story. Tonight, when your hand finds that spot again, you can keep wondering, or you can know you’ve started doing something for him. If it isn’t right for your dog, the 90-day guarantee means you get your money back.")
 
+# 11. Soft, desire-led CTAs (the guarantee stays in each note)
+B["cta_18"]["settings"]["label"] = "Check availability"
+B["cta_vet"]["settings"]["label"] = "See if Lymphur is right for your dog"
+B["offer_40"]["settings"]["label"] = "See if the free gifts are still available"
+B["cta_41"]["settings"]["label"] = "Get more good walks together"
+
 print(len(order), "blocks")
 json.dump(tpl, open(ROOT + "page.lymph-prelander-v2.json", "w"), ensure_ascii=False, indent=2)

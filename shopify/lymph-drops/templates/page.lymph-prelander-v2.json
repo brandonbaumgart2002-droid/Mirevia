@@ -158,7 +158,7 @@
         "cta_18": {
           "type": "cta",
           "settings": {
-            "label": "Try Lymphur risk-free for 90 days",
+            "label": "Check availability",
             "note": "90-day money-back guarantee · Global free shipping"
           }
         },
@@ -340,7 +340,7 @@
             "perks_heading": "You also get:",
             "perks": "Global free shipping | on every order\nA 90-day money-back guarantee. | Try it for the full course. If you’re not happy, you get your money back.",
             "urgency": "The free gifts are limited while stock lasts, so if you’d like the brush and the gel, the 90-Day Course is the one to choose now.",
-            "label": "Start his 90-Day Course + free gifts",
+            "label": "See if the free gifts are still available",
             "link": "/products/lymphur?variant=53842095243544",
             "note": "Takes you to the Lymphur page to choose your bundle"
           }
@@ -348,7 +348,7 @@
         "cta_41": {
           "type": "cta",
           "settings": {
-            "label": "Try Lymphur risk-free for 90 days",
+            "label": "Get more good walks together",
             "note": "90-day money-back guarantee · Global free shipping"
           }
         },
@@ -484,7 +484,7 @@
         "cta_vet": {
           "type": "cta",
           "settings": {
-            "label": "Try Lymphur risk-free for 90 days",
+            "label": "See if Lymphur is right for your dog",
             "note": "90-day money-back guarantee · Global free shipping"
           }
         },
