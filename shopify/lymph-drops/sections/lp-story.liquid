@@ -1,0 +1,249 @@
+{%- comment -%}
+  Lymphur "Our Story" founder page. One long-read article built from blocks:
+  hero, chapter (heading + text + up to two photos), quote (vet portrait + quote), values, signoff, disclaimer.
+  A photo slot left empty shows a dashed "photo needed" box with its label, so missing real photos are easy to spot.
+  [Square brackets] in a heading render as a serif italic phrase; [PLACEHOLDERS] in body text are highlighted.
+{%- endcomment -%}
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'lymphur-site.css' | asset_url | stylesheet_tag }}
+{{ 'lp-story.css' | asset_url | stylesheet_tag }}
+<style>
+  {{ section.settings.serif_font | font_face: font_display: 'swap' }}
+  {{ section.settings.serif_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  #st-{{ section.id }} { --st-serif: {{ section.settings.serif_font.family }}, {{ section.settings.serif_font.fallback_families }}; }
+</style>
+
+{%- capture ph_label -%}Photo needed{%- endcapture -%}
+
+<article class="st" id="st-{{ section.id }}">
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+
+      {%- when 'hero' -%}
+        <header class="st-hero" {{ block.shopify_attributes }}>
+          <div class="st-wrap">
+            {%- if block.settings.eyebrow != blank -%}<p class="st-eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+            <h1 class="st-h1">{{ block.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h1>
+            {%- if block.settings.subheading != blank -%}<p class="st-sub">{{ block.settings.subheading | escape }}</p>{%- endif -%}
+            {%- if block.settings.byline != blank -%}<p class="st-byline">{{ block.settings.byline | escape }}</p>{%- endif -%}
+          </div>
+          <div class="st-wrap st-wrap--wide">
+            <figure class="st-fig st-fig--hero">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1000px) 960px, 100vw', widths: '600, 900, 1200, 1800', class: 'st-img' }}
+              {%- else -%}
+                <div class="st-ph st-ph--hero"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.image_label | escape }}</div>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
+            </figure>
+          </div>
+        </header>
+
+      {%- when 'chapter' -%}
+        {%- liquid
+          assign has_1 = false
+          assign has_2 = false
+          if block.settings.image != blank or block.settings.image_label != blank
+            assign has_1 = true
+          endif
+          if block.settings.image_2 != blank or block.settings.image_2_label != blank
+            assign has_2 = true
+          endif
+        -%}
+        <section class="st-chapter st-chapter--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+          <div class="st-wrap">
+            {%- if block.settings.kicker != blank -%}<p class="st-kicker">{{ block.settings.kicker | escape }}</p>{%- endif -%}
+            {%- if block.settings.heading != blank -%}<h2 class="st-h2">{{ block.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>{%- endif -%}
+            {%- capture figs -%}
+              {%- if has_1 or has_2 -%}
+                <div class="st-figs{% if has_1 and has_2 %} st-figs--pair{% endif %}">
+                  {%- if has_1 -%}
+                    <figure class="st-fig">
+                      {%- if block.settings.image != blank -%}
+                        {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 680px, 100vw', widths: '500, 800, 1100, 1400', class: 'st-img' }}
+                      {%- else -%}
+                        <div class="st-ph"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.image_label | escape }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.image_caption != blank -%}<figcaption>{{ block.settings.image_caption | escape }}</figcaption>{%- endif -%}
+                    </figure>
+                  {%- endif -%}
+                  {%- if has_2 -%}
+                    <figure class="st-fig">
+                      {%- if block.settings.image_2 != blank -%}
+                        {{ block.settings.image_2 | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 340px, 50vw', widths: '400, 700, 1000', class: 'st-img' }}
+                      {%- else -%}
+                        <div class="st-ph"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.image_2_label | escape }}</div>
+                      {%- endif -%}
+                      {%- if block.settings.image_2_caption != blank -%}<figcaption>{{ block.settings.image_2_caption | escape }}</figcaption>{%- endif -%}
+                    </figure>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if block.settings.image_position == 'top' -%}{{ figs }}{%- endif -%}
+            <div class="st-text">{{ block.settings.text | replace: '[', '<mark class="st-todo">[' | replace: ']', ']</mark>' }}</div>
+            {%- if block.settings.image_position == 'bottom' -%}{{ figs }}{%- endif -%}
+          </div>
+        </section>
+
+      {%- when 'quote' -%}
+        <section class="st-chapter st-chapter--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+          <div class="st-wrap">
+            {%- if block.settings.heading != blank -%}<h2 class="st-h2">{{ block.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>{%- endif -%}
+            {%- if block.settings.intro != blank -%}<div class="st-text">{{ block.settings.intro | replace: '[', '<mark class="st-todo">[' | replace: ']', ']</mark>' }}</div>{%- endif -%}
+            <figure class="st-quote">
+              <div class="st-quote__pic">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 600', sizes: '160px', class: 'st-img' }}
+                {%- else -%}
+                  <div class="st-ph st-ph--round"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.image_label | escape }}</div>
+                {%- endif -%}
+              </div>
+              <blockquote class="st-quote__text"><p>{{ block.settings.quote | escape | newline_to_br }}</p></blockquote>
+              <figcaption class="st-quote__by"><strong>{{ block.settings.name | escape }}</strong>{%- if block.settings.role != blank -%}<span>{{ block.settings.role | escape }}</span>{%- endif -%}</figcaption>
+            </figure>
+            {%- if block.settings.outro != blank -%}<div class="st-text">{{ block.settings.outro }}</div>{%- endif -%}
+          </div>
+        </section>
+
+      {%- when 'values' -%}
+        <section class="st-chapter st-chapter--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+          <div class="st-wrap">
+            {%- if block.settings.heading != blank -%}<h2 class="st-h2">{{ block.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>{%- endif -%}
+            <ul class="st-values" role="list">
+              {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign clean = line | strip -%}
+                {%- if clean != blank -%}
+                  {%- assign parts = clean | split: '|' -%}
+                  <li class="st-value">
+                    <span class="st-value__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+                    <span><strong>{{ parts[0] | strip | escape }}</strong>{%- if parts.size > 1 -%} {{ parts[1] | strip | escape }}{%- endif -%}</span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </section>
+
+      {%- when 'signoff' -%}
+        <section class="st-chapter st-chapter--{{ block.settings.tone }} st-signoff" {{ block.shopify_attributes }}>
+          <div class="st-wrap">
+            {%- if block.settings.heading != blank -%}<h2 class="st-h2">{{ block.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>{%- endif -%}
+            {%- if block.settings.image != blank or block.settings.image_label != blank -%}
+              <figure class="st-fig">
+                {%- if block.settings.image != blank -%}
+                  {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 760px) 680px, 100vw', widths: '500, 800, 1100, 1400', class: 'st-img' }}
+                {%- else -%}
+                  <div class="st-ph"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.image_label | escape }}</div>
+                {%- endif -%}
+              </figure>
+            {%- endif -%}
+            <div class="st-text">{{ block.settings.text | replace: '[', '<mark class="st-todo">[' | replace: ']', ']</mark>' }}</div>
+            <div class="st-sign">
+              {%- if block.settings.signature != blank -%}
+                {{ block.settings.signature | image_url: width: 400 | image_tag: loading: 'lazy', class: 'st-sign__img', alt: block.settings.name }}
+              {%- elsif block.settings.signature_label != blank -%}
+                <div class="st-ph st-ph--sign"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.signature_label | escape }}</div>
+              {%- endif -%}
+              <p class="st-sign__name"><strong>{{ block.settings.name | escape }}</strong><span>{{ block.settings.role | escape }}</span></p>
+            </div>
+            {%- if block.settings.button_label != blank -%}
+              <a class="st-btn" href="{{ block.settings.button_link | default: '/products/lymphur' }}">{{ block.settings.button_label | escape }} <span aria-hidden="true">→</span></a>
+            {%- endif -%}
+            {%- if block.settings.button_note != blank -%}<p class="st-btn-note">{{ block.settings.button_note | escape }}</p>{%- endif -%}
+          </div>
+        </section>
+
+      {%- when 'disclaimer' -%}
+        <aside class="st-disclaimer" {{ block.shopify_attributes }}>
+          <div class="st-wrap"><p>{{ block.settings.text | escape }}</p></div>
+        </aside>
+
+    {%- endcase -%}
+  {%- endfor -%}
+</article>
+
+{% schema %}
+{
+  "name": "Lymphur story",
+  "tag": "div",
+  "class": "st-section",
+  "settings": [
+    { "type": "font_picker", "id": "serif_font", "label": "Heading serif", "default": "libre_baskerville_n4" }
+  ],
+  "blocks": [
+    {
+      "type": "hero", "name": "Headline", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Our story" },
+        { "type": "text", "id": "heading", "label": "Headline", "info": "Put [square brackets] round the words to set in italic.", "default": "Made for Charlie. [Made for yours.]" },
+        { "type": "textarea", "id": "subheading", "label": "Sub-headline" },
+        { "type": "text", "id": "byline", "label": "Byline" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "image_label", "label": "Photo needed (shown until a photo is picked)" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    },
+    {
+      "type": "chapter", "name": "Chapter",
+      "settings": [
+        { "type": "select", "id": "tone", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Deep green" } ] },
+        { "type": "text", "id": "kicker", "label": "Small label" },
+        { "type": "text", "id": "heading", "label": "Heading", "info": "Put [square brackets] round the words to set in italic." },
+        { "type": "richtext", "id": "text", "label": "Text", "info": "[PLACEHOLDERS] in square brackets are highlighted until you replace them." },
+        { "type": "select", "id": "image_position", "label": "Photos", "default": "top", "options": [ { "value": "top", "label": "Under the heading" }, { "value": "bottom", "label": "After the text" } ] },
+        { "type": "image_picker", "id": "image", "label": "Photo 1" },
+        { "type": "text", "id": "image_label", "label": "Photo 1 needed (shown until a photo is picked)" },
+        { "type": "text", "id": "image_caption", "label": "Photo 1 caption" },
+        { "type": "image_picker", "id": "image_2", "label": "Photo 2 (sits beside photo 1)" },
+        { "type": "text", "id": "image_2_label", "label": "Photo 2 needed" },
+        { "type": "text", "id": "image_2_caption", "label": "Photo 2 caption" }
+      ]
+    },
+    {
+      "type": "quote", "name": "Vet quote",
+      "settings": [
+        { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Deep green" } ] },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "intro", "label": "Text before the quote" },
+        { "type": "image_picker", "id": "image", "label": "Portrait" },
+        { "type": "text", "id": "image_label", "label": "Portrait needed" },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role" },
+        { "type": "richtext", "id": "outro", "label": "Text after the quote" }
+      ]
+    },
+    {
+      "type": "values", "name": "Values list",
+      "settings": [
+        { "type": "select", "id": "tone", "label": "Background", "default": "white", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Deep green" } ] },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "items", "label": "Items", "info": "One per line: Bold start | rest of the line" }
+      ]
+    },
+    {
+      "type": "signoff", "name": "Sign-off", "limit": 1,
+      "settings": [
+        { "type": "select", "id": "tone", "label": "Background", "default": "cream", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" }, { "value": "green", "label": "Deep green" } ] },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "image_label", "label": "Photo needed" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "signature", "label": "Signature or small photo" },
+        { "type": "text", "id": "signature_label", "label": "Signature needed" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "role", "label": "Role" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "text", "id": "button_note", "label": "Line under the button" }
+      ]
+    },
+    {
+      "type": "disclaimer", "name": "Disclaimer", "limit": 1,
+      "settings": [ { "type": "textarea", "id": "text", "label": "Text" } ]
+    }
+  ]
+}
+{% endschema %}

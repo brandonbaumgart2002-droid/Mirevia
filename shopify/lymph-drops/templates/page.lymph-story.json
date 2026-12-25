@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "story": {
+      "type": "lp-story",
+      "blocks": {
+        "hero": {
+          "type": "hero",
+          "settings": {
+            "eyebrow": "Our story",
+            "heading": "Made for Charlie. [Made for yours.]",
+            "subheading": "Why I teamed up with vets, herbalists and lymphatic specialists from around the world to create Lymphur.",
+            "byline": "By Kate, co-founder of Lymphur",
+            "image_label": "Kate and Charlie together: a real, candid photo at home or on a walk"
+          }
+        },
+        "started": {
+          "type": "chapter",
+          "settings": {
+            "tone": "white",
+            "heading": "It started with [Charlie]",
+            "image_position": "bottom",
+            "text": "<p>Hi, I’m Kate, co-founder of Lymphur.</p><p>Lymphur exists because of one dog: Charlie, my Labrador. He’s been by my side through everything, and somewhere along the way he stopped being “the dog” and became family.</p><p>When Charlie turned 8, things started to change. I noticed small lumps showing up under his coat, first one, then a few more. He was slowing down on our walks. And every time he got up from his bed, he was stiff, like it took a moment for his body to catch up.</p><p>I took him to our vet straight away. Our vet did a quick needle test and told me they looked like fatty lumps, which are really common in older Labs. “Let’s just monitor them,” she said.</p><p>I walked out relieved, but with nothing to <em>do</em>. Just watch and wait. If you’re reading this, I’m guessing you know that feeling too.</p>",
+            "image_label": "Charlie as a young Lab",
+            "image_caption": "Charlie, young",
+            "image_2_label": "A recent photo of Charlie",
+            "image_2_caption": "Charlie, now"
+          }
+        },
+        "trust": {
+          "type": "chapter",
+          "settings": {
+            "tone": "cream",
+            "heading": "Looking for something [I could trust]",
+            "image_position": "top",
+            "text": "<p>So I went looking for a gentle, daily way to support Charlie as he got older.</p><p>What I found was frustrating. Labels I couldn’t make sense of. Products that weren’t made with older dogs in mind. And not much I’d happily put in Charlie’s bowl every single night.</p><p>The more I read, the more one thing kept coming up: <strong>the lymphatic system.</strong></p>"
+          }
+        },
+        "lymph": {
+          "type": "chapter",
+          "settings": {
+            "tone": "green",
+            "heading": "The part of the body [nobody talks about]",
+            "image_position": "bottom",
+            "text": "<p>Your dog’s lymphatic system is the body’s clean-up drain. It carries waste and extra fluid away from the tissues so the body can clear it.</p><p>But it has no pump. It only moves when the muscles around it move.</p><p>That’s when it clicked. Charlie was moving less: shorter walks, longer naps, stiff every time he stood up. And a dog who moves less has a clean-up drain that moves less too, right at the age when he needs it working at its best.</p><p>Hardly anything out there was focused on gently supporting this one system for senior dogs, and nothing I’d trust in Charlie’s bowl every night. <strong>So we decided to make it ourselves.</strong></p>",
+            "image": "shopify://shop_images/lymphur-pl-diagram.jpg",
+            "image_caption": "How lymph moves: when the muscles move, lymph moves."
+          }
+        },
+        "experts": {
+          "type": "chapter",
+          "settings": {
+            "tone": "white",
+            "heading": "Built with people who [know far more than us]",
+            "image_position": "bottom",
+            "text": "<p>We’re not vets, and we knew we couldn’t do this alone. So we went looking for the best people we could find.</p><p>We worked with top vets, herbalists and lymphatic specialists across the world, in [COUNTRIES], to create Lymphur. Each brought something different:</p><ul><li><strong>Vets</strong> kept us focused on what’s suitable for older dogs, from dosing by weight to keeping the formula alcohol-free.</li><li><strong>Herbalists</strong> helped us choose herbs with a long history of traditional use for lymphatic support.</li><li><strong>Lymphatic specialists</strong> helped us understand how lymph moves, and why that matters more as dogs slow down.</li></ul><p>It took a lot of back and forth. Every herb had to earn its place, and so did every decision about how it’s taken.</p>",
+            "image_label": "Real photos from development: formula sheets, herb samples, calls or meetings with the experts (with their permission)"
+          }
+        },
+        "vet": {
+          "type": "quote",
+          "settings": {
+            "tone": "cream",
+            "heading": "Meet [Dr. Emily Hartwell]",
+            "intro": "<p>One of the vets who helped shape Lymphur is Dr. Emily Hartwell, [DR HARTWELL ROLE].</p>",
+            "image": "shopify://shop_images/mirevia-vet-emily-hartwell.jpg",
+            "image_label": "Dr. Hartwell’s portrait",
+            "quote": "“Supporting a healthy lymphatic system becomes increasingly important as dogs age. Gentle daily support, alongside regular veterinary check-ups, may help maintain their overall health, comfort and wellbeing.”",
+            "name": "Dr. Emily Hartwell",
+            "role": "Veterinarian",
+            "outro": "<p>That’s exactly how we think about Lymphur: support every day, alongside your vet, <strong>never instead of them.</strong></p>"
+          }
+        },
+        "bottle": {
+          "type": "chapter",
+          "settings": {
+            "tone": "white",
+            "heading": "What went into [the bottle]",
+            "image_position": "top",
+            "text": "<p>The result is a vet-formulated blend of 7 herbs traditionally used to support healthy lymph flow:</p><ul><li><strong>Cleavers and red root</strong>, the classic lymph herbs</li><li><strong>Dandelion and burdock</strong>, traditional cleansing herbs</li><li><strong>Calendula and self-heal</strong>, gentle herbs for skin and tissue</li><li><strong>Milk thistle</strong>, which supports healthy liver function and has been studied in dogs</li></ul><p>And we made it easy, because a daily habit only works if your dog actually takes it:</p><ul><li>A few drops on dinner. No pills, no wrestling.</li><li>Bacon flavoured, because dogs are dogs. Charlie is the official taste-tester.</li><li>Alcohol-free.</li><li>Dosed by weight, so a big Lab and a little terrier each get the right amount.</li></ul>",
+            "image": "shopify://shop_images/lymphur-herbs-v4.jpg"
+          }
+        },
+        "values": {
+          "type": "values",
+          "settings": {
+            "tone": "cream",
+            "heading": "What we [stand for]",
+            "items": "Gentle, not harsh. | Herbs with a long history of traditional use, nothing aggressive.\nNothing hidden. | Every herb is on the label, and we’ll always tell you why it’s there.\nYour vet comes first. | Lymphur is daily support, not a replacement for check-ups. Always have any new lump checked by your vet.\nRisk-free. | Every order comes with a 90-day money-back guarantee. If it isn’t right for your dog, you get your money back."
+          }
+        },
+        "signoff": {
+          "type": "signoff",
+          "settings": {
+            "tone": "white",
+            "heading": "Where Charlie [is now]",
+            "image_label": "A recent photo of Charlie doing something he loves",
+            "text": "<p>[CHARLIE TODAY]</p><p>He’s the reason Lymphur exists. Every bottle we make, we make as if it’s going into his bowl.</p><p>Thank you for trusting us with yours.</p>",
+            "signature_label": "Kate’s signature or a small photo of her",
+            "name": "Kate",
+            "role": "Co-founder, Lymphur",
+            "button_label": "Shop Lymphur",
+            "button_link": "/products/lymphur",
+            "button_note": "90-day money-back guarantee · Free shipping worldwide"
+          }
+        },
+        "disclaimer": {
+          "type": "disclaimer",
+          "settings": {
+            "text": "Always have any new lump checked by your vet. Lymphur is a herbal supplement that supports healthy lymphatic function. It is not intended to diagnose, treat, cure or prevent any disease, and it is not a substitute for veterinary care. Talk to your vet before starting any supplement, especially if your dog is pregnant, nursing or on medication."
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "started",
+        "trust",
+        "lymph",
+        "experts",
+        "vet",
+        "bottle",
+        "values",
+        "signoff",
+        "disclaimer"
+      ],
+      "settings": {
+        "serif_font": "libre_baskerville_n4"
+      }
+    }
+  },
+  "order": [
+    "story"
+  ]
+}

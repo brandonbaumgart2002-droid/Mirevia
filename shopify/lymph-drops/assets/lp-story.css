@@ -1,0 +1,105 @@
+/* Lymphur "Our Story" page (sections/lp-story.liquid). Same palette and type as the product page:
+   deep green + cream, Libre Baskerville headings with an italic phrase, Poppins body. */
+.st {
+  --st-green: #163f33; --st-green-2: #1b4b43; --st-leaf: #2f6b55; --st-cream: #f7f2e8; --st-mint: #e4eee6;
+  --st-ink: #1e2622; --st-muted: #56605a; --st-line: #e4dccb; --st-gold: #c9a13b;
+  --st-serif-stack: var(--st-serif, "Libre Baskerville"), Georgia, "Times New Roman", serif;
+  font-family: Poppins, sans-serif; color: var(--st-ink); background: #fff;
+}
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+.st-wrap { width: min(680px, 100% - 40px); margin-inline: auto; }
+.st-wrap--wide { width: min(960px, 100% - 40px); }
+
+/* ---------- Headline ---------- */
+.st-hero { padding: clamp(40px, 7vw, 80px) 0 clamp(36px, 6vw, 64px); background: var(--st-cream); text-align: center; }
+.st-eyebrow, .st-kicker { margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-leaf); }
+.st .st-h1 { margin: 0; font-family: var(--st-serif-stack) !important; font-weight: 400 !important; font-size: clamp(34px, 6vw, 58px); line-height: 1.1; letter-spacing: -0.015em; color: var(--st-green) !important; text-wrap: balance; text-transform: none; }
+.st .st-h1 em, .st .st-h2 em { font-family: var(--st-serif-stack) !important; font-style: italic; font-weight: 400; }
+.st-sub { max-width: 560px; margin: 18px auto 0; font-size: 17px; line-height: 1.6; color: var(--st-muted); text-wrap: pretty; }
+.st-byline { margin: 16px 0 0; font-size: 13px; font-weight: 600; color: var(--st-green-2); }
+.st-fig--hero { margin: clamp(28px, 5vw, 44px) 0 0; }
+
+/* ---------- Chapters ---------- */
+.st-chapter { padding: clamp(44px, 8vw, 84px) 0; }
+.st-chapter--white { background: #fff; }
+.st-chapter--cream { background: var(--st-cream); }
+.st-chapter--green { background: var(--st-green); color: #eef3ee; border-radius: 26px 26px 0 0; margin-top: -26px; position: relative; }
+.st-chapter--green + .st-chapter { border-radius: 0; }
+.st .st-h2 { margin: 0 0 20px; font-family: var(--st-serif-stack) !important; font-weight: 400 !important; font-size: clamp(27px, 4.2vw, 40px); line-height: 1.18; letter-spacing: -0.012em; color: var(--st-green) !important; text-wrap: balance; text-transform: none; }
+.st-chapter--green .st-h2 { color: var(--st-cream) !important; }
+.st-chapter--green .st-kicker { color: #b9d3c6; }
+.st-text { font-size: 16.5px; line-height: 1.72; }
+.st-text p { margin: 0 0 1.05em; }
+.st-text p:last-child, .st-text ul:last-child { margin-bottom: 0; }
+.st-text strong { font-weight: 600; color: var(--st-green-2); }
+.st-chapter--green .st-text strong { color: #fff; }
+.st-text em { font-style: italic; }
+.st-text a { color: var(--st-leaf); text-underline-offset: 3px; }
+.st-text ul { list-style: none; margin: 0 0 1.1em; padding: 0; display: grid; gap: 10px; }
+.st-text li { position: relative; margin: 0; padding: 14px 16px 14px 44px; background: #fff; border: 1px solid var(--st-line); border-radius: 14px; line-height: 1.55; }
+.st-chapter--white .st-text li { background: var(--st-cream); border-color: transparent; }
+.st-chapter--green .st-text li { background: rgba(255, 255, 255, 0.06); border-color: rgba(247, 242, 232, 0.14); }
+.st-text li::before { content: ""; position: absolute; left: 16px; top: 19px; width: 16px; height: 16px; border-radius: 50%; background: var(--st-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23163f33' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.st-chapter--green .st-text li::before { background-color: var(--st-gold); }
+.st-todo { background: #fff1b8; color: #6b4b00; padding: 0 4px; border-radius: 4px; font-weight: 600; }
+
+/* ---------- Photos ---------- */
+.st-figs { margin: 4px 0 26px; }
+.st-text + .st-figs { margin: 26px 0 0; }
+.st-figs--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.st-fig { margin: 0; }
+.st-fig .st-img { display: block; width: 100%; height: auto; border-radius: 18px; }
+.st-figs--pair .st-img, .st-figs--pair .st-ph { aspect-ratio: 4 / 5; object-fit: cover; }
+.st-fig figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--st-muted); text-align: center; }
+.st-chapter--green .st-fig figcaption { color: #b9d3c6; }
+.st-ph { display: grid; place-content: center; gap: 8px; min-height: 220px; padding: 24px; border: 2px dashed #c9bfa8; border-radius: 18px; background: repeating-linear-gradient(135deg, #fbf8f1 0 12px, #f5efe2 12px 24px); color: #6d6452; font-size: 14px; line-height: 1.45; text-align: center; }
+.st-ph--hero { aspect-ratio: 16 / 10; min-height: 0; }
+.st-ph--round { width: 100%; height: 100%; min-height: 0; padding: 10px; border-radius: 50%; font-size: 11px; }
+.st-ph--sign { min-height: 0; padding: 12px 16px; font-size: 12px; }
+.st-ph__tag { justify-self: center; padding: 3px 10px; border-radius: 999px; background: #6d6452; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.st-chapter--green .st-ph { background: rgba(255, 255, 255, 0.05); border-color: rgba(247, 242, 232, 0.3); color: #cfe0d9; }
+
+/* ---------- Vet quote ---------- */
+.st-quote { margin: 26px 0; padding: 28px 24px 24px; background: #fff; border: 1px solid var(--st-line); border-left: 4px solid var(--st-gold); border-radius: 0 18px 18px 0; display: grid; grid-template-columns: 96px 1fr; gap: 6px 20px; align-items: center; }
+.st-quote__pic { grid-row: span 2; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--st-mint); }
+.st-quote__pic .st-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; border-radius: 50%; }
+.st-quote__text { margin: 0; }
+.st-quote__text p { margin: 0; font-family: var(--st-serif-stack); font-style: italic; font-size: 19px; line-height: 1.55; color: var(--st-green); }
+.st-quote__by { font-size: 13px; color: var(--st-muted); }
+.st-quote__by strong { display: block; font-size: 14px; color: var(--st-green-2); }
+@media (max-width: 600px) {
+  .st-quote { grid-template-columns: 1fr; padding: 24px 20px 20px; }
+  .st-quote__pic { grid-row: auto; width: 84px; height: 84px; margin-bottom: 8px; }
+  .st-quote__text p { font-size: 18px; }
+}
+
+/* ---------- Values ---------- */
+.st-values { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.st-value { display: flex; gap: 14px; align-items: flex-start; margin: 0; padding: 18px 18px; background: var(--st-cream); border-radius: 16px; font-size: 15.5px; line-height: 1.55; }
+.st-value::before { content: none; }
+.st-value__icon { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--st-green); color: var(--st-cream); margin-top: 1px; }
+.st-value strong { display: block; font-weight: 600; color: var(--st-green-2); }
+.st-chapter--cream .st-value { background: #fff; }
+.st-chapter--green .st-value { background: rgba(255, 255, 255, 0.06); }
+.st-chapter--green .st-value strong { color: #fff; }
+.st-chapter--green .st-value__icon { background: var(--st-gold); color: var(--st-green); }
+@media (min-width: 760px) { .st-values { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Sign-off ---------- */
+.st-signoff .st-fig { margin-bottom: 26px; }
+.st-sign { margin: 28px 0 0; display: flex; align-items: center; gap: 16px; }
+.st-sign__img { width: 140px; height: auto; }
+.st-sign__name { margin: 0; font-size: 14px; line-height: 1.4; color: var(--st-muted); }
+.st-sign__name strong { display: block; font-family: var(--st-serif-stack); font-style: italic; font-weight: 400; font-size: 26px; color: var(--st-green); }
+.st-btn { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 32px 0 0; padding: 17px 24px; border-radius: 10px; background: var(--st-green); color: var(--st-cream) !important; font-size: 16px; font-weight: 600; text-decoration: none; transition: background 0.2s ease; }
+.st-btn:hover { background: #0f2f26; }
+.st-btn:focus-visible { outline: 3px solid var(--st-gold); outline-offset: 3px; }
+.st-btn-note { margin: 12px 0 0; font-size: 13px; color: var(--st-muted); text-align: center; }
+
+/* ---------- Disclaimer ---------- */
+.st-disclaimer { padding: 28px 0 44px; background: var(--st-cream); border-top: 1px solid var(--st-line); }
+.st-disclaimer p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--st-muted); font-style: italic; text-align: center; }
+
+/* The store's typography layer forces its own font on text; keep Poppins for body copy and the serif where it belongs. */
+.st :is(p, li, span, a, figcaption, blockquote, strong, em, mark, div) { font-family: Poppins, sans-serif !important; }
+.st .st-quote__text p, .st .st-sign__name strong, .st .st-h1 em, .st .st-h2 em { font-family: var(--st-serif-stack) !important; }

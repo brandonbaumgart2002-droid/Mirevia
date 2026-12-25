@@ -57,3 +57,10 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
   New Shopify files lymphur-hero-v4 / -guarantee-v4 / -vs-tried-v4 / -herbs-v4 / -signs-v4 swapped into the product gallery in the same positions; the old files are detached but kept in Files. The problem section now uses lymphur-signs-v4.jpg (theme commit 470bb017).
   Note: the product gallery is store-wide, so these show on every theme, not just the draft.
 - Free gifts box (theme commits fb7e8bd1, 479c2ef5, 6bfea2de): bordered mint panel with a tab label "Bundle & unlock free gifts", open columns (picture, struck value, "FREE" + name), locked gifts blurred with a lock until the bundle that unlocks them is picked. lp-product.liquid: gift tag replaced by .lp-gift__value; names start with <strong>Free</strong>. ship_label "Global shipping". Same bundle logic, no subscription.
+
+## Our Story founder page (theme commits f5fb3124, 638cb439)
+- New `sections/lp-story.liquid` + `assets/lp-story.css` + `templates/page.lymph-story.json`; `snippets/lymphur-scope.liquid` now also matches the `lymph-story` suffix (Lymphur header/footer).
+- Copy is the brief in `source/our-story-brief.pdf`, headline option 1. Blocks: hero, chapter, vet quote, values, sign-off, disclaimer.
+- Empty photo slots show a dashed "Photo needed" box with what goes there; [PLACEHOLDERS] in text are highlighted yellow until replaced.
+- Uses existing images: lymphur-pl-diagram.jpg (same diagram as the pre-lander), mirevia-vet-emily-hartwell.jpg, lymphur-herbs-v4.jpg.
+- Shopify page "Our Story" (gid://shopify/Page/166038929688), handle `our-story`, suffix `lymph-story`, left UNPUBLISHED until the placeholders and real photos are in. Unpublished pages 404 even in theme preview.
