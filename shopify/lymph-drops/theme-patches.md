@@ -131,3 +131,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - `layout/theme.liquid`: the `lp-pdp.css` / `lymphur-site.css` line also loads for `template.suffix == 'lymph-track'` (fonts).
 - Footer Help → "Track your order" now goes to `/pages/track-order`.
 - Page created in admin: "Track your order", handle `track-order`, template `lymph-track`.
+- Header: "Track order" added to the `lymphur-menu` navigation (admin menu, between Our story and Contact), so it shows on desktop and in the mobile menu.
