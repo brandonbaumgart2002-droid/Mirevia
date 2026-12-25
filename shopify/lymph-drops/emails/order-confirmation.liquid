@@ -1,0 +1,321 @@
+{%- comment -%}
+  Lymphur order confirmation email.
+  Shopify admin > Settings > Notifications > Customer notifications > Order confirmation > Edit code.
+  Palette: green #163f33, leaf #2f6b55, cream #f7f2e8, gold #c9a13b, ink #1e2622.
+{%- endcomment -%}
+{%- capture email_title -%}Order {{ order_name }} is confirmed{%- endcapture -%}
+{%- assign lym_logo_light = 'https://cdn.shopify.com/s/files/1/0988/2832/1048/files/lymphur-email-logo-light.png?v=1798182737' -%}
+{%- assign lym_logo_dark = 'https://cdn.shopify.com/s/files/1/0988/2832/1048/files/lymphur-email-logo-dark.png?v=1798182737' -%}
+{%- assign lym_site = 'https://www.lymphur.com' -%}
+{%- assign lym_font = "'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif" -%}
+{%- assign lym_serif = "'Libre Baskerville', Georgia, 'Times New Roman', serif" -%}
+{%- liquid
+  assign lym_saved = 0
+  for line in subtotal_line_items
+    if line.variant.compare_at_price > line.variant.price
+      assign lym_line_saved = line.variant.compare_at_price | minus: line.variant.price | times: line.quantity
+      assign lym_saved = lym_saved | plus: lym_line_saved
+    endif
+  endfor
+  assign lym_saved = lym_saved | plus: total_discounts
+-%}
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
+  <title>{{ email_title }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; width: 100% !important; background: #efe9dd; -webkit-text-size-adjust: 100%; }
+    table { border-collapse: collapse; }
+    img { border: 0; display: block; line-height: 100%; outline: none; text-decoration: none; }
+    a { color: #2f6b55; }
+    .lym-btn:hover { background: #1d5444 !important; }
+    @media (max-width: 620px) {
+      .lym-wrap { width: 100% !important; }
+      .lym-pad { padding-left: 22px !important; padding-right: 22px !important; }
+      .lym-h1 { font-size: 27px !important; line-height: 35px !important; }
+      .lym-col { display: block !important; width: 100% !important; padding: 0 0 20px !important; }
+      .lym-step-t { font-size: 14px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#efe9dd;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#efe9dd;">Order {{ order_name }} is confirmed. Here's what happens next, and how to get started.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe9dd;">
+    <tr>
+      <td align="center" style="padding:24px 12px 40px;">
+        <table role="presentation" class="lym-wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;">
+
+          {%- comment -%} Header {%- endcomment -%}
+          <tr>
+            <td align="center" style="background:#163f33;padding:30px 24px 28px;">
+              <a href="{{ lym_site }}/products/lymphur" style="text-decoration:none;"><img src="{{ lym_logo_light }}" width="180" height="31" alt="Lymphur" style="width:180px;height:auto;margin:0 auto;"></a>
+            </td>
+          </tr>
+
+          {%- comment -%} Hero {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" align="center" style="background:#163f33;padding:8px 48px 44px;">
+              <p style="margin:0 0 14px;font-family:{{ lym_font }};font-size:12px;line-height:18px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#c9a13b;">Order confirmed &middot; {{ order_name }}</p>
+              <h1 class="lym-h1" style="margin:0 0 14px;font-family:{{ lym_font }};font-size:32px;line-height:40px;font-weight:500;color:#ffffff;">Thank you{% if customer.first_name != blank %}, <em style="font-family:{{ lym_serif }};font-style:italic;font-weight:400;color:#e3c46f;">{{ customer.first_name }}</em>{% endif %}.<br>Lymphur is on its way.</h1>
+              <p style="margin:0 0 28px;font-family:{{ lym_font }};font-size:15px;line-height:24px;color:#cfdcd5;">We're packing your order now. The moment it ships, we'll email you the tracking link.</p>
+              <table role="presentation" cellpadding="0" cellspacing="0" align="center">
+                <tr>
+                  <td class="lym-btn" align="center" style="background:#c9a13b;border-radius:999px;">
+                    <a href="{{ order_status_url }}" style="display:inline-block;padding:15px 34px;font-family:{{ lym_font }};font-size:14px;line-height:20px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#12372c;text-decoration:none;">View your order</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} What happens next {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:40px 48px 8px;">
+              <h2 style="margin:0 0 22px;font-family:{{ lym_font }};font-size:20px;line-height:28px;font-weight:600;color:#163f33;">What happens <em style="font-family:{{ lym_serif }};font-style:italic;font-weight:400;color:#2f6b55;">next</em></h2>
+              {%- capture lym_step -%}
+                <tr>
+                  <td width="44" valign="top" style="padding:0 0 18px;">
+                    <div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:#f7f2e8;border:1px solid #e6dfd0;text-align:center;font-family:{{ lym_font }};font-size:13px;font-weight:600;color:#163f33;">[n]</div>
+                  </td>
+                  <td valign="top" style="padding:3px 0 18px;">
+                    <p class="lym-step-t" style="margin:0 0 3px;font-family:{{ lym_font }};font-size:15px;line-height:22px;font-weight:600;color:#1e2622;">[t]</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">[d]</p>
+                  </td>
+                </tr>
+              {%- endcapture -%}
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                {{ lym_step | replace: '[n]', '1' | replace: '[t]', 'We pack it' | replace: '[d]', 'Your order is packed within 1&ndash;3 business days.' }}
+                {{ lym_step | replace: '[n]', '2' | replace: '[t]', 'We send your tracking' | replace: '[d]', 'Shipping is free and tracked to your door. Delivery takes 6&ndash;12 business days.' }}
+                {{ lym_step | replace: '[n]', '3' | replace: '[t]', 'You start with dinner' | replace: '[d]', 'Half the amount for your dog&rsquo;s weight for the first 3 days, then the full amount once a day.' }}
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Order summary {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:16px 48px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e6dfd0;border-radius:16px;border-collapse:separate;">
+                <tr>
+                  <td style="padding:22px 22px 6px;">
+                    <h2 style="margin:0 0 4px;font-family:{{ lym_font }};font-size:18px;line-height:26px;font-weight:600;color:#163f33;">Your order</h2>
+                    <p style="margin:0 0 14px;font-family:{{ lym_font }};font-size:13px;line-height:20px;color:#8a938d;">{{ order_name }} &middot; {{ created_at | date: '%B %-d, %Y' }}</p>
+                  </td>
+                </tr>
+                {%- for line in subtotal_line_items -%}
+                <tr>
+                  <td style="padding:0 22px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #efe9dd;">
+                      <tr>
+                        <td width="76" valign="middle" style="padding:14px 14px 14px 0;">
+                          {%- if line.image -%}
+                            <img src="{{ line | img_url: 'compact_cropped' }}" width="62" height="62" alt="" style="width:62px;height:62px;border-radius:12px;background:#f7f2e8;object-fit:cover;">
+                          {%- else -%}
+                            <div style="width:62px;height:62px;border-radius:12px;background:#f7f2e8;"></div>
+                          {%- endif -%}
+                        </td>
+                        <td valign="middle" style="padding:14px 0;">
+                          <p style="margin:0;font-family:{{ lym_font }};font-size:15px;line-height:22px;font-weight:600;color:#1e2622;">{{ line.product.title | default: line.title }}{% if line.quantity > 1 %} &times; {{ line.quantity }}{% endif %}</p>
+                          {%- if line.variant.title != 'Default Title' and line.variant.title != blank -%}
+                            <p style="margin:2px 0 0;font-family:{{ lym_font }};font-size:13px;line-height:20px;color:#8a938d;">{{ line.variant.title }}</p>
+                          {%- endif -%}
+                          {%- for p in line.properties -%}
+                            {%- unless p.first contains '_' or p.last == blank -%}
+                              <p style="margin:2px 0 0;font-family:{{ lym_font }};font-size:13px;line-height:20px;color:#8a938d;">{{ p.first }}: {{ p.last }}</p>
+                            {%- endunless -%}
+                          {%- endfor -%}
+                        </td>
+                        <td valign="middle" align="right" style="padding:14px 0 14px 12px;white-space:nowrap;">
+                          {%- if line.variant.compare_at_price > line.variant.price -%}
+                            <p style="margin:0;font-family:{{ lym_font }};font-size:13px;line-height:18px;color:#a3aba5;text-decoration:line-through;">{{ line.variant.compare_at_price | times: line.quantity | money }}</p>
+                          {%- endif -%}
+                          <p style="margin:0;font-family:{{ lym_font }};font-size:15px;line-height:22px;font-weight:600;color:#1e2622;">{% if line.final_line_price == 0 %}Free{% else %}{{ line.final_line_price | money }}{% endif %}</p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {%- endfor -%}
+                <tr>
+                  <td style="padding:0 22px 22px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #efe9dd;">
+                      <tr>
+                        <td style="padding:14px 0 4px;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">Subtotal</td>
+                        <td align="right" style="padding:14px 0 4px;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ subtotal_price | money }}</td>
+                      </tr>
+                      {%- for discount_application in discount_applications -%}
+                        {%- if discount_application.target_selection == 'all' and discount_application.target_type == 'line_item' -%}
+                      <tr>
+                        <td style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">Discount{% if discount_application.title != blank %} ({{ discount_application.title }}){% endif %}</td>
+                        <td align="right" style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#2f6b55;">&minus;{{ discount_application.total_allocated_amount | money }}</td>
+                      </tr>
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {%- if requires_shipping -%}
+                      <tr>
+                        <td style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">Shipping</td>
+                        <td align="right" style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{% if shipping_price == 0 %}Free{% else %}{{ shipping_price | money }}{% endif %}</td>
+                      </tr>
+                      {%- endif -%}
+                      {%- if tax_price > 0 -%}
+                      <tr>
+                        <td style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">{% if taxes_included %}Includes taxes{% else %}Taxes{% endif %}</td>
+                        <td align="right" style="padding:4px 0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ tax_price | money }}</td>
+                      </tr>
+                      {%- endif -%}
+                      <tr>
+                        <td style="padding:14px 0 0;border-top:1px solid #efe9dd;font-family:{{ lym_font }};font-size:16px;line-height:24px;font-weight:600;color:#163f33;">Total</td>
+                        <td align="right" style="padding:14px 0 0;border-top:1px solid #efe9dd;font-family:{{ lym_font }};font-size:20px;line-height:26px;font-weight:600;color:#163f33;">{{ total_price | money_with_currency }}</td>
+                      </tr>
+                      {%- if lym_saved > 0 -%}
+                      <tr>
+                        <td colspan="2" align="right" style="padding:10px 0 0;">
+                          <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#e4eee6;font-family:{{ lym_font }};font-size:13px;line-height:18px;font-weight:600;color:#2f6b55;">You saved {{ lym_saved | money }}</span>
+                        </td>
+                      </tr>
+                      {%- endif -%}
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Getting started {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:24px 48px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f2e8;border-radius:16px;">
+                <tr>
+                  <td style="padding:26px 26px 18px;">
+                    <h2 style="margin:0 0 16px;font-family:{{ lym_font }};font-size:18px;line-height:26px;font-weight:600;color:#163f33;">Getting started is as easy as <em style="font-family:{{ lym_serif }};font-style:italic;font-weight:400;color:#2f6b55;">dinner time</em></h2>
+                    {%- capture lym_tip -%}
+                    <tr>
+                      <td width="26" valign="top" style="padding:2px 0 12px;"><div style="width:8px;height:8px;margin-top:7px;border-radius:50%;background:#c9a13b;"></div></td>
+                      <td valign="top" style="padding:0 0 12px;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#3d4842;"><strong style="color:#1e2622;font-weight:600;">[t]</strong> [d]</td>
+                    </tr>
+                    {%- endcapture -%}
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                      {{ lym_tip | replace: '[t]', 'Check and measure.' | replace: '[d]', 'Have any new lump checked by your vet, then note its size and the date. A tape measure or a coin next to it works well.' }}
+                      {{ lym_tip | replace: '[t]', 'Drop onto dinner.' | replace: '[d]', 'Use the dosage table on the label for your dog&rsquo;s weight and add it to wet or dry food.' }}
+                      {{ lym_tip | replace: '[t]', 'Once a day, every day.' | replace: '[d]', 'Same meal each day. Give it at least 8 weeks and measure again once a month.' }}
+                    </table>
+                    <p style="margin:6px 0 0;font-family:{{ lym_font }};font-size:12.5px;line-height:20px;color:#7a847e;">If your dog takes medication, is being treated for a kidney, liver or heart condition, or is pregnant or nursing, check with your vet before starting. Every dog is different and results vary.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Note from Kate {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:30px 48px 8px;">
+              <p style="margin:0 0 12px;font-family:{{ lym_serif }};font-size:17px;line-height:28px;font-style:italic;color:#1e2622;">&ldquo;Thank you for trusting us with your dog. Lymphur started with our own dog, Charlie, and every bottle is made the way we&rsquo;d want it for him. If you ever have a question, just reply to this email. A real person reads every one.&rdquo;</p>
+              <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;font-weight:600;color:#163f33;">Kate <span style="font-weight:400;color:#8a938d;">&middot; Co-founder of Lymphur</span></p>
+            </td>
+          </tr>
+
+          {%- comment -%} Guarantee {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:28px 48px 8px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#163f33;border-radius:16px;">
+                <tr>
+                  <td width="96" valign="middle" align="center" style="padding:22px 0 22px 22px;">
+                    <div style="width:68px;height:68px;border-radius:50%;border:2px solid #c9a13b;text-align:center;">
+                      <p style="margin:13px 0 0;font-family:{{ lym_font }};font-size:24px;line-height:24px;font-weight:600;color:#e3c46f;">90</p>
+                      <p style="margin:2px 0 0;font-family:{{ lym_font }};font-size:9px;line-height:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#e3c46f;">days</p>
+                    </div>
+                  </td>
+                  <td valign="middle" style="padding:22px 24px 22px 16px;">
+                    <p style="margin:0 0 4px;font-family:{{ lym_font }};font-size:16px;line-height:24px;font-weight:600;color:#ffffff;">You&rsquo;re covered for 90 days</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:13.5px;line-height:21px;color:#cfdcd5;">Not happy within 90 days of delivery? Email us and we&rsquo;ll refund you in full. You don&rsquo;t need to send anything back.</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Customer information {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" style="padding:32px 48px 8px;">
+              <h2 style="margin:0 0 16px;font-family:{{ lym_font }};font-size:18px;line-height:26px;font-weight:600;color:#163f33;">Delivery details</h2>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  {%- if shipping_address -%}
+                  <td class="lym-col" width="50%" valign="top" style="padding:0 16px 20px 0;">
+                    <p style="margin:0 0 6px;font-family:{{ lym_font }};font-size:12px;line-height:18px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a938d;">Shipping to</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ shipping_address | format_address }}</p>
+                  </td>
+                  {%- endif -%}
+                  {%- if billing_address -%}
+                  <td class="lym-col" width="50%" valign="top" style="padding:0 0 20px;">
+                    <p style="margin:0 0 6px;font-family:{{ lym_font }};font-size:12px;line-height:18px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a938d;">Billing address</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ billing_address | format_address }}</p>
+                  </td>
+                  {%- endif -%}
+                </tr>
+                <tr>
+                  {%- if requires_shipping and shipping_method -%}
+                  <td class="lym-col" width="50%" valign="top" style="padding:0 16px 8px 0;">
+                    <p style="margin:0 0 6px;font-family:{{ lym_font }};font-size:12px;line-height:18px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a938d;">Shipping method</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ shipping_method.title }}</p>
+                  </td>
+                  {%- endif -%}
+                  {%- assign lym_paid = '' -%}
+                  {%- for transaction in transactions -%}
+                    {%- if transaction.status == 'success' or transaction.status == 'pending' -%}
+                      {%- if transaction.kind == 'sale' or transaction.kind == 'authorization' or transaction.kind == 'capture' -%}
+                        {%- if transaction.payment_details.credit_card_last_four != blank -%}
+                          {%- capture lym_paid -%}{{ transaction.payment_details.credit_card_company }} ending in {{ transaction.payment_details.credit_card_last_four }}{%- endcapture -%}
+                        {%- elsif transaction.gateway_display_name != blank -%}
+                          {%- assign lym_paid = transaction.gateway_display_name -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- if lym_paid != blank -%}
+                  <td class="lym-col" width="50%" valign="top" style="padding:0 0 8px;">
+                    <p style="margin:0 0 6px;font-family:{{ lym_font }};font-size:12px;line-height:18px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#8a938d;">Payment</p>
+                    <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#1e2622;">{{ lym_paid }}</p>
+                  </td>
+                  {%- endif -%}
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          {%- comment -%} Help {%- endcomment -%}
+          <tr>
+            <td class="lym-pad" align="center" style="padding:24px 48px 40px;">
+              <p style="margin:0;font-family:{{ lym_font }};font-size:14px;line-height:22px;color:#5d6862;">Questions about your order? Reply to this email or <a href="{{ lym_site }}/pages/contact" style="color:#2f6b55;font-weight:600;text-decoration:underline;">contact us</a>.</p>
+            </td>
+          </tr>
+
+          {%- comment -%} Footer {%- endcomment -%}
+          <tr>
+            <td align="center" style="background:#ffffff;padding:30px 24px 32px;border-top:1px solid #efe9dd;">
+              <a href="{{ lym_site }}/products/lymphur" style="text-decoration:none;"><img src="{{ lym_logo_dark }}" width="120" height="21" alt="Lymphur" style="width:120px;height:auto;margin:0 auto 12px;"></a>
+              <p style="margin:0 0 12px;font-family:{{ lym_font }};font-size:13px;line-height:20px;color:#5d6862;">Daily lymphatic support for dogs</p>
+              <p style="margin:0 0 14px;font-family:{{ lym_font }};font-size:13px;line-height:20px;">
+                <a href="{{ lym_site }}/products/lymphur" style="color:#163f33;text-decoration:none;font-weight:500;">Shop</a>
+                <span style="color:#c9bfa9;">&nbsp;&middot;&nbsp;</span>
+                <a href="{{ lym_site }}/pages/our-story" style="color:#163f33;text-decoration:none;font-weight:500;">Our story</a>
+                <span style="color:#c9bfa9;">&nbsp;&middot;&nbsp;</span>
+                <a href="{{ lym_site }}/pages/contact" style="color:#163f33;text-decoration:none;font-weight:500;">Contact</a>
+                <span style="color:#c9bfa9;">&nbsp;&middot;&nbsp;</span>
+                <a href="{{ lym_site }}/policies/refund-policy" style="color:#163f33;text-decoration:none;font-weight:500;">Refunds</a>
+              </p>
+              <p style="margin:0;font-family:{{ lym_font }};font-size:11.5px;line-height:18px;color:#9aa29c;">&copy; {{ 'now' | date: '%Y' }} Lymphur. You're receiving this email because you placed an order with us.</p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
