@@ -79,3 +79,12 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Policies column loops `shop.policies`, so only published policies show (no shipping policy yet, so no 404 link).
 - Social icons dropped: the theme's social links point to huel.com.
 - Theme gotchas handled: button gets `disable-global-button-styling`; `.lyf.lyf.lyf` + `--font-body-family-override` keep Poppins; `.lyf__art` forced `display:block` (base theme hides empty divs).
+
+## Customer reviews section (theme commits 851da9bb, b6885586, 45cd7c49) + rating line hidden (701f3405)
+- New `sections/lp-reviews.liquid` + `assets/lp-reviews.css`, added as `reviews` at the end of `product.lymph-drops` (after FAQ, above the footer).
+- Data is Judge.me's: summary (average, count, histogram) from the `judgeme.review_widget_data` metafield; cards from Judge.me's public widget API (`api.judge.me/reviews/reviews_for_widget`, paged, `sort_by`/`sort_dir`, `filter_rating`).
+- Design follows the user's reference: score + stars + count, clickable star histogram, green "Write a review" pill, "Showing 1 - N of X", filter + sort pills, 5/4/3/2/1-column masonry cards (left-to-right order), "Is this helpful?" thumbs, Load more.
+- Names masked (first letter *** last letter of first name). Imported-review label setting exists ("Label on imported reviews") but is cleared at the user's request.
+- Helpful votes POST to `judge.me/thumbs` (same as Judge.me's widget), one per review per browser (localStorage `lyr_votes`).
+- Write a review: own modal posting to `api.judge.me/api/v1/reviews` (rating, title, body, name, email); Judge.me moderation applies. Not test-submitted, to avoid adding a junk review; client-side validation checked.
+- Star rating line under the product title (block `rating_3`) disabled at the user's request.

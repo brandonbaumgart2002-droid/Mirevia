@@ -28,7 +28,8 @@
           "type": "rating",
           "settings": {
             "anchor": "#reviews"
-          }
+          },
+          "disabled": true
         },
         "bullets_4": {
           "type": "bullets",
@@ -747,6 +748,17 @@
       "settings": {
         "heading": "Your dog drains lymph through [10 zones]"
       }
+    },
+    "reviews": {
+      "type": "lp-reviews",
+      "settings": {
+        "heading": "Customer Reviews",
+        "write_label": "Write a review",
+        "source_label": "",
+        "tone": "white",
+        "pad_top": 72,
+        "pad_bottom": 88
+      }
     }
   },
   "order": [
@@ -760,6 +772,7 @@
     "howto",
     "compare",
     "guarantee",
-    "faq"
+    "faq",
+    "reviews"
   ]
 }

@@ -1,0 +1,301 @@
+{%- comment -%}
+  Lymphur customer reviews. Reads the product's Judge.me reviews from Judge.me's public widget API
+  and renders them in Lymphur's own design: score + histogram, write-a-review modal (posts to Judge.me,
+  which moderates as usual), star filter, sort, masonry cards, helpful votes, load more.
+  The summary numbers are rendered server-side from the judgeme.review_widget_data metafield.
+{%- endcomment -%}
+{{ 'lp-pdp.css' | asset_url | stylesheet_tag }}
+{{ 'lp-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign rp = product
+  if rp == blank and section.settings.product != blank
+    assign rp = section.settings.product
+  endif
+  assign data = rp.metafields.judgeme.review_widget_data.value
+  assign total = data.number_of_reviews | default: rp.metafields.reviews.rating_count.value | default: 0
+  assign avg = data.average_rating | default: rp.metafields.reviews.rating.value.rating | default: 0
+  assign avg_f = avg | times: 1.0
+  assign avg_1 = avg_f | times: 10 | round | divided_by: 10.0
+  assign avg_pct = avg_f | divided_by: 5.0 | times: 100
+-%}
+
+{%- if rp != blank -%}
+<section class="lp lp--{{ section.settings.tone }} lyr" id="reviews"
+  data-lyr
+  data-shop="{{ shop.permanent_domain }}"
+  data-pid="{{ rp.id }}"
+  data-total="{{ total }}"
+  data-hist="{%- for h in data.histogram -%}{{ h.rating }}:{{ h.frequency }}{% unless forloop.last %},{% endunless %}{%- endfor -%}"
+  data-label="{{ section.settings.source_label | escape }}"
+  style="--lp-pad-top: {{ section.settings.pad_top }}px; --lp-pad-bottom: {{ section.settings.pad_bottom }}px;">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="lyr-star" viewBox="0 0 20 20"><path d="M10 1.4l2.63 5.33 5.88.86-4.26 4.15 1 5.86L10 14.84l-5.25 2.76 1-5.86L1.49 7.59l5.88-.86L10 1.4z"/></symbol>
+    <symbol id="lyr-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 10v11H3.5V10H7zm0 0l4.2-7.2c1.5 0 2.6 1.2 2.4 2.7L13 9.5h5.6c1.5 0 2.6 1.4 2.2 2.9l-2 7c-.3 1-1.2 1.6-2.2 1.6H7"/></symbol>
+  </svg>
+
+  <div class="lp-wrap">
+    {%- if section.settings.heading != blank -%}<h2 class="lyr__h">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+
+    <div class="lyr__summary">
+      <div class="lyr__overview">
+        <div class="lyr__score">
+          <span class="lyr__avg">{{ avg_1 }}</span>
+          <span class="lyr-stars lyr-stars--lg" style="--fill: {{ avg_pct }}%" role="img" aria-label="{{ avg_1 }} out of 5 stars">
+            <span class="lyr-stars__base">{%- for i in (1..5) -%}<svg><use href="#lyr-star"/></svg>{%- endfor -%}</span>
+            <span class="lyr-stars__fill">{%- for i in (1..5) -%}<svg><use href="#lyr-star"/></svg>{%- endfor -%}</span>
+          </span>
+          <span class="lyr__total">{{ total }} review{% if total != 1 %}s{% endif %}</span>
+        </div>
+        {%- if total > 0 -%}
+          <ul class="lyr__hist" role="list">
+            {%- for n in (1..5) reversed -%}
+              {%- liquid
+                assign freq = 0
+                for h in data.histogram
+                  if h.rating == n
+                    assign freq = h.frequency
+                  endif
+                endfor
+                assign pct = freq | times: 100.0 | divided_by: total
+              -%}
+              <li>
+                <button type="button" class="lyr__hrow" data-rating="{{ n }}" {% if freq == 0 %}disabled{% endif %} aria-label="Show {{ n }}-star reviews ({{ freq }})">
+                  <span class="lyr__hn">{{ n }}<svg aria-hidden="true"><use href="#lyr-star"/></svg></span>
+                  <span class="lyr__track"><span style="width: {{ pct }}%"></span></span>
+                  <span class="lyr__hc">{{ freq }}</span>
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="lyr__cta">
+        <button type="button" class="lyr__btn lyr__btn--solid disable-global-button-styling" data-lyr-write>{{ section.settings.write_label | default: 'Write a review' | escape }}</button>
+      </div>
+    </div>
+
+    {%- if total > 0 -%}
+      <div class="lyr__bar">
+        <p class="lyr__showing" aria-live="polite">Loading reviews…</p>
+        <div class="lyr__ctrls">
+          <label class="lyr__sel">
+            <span class="lyr__sr">Filter by rating</span>
+            <select data-lyr-filter>
+              <option value="">All ({{ total }})</option>
+              {%- for n in (1..5) reversed -%}
+                {%- assign freq = 0 -%}
+                {%- for h in data.histogram -%}{%- if h.rating == n -%}{%- assign freq = h.frequency -%}{%- endif -%}{%- endfor -%}
+                {%- if freq > 0 -%}<option value="{{ n }}">{{ n }} star{% if n > 1 %}s{% endif %} ({{ freq }})</option>{%- endif -%}
+              {%- endfor -%}
+            </select>
+          </label>
+          <label class="lyr__sel">
+            <span class="lyr__sr">Sort reviews</span>
+            <select data-lyr-sort>
+              <option value="created_at|desc">Latest</option>
+              <option value="rating|desc">Highest rating</option>
+              <option value="rating|asc">Lowest rating</option>
+              <option value="most_helpful|desc">Most helpful</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="lyr__grid" data-lyr-grid aria-busy="true">
+        {%- for i in (1..5) -%}<div class="lyr-card lyr-card--ghost" aria-hidden="true"><span></span><span></span><span></span></div>{%- endfor -%}
+      </div>
+      <p class="lyr__err" data-lyr-err hidden>Reviews couldn’t load just now. <button type="button" class="lyr__link disable-global-button-styling" data-lyr-retry>Try again</button></p>
+      <div class="lyr__more"><button type="button" class="lyr__btn lyr__btn--ghost disable-global-button-styling" data-lyr-more hidden>Load more</button></div>
+    {%- else -%}
+      <p class="lyr__empty">No reviews yet. Be the first to share how your dog is getting on.</p>
+    {%- endif -%}
+  </div>
+
+  <dialog class="lyr__modal" data-lyr-modal aria-labelledby="lyr-mh-{{ section.id }}">
+    <form class="lyr__form" data-lyr-form novalidate>
+      <button type="button" class="lyr__x disable-global-button-styling" data-lyr-close aria-label="Close">×</button>
+      <div data-lyr-step="form">
+        <h3 class="lyr__mh" id="lyr-mh-{{ section.id }}">Write a review</h3>
+        <p class="lyr__mp">How is your dog getting on with {{ rp.title | escape }}?</p>
+        <fieldset class="lyr__rate">
+          <legend>Your rating</legend>
+          <div class="lyr__rate-stars">
+            {%- for n in (1..5) reversed -%}
+              <input type="radio" name="rating" id="lyr-r{{ n }}-{{ section.id }}" value="{{ n }}" required>
+              <label for="lyr-r{{ n }}-{{ section.id }}" title="{{ n }} star{% if n > 1 %}s{% endif %}"><svg aria-hidden="true"><use href="#lyr-star"/></svg><span class="lyr__sr">{{ n }} star{% if n > 1 %}s{% endif %}</span></label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+        <label class="lyr__fl">Review title <span>(optional)</span><input name="title" maxlength="100" autocomplete="off"></label>
+        <label class="lyr__fl">Your review<textarea name="body" rows="4" required maxlength="5000"></textarea></label>
+        <div class="lyr__row">
+          <label class="lyr__fl">Name<input name="name" required autocomplete="name" maxlength="80"></label>
+          <label class="lyr__fl">Email<input name="email" type="email" required autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <p class="lyr__note">Your email is never shown. Reviews are checked before they appear.</p>
+        <p class="lyr__ferr" data-lyr-ferr role="alert" hidden></p>
+        <button type="submit" class="lyr__btn lyr__btn--solid lyr__submit disable-global-button-styling">Submit review</button>
+      </div>
+      <div data-lyr-step="done" hidden>
+        <h3 class="lyr__mh">Thank you</h3>
+        <p class="lyr__mp">Your review has been sent. It will appear here once it has been checked.</p>
+        <button type="button" class="lyr__btn lyr__btn--solid disable-global-button-styling" data-lyr-close>Close</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('#shopify-section-{{ section.id }} [data-lyr]');
+  if (!root || root.dataset.ready) return; root.dataset.ready = '1';
+  var shop = root.dataset.shop, pid = root.dataset.pid, total = +root.dataset.total || 0, label = root.dataset.label || '';
+  var hist = {}; (root.dataset.hist || '').split(',').forEach(function (p) { var a = p.split(':'); if (a[1]) hist[a[0]] = +a[1]; });
+  var grid = root.querySelector('[data-lyr-grid]'), more = root.querySelector('[data-lyr-more]'), showing = root.querySelector('.lyr__showing');
+  var fSel = root.querySelector('[data-lyr-filter]'), sSel = root.querySelector('[data-lyr-sort]'), err = root.querySelector('[data-lyr-err]');
+  var per = window.innerWidth < 720 ? 6 : 10, page = 0, pages = 1, shown = 0, busy = false, cards = [], req = 0;
+  var VKEY = 'lyr_votes', votes = {}; try { votes = JSON.parse(localStorage.getItem(VKEY) || '{}') || {}; } catch (e) {}
+  var star = '<svg aria-hidden="true"><use href="#lyr-star"/></svg>';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function text(html) { return (new DOMParser().parseFromString(html || '', 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function mask(name) {
+    var first = String(name || '').trim().split(/\s+/)[0] || '';
+    first = first.replace(/[^\p{L}\p{N}'-]/gu, '');
+    if (first.length < 2) return 'Anonymous';
+    return first.charAt(0).toUpperCase() + '***' + first.charAt(first.length - 1);
+  }
+  function date(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function cols() { var w = grid.clientWidth; return w >= 1100 ? 5 : w >= 880 ? 4 : w >= 640 ? 3 : w >= 440 ? 2 : 1; }
+
+  function layout() {
+    var n = cols(), colEls = [];
+    grid.innerHTML = '';
+    for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'lyr__col'; grid.appendChild(c); colEls.push(c); }
+    cards.forEach(function (card) {
+      var best = colEls[0];
+      colEls.forEach(function (c) { if (c.offsetHeight < best.offsetHeight) best = c; });
+      best.appendChild(card);
+    });
+    grid.dataset.cols = n;
+  }
+
+  function card(r) {
+    var el = document.createElement('article'); el.className = 'lyr-card';
+    var body = text(r.body_html || r.body), title = (r.title || '').trim(), long = body.length > 260;
+    var stars = ''; for (var i = 1; i <= 5; i++) stars += '<svg class="' + (i <= r.rating ? 'on' : '') + '" aria-hidden="true"><use href="#lyr-star"/></svg>';
+    var imported = (r.transparency_badges || []).indexOf('review_collected_from_another_provider') > -1;
+    var v = votes[r.uuid];
+    el.innerHTML =
+      '<header><p class="lyr-card__name">' + esc(r.is_anonymous_reviewer ? 'Anonymous' : mask(r.reviewer_name)) + '</p>' +
+      '<p class="lyr-card__meta">' + esc(date(r.created_at)) + (imported && label ? ' · ' + esc(label) : '') + '</p></header>' +
+      '<div class="lyr-card__stars" role="img" aria-label="' + r.rating + ' out of 5 stars">' + stars + '</div>' +
+      (title ? '<p class="lyr-card__title">' + esc(title) + '</p>' : '') +
+      (body ? '<p class="lyr-card__body">' + esc(long ? body.slice(0, 230).replace(/\s+\S*$/, '') : body) +
+        (long ? '<span class="lyr-card__rest" hidden>' + esc(body.slice(body.slice(0, 230).replace(/\s+\S*$/, '').length)) + '</span> <button type="button" class="lyr__link disable-global-button-styling" data-lyr-expand aria-expanded="false">[...]</button>' : '') + '</p>' : '') +
+      (r.reply_content ? '<div class="lyr-card__reply"><p class="lyr-card__rname">Reply from ' + esc(r.shop_reply_name || 'Lymphur') + '</p><p>' + esc(text(r.reply_content)) + '</p></div>' : '') +
+      '<footer class="lyr-card__votes"><span>Is this helpful?</span>' +
+        '<button type="button" class="lyr-vote disable-global-button-styling" data-dir="up" aria-pressed="' + (v === 'up') + '" aria-label="Helpful"' + (v ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#lyr-up"/></svg><b>' + (+r.thumb_up || 0) + '</b></button>' +
+        '<button type="button" class="lyr-vote lyr-vote--down disable-global-button-styling" data-dir="down" aria-pressed="' + (v === 'down') + '" aria-label="Not helpful"' + (v ? ' disabled' : '') + '><svg aria-hidden="true"><use href="#lyr-up"/></svg><b>' + (+r.thumb_down || 0) + '</b></button>' +
+      '</footer>';
+    el.dataset.uuid = r.uuid;
+    return el;
+  }
+
+  function load(reset) {
+    if (busy && !reset) return;
+    if (reset) { page = 0; shown = 0; cards = []; }
+    busy = true; var my = ++req; more.hidden = true; err.hidden = true; grid.setAttribute('aria-busy', 'true');
+    var s = sSel.value.split('|'), f = fSel.value;
+    var q = new URLSearchParams({ url: shop, shop_domain: shop, platform: 'shopify', product_id: pid, page: page + 1, per_page: per, sort_by: s[0], sort_dir: s[1] });
+    if (f) q.set('filter_rating', f);
+    fetch('https://api.judge.me/reviews/reviews_for_widget?' + q.toString()).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      if (my !== req) return;
+      page = d.pagination ? d.pagination.current_page : page + 1; pages = d.pagination ? d.pagination.total_pages : page;
+      (d.reviews || []).forEach(function (r) { cards.push(card(r)); });
+      shown = cards.length; layout();
+      var of = f ? (hist[f] || shown) : total;
+      showing.textContent = shown ? 'Showing 1 - ' + shown + ' of ' + of + ' review' + (of === 1 ? '' : 's') : 'No reviews match this filter yet.';
+      more.hidden = page >= pages;
+    }).catch(function () { if (my !== req) return; if (!cards.length) grid.innerHTML = ''; err.hidden = false; showing.textContent = ''; })
+      .finally(function () { if (my === req) { busy = false; grid.setAttribute('aria-busy', 'false'); } });
+  }
+
+  fSel.addEventListener('change', function () { load(true); });
+  sSel.addEventListener('change', function () { load(true); });
+  more.addEventListener('click', function () { load(false); });
+  root.querySelector('[data-lyr-retry]').addEventListener('click', function () { load(!cards.length); });
+  root.querySelectorAll('.lyr__hrow').forEach(function (b) {
+    b.addEventListener('click', function () { fSel.value = fSel.value === b.dataset.rating ? '' : b.dataset.rating; load(true); root.querySelector('.lyr__bar').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+
+  grid.addEventListener('click', function (e) {
+    var x = e.target.closest('[data-lyr-expand]');
+    if (x) { var rest = x.previousElementSibling; rest.hidden = false; x.remove(); layout(); return; }
+    var b = e.target.closest('.lyr-vote'); if (!b || b.disabled) return;
+    var c = b.closest('.lyr-card'), uuid = c.dataset.uuid, dir = b.dataset.dir;
+    if (votes[uuid]) return;
+    votes[uuid] = dir; try { localStorage.setItem(VKEY, JSON.stringify(votes)); } catch (e2) {}
+    var n = b.querySelector('b'); n.textContent = (+n.textContent || 0) + 1; b.setAttribute('aria-pressed', 'true');
+    c.querySelectorAll('.lyr-vote').forEach(function (v) { v.disabled = true; });
+    fetch('https://judge.me/thumbs', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ review_uuid: uuid, thumb_type: dir }) }).catch(function () {});
+  });
+
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (cards.length && +grid.dataset.cols !== cols()) layout(); }, 150); });
+
+  // Write a review
+  var modal = root.querySelector('[data-lyr-modal]'), form = root.querySelector('[data-lyr-form]'), ferr = root.querySelector('[data-lyr-ferr]');
+  var steps = { form: form.querySelector('[data-lyr-step="form"]'), done: form.querySelector('[data-lyr-step="done"]') };
+  function open() { steps.form.hidden = false; steps.done.hidden = true; ferr.hidden = true; if (modal.showModal) modal.showModal(); else modal.setAttribute('open', ''); document.documentElement.classList.add('lyr-lock'); }
+  function close() { if (modal.close) modal.close(); else modal.removeAttribute('open'); }
+  modal.addEventListener('close', function () { document.documentElement.classList.remove('lyr-lock'); });
+  root.querySelector('[data-lyr-write]').addEventListener('click', open);
+  form.querySelectorAll('[data-lyr-close]').forEach(function (b) { b.addEventListener('click', close); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form), msg = '';
+    if (!fd.get('rating')) msg = 'Please choose a star rating.';
+    else if (!String(fd.get('body') || '').trim()) msg = 'Please write a few words about your experience.';
+    else if (!String(fd.get('name') || '').trim()) msg = 'Please add your name.';
+    else if (!form.elements.email.checkValidity() || !fd.get('email')) msg = 'Please enter a valid email address.';
+    if (msg) { ferr.textContent = msg; ferr.hidden = false; return; }
+    var btn = form.querySelector('.lyr__submit'); btn.disabled = true; btn.textContent = 'Sending…'; ferr.hidden = true;
+    var out = new FormData();
+    out.append('shop_domain', shop); out.append('platform', 'shopify'); out.append('id', pid);
+    ['rating', 'title', 'body', 'name', 'email'].forEach(function (k) { var v = String(fd.get(k) || '').trim(); if (v) out.append(k, v); });
+    fetch('https://api.judge.me/api/v1/reviews', { method: 'POST', body: out }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.message || 'Something went wrong. Please try again.'); });
+    }).then(function () { form.reset(); steps.form.hidden = true; steps.done.hidden = false; })
+      .catch(function (x) { ferr.textContent = x.message || 'Something went wrong. Please try again.'; ferr.hidden = false; })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Submit review'; });
+  });
+
+  if (grid) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(true); } }, { rootMargin: '600px 0px' });
+      io.observe(root);
+    } else { load(true); }
+  }
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lymph drops – Reviews",
+  "settings": [
+    { "type": "paragraph", "content": "Shows this product's Judge.me reviews. Manage, import and moderate reviews in the Judge.me app." },
+    { "type": "product", "id": "product", "label": "Product (only used outside product pages)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Customer Reviews" },
+    { "type": "text", "id": "write_label", "label": "Button label", "default": "Write a review" },
+    { "type": "text", "id": "source_label", "label": "Label on imported reviews", "default": "Previous store", "info": "Shown next to the date on reviews Judge.me marks as imported. Leave empty to hide." },
+    { "type": "select", "id": "tone", "label": "Background", "default": "white", "options": [
+      { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" } ] },
+    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 }
+  ],
+  "presets": [{ "name": "Lymph drops – Reviews" }]
+}
+{% endschema %}
