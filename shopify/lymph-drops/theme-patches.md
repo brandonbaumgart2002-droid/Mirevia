@@ -64,3 +64,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Empty photo slots show a dashed "Photo needed" box with what goes there; [PLACEHOLDERS] in text are highlighted yellow until replaced.
 - Uses existing images: lymphur-pl-diagram.jpg (same diagram as the pre-lander), mirevia-vet-emily-hartwell.jpg, lymphur-herbs-v4.jpg.
 - Shopify page "Our Story" (gid://shopify/Page/166038929688), handle `our-story`, suffix `lymph-story`, left UNPUBLISHED until the placeholders and real photos are in. Unpublished pages 404 even in theme preview.
+- Navigation: `lymphur-menu` is now Home → Our story (page link) → Contact. Footer (footer-pet-group, theme commit a08245f4) Help column starts with "Our story" → /pages/our-story. Only the draft theme uses these, and the link 404s until the page is published.

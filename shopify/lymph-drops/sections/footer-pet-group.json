@@ -10,12 +10,14 @@
           "type": "custom_links",
           "settings": {
             "heading": "Help",
-            "link_1_text": "Contact us",
-            "link_1_url": "/pages/contact",
-            "link_2_text": "Track your order",
-            "link_2_url": "/account/login",
-            "link_3_text": "FAQs",
-            "link_3_url": "#faq"
+            "link_1_text": "Our story",
+            "link_1_url": "/pages/our-story",
+            "link_2_text": "Contact us",
+            "link_2_url": "/pages/contact",
+            "link_3_text": "Track your order",
+            "link_3_url": "/account/login",
+            "link_4_text": "FAQs",
+            "link_4_url": "#faq"
           }
         },
         "social": {
