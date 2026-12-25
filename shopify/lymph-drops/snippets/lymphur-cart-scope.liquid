@@ -1,0 +1,17 @@
+{%- comment -%} Outputs "lym" when the cart drawer belongs to Lymphur: on a Lymphur page, or when the cart holds Lymphur (cart section re-renders have no page template). {%- endcomment -%}
+{%- liquid
+  capture lym_s
+    render 'lymphur-scope'
+  endcapture
+  if lym_s != 'lym'
+    for item in cart.items
+      if item.product.handle == 'lymphur'
+        assign lym_s = 'lym'
+        break
+      endif
+    endfor
+  endif
+  if lym_s == 'lym'
+    echo 'lym'
+  endif
+-%}

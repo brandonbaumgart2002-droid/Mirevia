@@ -1,0 +1,105 @@
+/* Lymphur cart drawer, dark green panel modelled on Lymphoria's. Loaded only on Lymphur pages (layout/theme.liquid, lym_scope). */
+html body.lym-site #CartDrawer {
+  --lyk-gold: #c9a13b; --lyk-gold-2: #e3c46f; --lyk-cream: #f7f2e8; --lyk-text: #ffffff; --lyk-muted: #b4c9bf;
+  --lyk-card: rgba(255, 255, 255, .06); --lyk-line: rgba(255, 255, 255, .13);
+  --font-body-family-override: Poppins, sans-serif; --font-heading-family-override: Poppins, sans-serif;
+}
+html body.lym-site #CartDrawer :is(h1, h2, h3, p, a, span, strong, s, dt, dd, div, button, input, label, td, em) { font-family: Poppins, sans-serif !important; letter-spacing: 0 !important; }
+html body.lym-site #CartDrawer .cart-drawer__overlay { background: rgba(6, 20, 15, .55) !important; }
+html body.lym-site #CartDrawer .drawer__inner { background: linear-gradient(180deg, #1d4d3e 0%, #163f33 30%, #10302700 100%), #102f26 !important; color: var(--lyk-text) !important; border: 0 !important; }
+html body.lym-site #CartDrawer .drawer__inner :is(p, span, dt, dd, td, div) { color: inherit; }
+
+/* header */
+html body.lym-site #CartDrawer .drawer__header { background: transparent !important; border-bottom: 1px solid var(--lyk-line) !important; }
+html body.lym-site #CartDrawer .drawer__heading { display: flex; align-items: center; gap: 10px; font-size: 26px !important; font-weight: 500 !important; color: #fff !important; text-transform: none !important; }
+html body.lym-site #CartDrawer .gb-cart-total-item { display: inline-grid !important; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--lyk-gold) !important; color: #12372c !important; font-size: 12.5px !important; font-weight: 600 !important; line-height: 1 !important; }
+html body.lym-site #CartDrawer .drawer__close { width: 44px !important; height: 44px !important; display: grid !important; place-items: center; border: 1px solid rgba(255, 255, 255, .3) !important; border-radius: 50% !important; background: transparent !important; color: #fff !important; }
+html body.lym-site #CartDrawer .drawer__close:hover { background: rgba(255, 255, 255, .1) !important; }
+html body.lym-site #CartDrawer .drawer__close :is(svg, .svg-wrapper) { width: 16px !important; height: 16px !important; color: #fff !important; fill: currentColor; }
+html body.lym-site #CartDrawer .drawer__close svg path { fill: #fff !important; stroke: #fff !important; }
+
+/* banner */
+html body.lym-site #CartDrawer .pp-cart-tile { display: block; margin: 16px 16px 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; color: #fff !important; font-size: 15px !important; font-weight: 500 !important; text-align: center; text-decoration: none; }
+html body.lym-site #CartDrawer .pp-cart-tile::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; border-radius: 50%; background: var(--lyk-gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.6 2.6L12 5.5' fill='none' stroke='%2312372c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* line items */
+html body.lym-site #CartDrawer .pp-cart-label { margin: 18px 16px 8px !important; }
+html body.lym-site #CartDrawer .pp-cart-label span { font-size: 12px !important; font-weight: 600 !important; letter-spacing: .12em !important; text-transform: uppercase; color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .pp-cart-label::after { background: var(--lyk-line) !important; }
+html body.lym-site #CartDrawer .cart-item { background: var(--lyk-card) !important; border: 1px solid var(--lyk-line) !important; border-radius: 16px !important; box-shadow: none !important; }
+html body.lym-site #CartDrawer .cart-item__media { background: var(--lyk-cream) !important; border-radius: 12px !important; }
+html body.lym-site #CartDrawer .cart-item__media :is(img, a) { border-radius: 12px !important; border: 0 !important; }
+html body.lym-site #CartDrawer .cart-item__name { font-size: 16.5px !important; font-weight: 500 !important; color: #fff !important; text-decoration: none !important; }
+html body.lym-site #CartDrawer .cart-item__details :is(dt, dd) { font-size: 14px !important; color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .cart-item__old-price { color: rgba(255, 255, 255, .45) !important; font-size: 14px !important; }
+html body.lym-site #CartDrawer .cart-item__final-price { color: #fff !important; font-size: 17px !important; font-weight: 600 !important; }
+html body.lym-site #CartDrawer .gb-price-drawer-saving { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(201, 161, 59, .18) !important; color: var(--lyk-gold-2) !important; font-size: 12.5px !important; font-weight: 600 !important; }
+html body.lym-site #CartDrawer quantity-input.quantity { border: 1px solid rgba(255, 255, 255, .28) !important; border-radius: 999px !important; background: transparent !important; box-shadow: none !important; }
+html body.lym-site #CartDrawer quantity-input.quantity::before, html body.lym-site #CartDrawer quantity-input.quantity::after { box-shadow: none !important; border: 0 !important; }
+html body.lym-site #CartDrawer :is(.quantity__button, .quantity__input) { color: #fff !important; background: transparent !important; }
+html body.lym-site #CartDrawer .quantity__button svg path { fill: #fff !important; }
+html body.lym-site #CartDrawer .quantity__button:hover { background: rgba(255, 255, 255, .08) !important; }
+html body.lym-site #CartDrawer .cart-remove-button { width: 38px !important; height: 38px !important; min-width: 0 !important; display: grid !important; place-items: center; border: 1px solid rgba(255, 255, 255, .28) !important; border-radius: 50% !important; color: #fff !important; background: transparent !important; }
+html body.lym-site #CartDrawer .cart-remove-button:hover { background: rgba(255, 255, 255, .1) !important; }
+html body.lym-site #CartDrawer .cart-remove-button svg { width: 16px !important; height: 16px !important; }
+html body.lym-site #CartDrawer .cart-remove-button svg :is(path, rect) { fill: #fff !important; }
+
+/* footer */
+html body.lym-site #CartDrawer .drawer__footer { background: rgba(255, 255, 255, .05) !important; border-top: 1px solid var(--lyk-line) !important; border-radius: 24px 24px 0 0; }
+html body.lym-site #CartDrawer .gb-shipping-protection { margin: 0 0 14px !important; padding: 14px !important; border: 1px solid var(--lyk-line) !important; border-radius: 14px !important; background: var(--lyk-card) !important; color: #fff !important; }
+html body.lym-site #CartDrawer .gb-shipping-protection h2 { font-size: 15.5px !important; font-weight: 500 !important; color: #fff !important; }
+html body.lym-site #CartDrawer .gb-shipping-protection h2 span { color: var(--lyk-gold-2) !important; font-weight: 500 !important; }
+html body.lym-site #CartDrawer .gb-shipping-protection p { font-size: 13px !important; line-height: 1.5 !important; color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .gb-shipping-protection-icon img { border-radius: 10px; }
+html body.lym-site #CartDrawer .gb-shipping-protection .slider { background: rgba(255, 255, 255, .22) !important; }
+html body.lym-site #CartDrawer .gb-shipping-protection input:checked + .slider, html body.lym-site #CartDrawer .gb-shipping-protection .switch.checked .slider { background: var(--lyk-gold) !important; }
+html body.lym-site #CartDrawer .pp-cart-summary-h { font-size: 13px !important; font-weight: 600 !important; letter-spacing: .12em !important; text-transform: uppercase; color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .totals :is(span, div) { color: #fff !important; }
+html body.lym-site #CartDrawer :is(.discount_discount-value, .discount_discount-value span) { color: var(--lyk-gold-2) !important; font-weight: 600 !important; }
+html body.lym-site #CartDrawer .discount_discount-value::before { background-color: var(--lyk-gold-2) !important; }
+html body.lym-site #CartDrawer .total_count { font-size: 20px !important; font-weight: 500 !important; color: #fff !important; }
+html body.lym-site #CartDrawer .totals .cart-item__old-price { color: rgba(255, 255, 255, .45) !important; }
+html body.lym-site #CartDrawer .totals__total-value { font-size: 26px !important; font-weight: 600 !important; color: #fff !important; }
+html body.lym-site #CartDrawer .cart__checkout-button { height: 58px !important; border: 0 !important; border-radius: 999px !important; background: var(--lyk-gold) !important; color: #12372c !important; box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .7) !important; font-size: 15.5px !important; font-weight: 600 !important; letter-spacing: .06em !important; text-transform: uppercase !important; transition: background .2s ease, transform .15s ease; }
+html body.lym-site #CartDrawer .cart__checkout-button:hover { background: var(--lyk-gold-2) !important; }
+html body.lym-site #CartDrawer .cart__checkout-button:active { transform: scale(.985); }
+html body.lym-site #CartDrawer .cart__checkout-button :is(span, svg, path) { color: #12372c !important; fill: #12372c !important; font-weight: 600 !important; letter-spacing: .06em !important; }
+html body.lym-site #CartDrawer .cart__checkout-button::after { box-shadow: none !important; }
+html body.lym-site #CartDrawer .cart__checkout-button:focus-visible { outline: 3px solid var(--lyk-gold) !important; outline-offset: 2px; }
+html body.lym-site #CartDrawer .trustpilot-rating-container { border: 1px solid var(--lyk-line) !important; border-radius: 999px !important; background: transparent !important; }
+html body.lym-site #CartDrawer .trustpilot-rating-container :is(.rating-excellent, .rating-score) { color: #fff !important; font-weight: 500 !important; }
+html body.lym-site #CartDrawer .trustpilot-star-five g g { fill: var(--lyk-gold) !important; }
+html body.lym-site #CartDrawer .trustpilot-star-five > g > path { fill: #12372c !important; }
+html body.lym-site #CartDrawer h2.gb-30day-back { color: var(--lyk-cream) !important; font-size: 14px !important; font-weight: 500 !important; }
+html body.lym-site #CartDrawer .payment-icon :is(svg, img) { border-radius: 4px; }
+
+/* upgrade card (snippets/lymphur-cart-upgrade.liquid) */
+html body.lym-site #CartDrawer .lyu { margin: 26px 16px 8px; }
+html body.lym-site #CartDrawer .lyu__h { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; font-size: 19px !important; font-weight: 500 !important; color: #fff !important; white-space: nowrap; }
+html body.lym-site #CartDrawer .lyu__h::before, html body.lym-site #CartDrawer .lyu__h::after { content: ""; flex: 1; height: 1px; background: var(--lyk-line); }
+html body.lym-site #CartDrawer .lyu__h em { font-family: "Libre Baskerville", Georgia, serif !important; font-style: italic; color: var(--lyk-gold-2) !important; }
+html body.lym-site #CartDrawer .lyu__card { position: relative; padding: 18px 16px 16px; border: 1px solid var(--lyk-line); border-radius: 16px; background: var(--lyk-card); }
+html body.lym-site #CartDrawer .lyu__badge { position: absolute; top: -12px; right: 16px; padding: 4px 12px; border-radius: 999px; background: var(--lyk-gold); color: #12372c !important; font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; }
+html body.lym-site #CartDrawer .lyu__row { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; }
+html body.lym-site #CartDrawer .lyu__img { width: 76px; height: 76px; object-fit: contain; border-radius: 12px; background: var(--lyk-cream); }
+html body.lym-site #CartDrawer .lyu__t { margin: 0; font-size: 16.5px !important; font-weight: 500 !important; color: #fff !important; }
+html body.lym-site #CartDrawer .lyu__s { margin: 3px 0 0; font-size: 13.5px !important; line-height: 1.45; color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .lyu__gift { color: var(--lyk-gold-2) !important; }
+html body.lym-site #CartDrawer .lyu__p { text-align: right; }
+html body.lym-site #CartDrawer .lyu__p s { display: block; font-size: 13px !important; color: rgba(255, 255, 255, .45) !important; }
+html body.lym-site #CartDrawer .lyu__p strong { font-size: 17px !important; font-weight: 600 !important; color: #fff !important; }
+html body.lym-site #CartDrawer .lyu__btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 50px; margin: 16px 0 0; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .55) !important; border-radius: 999px !important; background: transparent !important; color: #fff !important; font-size: 14.5px !important; font-weight: 600 !important; letter-spacing: .08em !important; text-transform: uppercase; cursor: pointer; box-shadow: none !important; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+html body.lym-site #CartDrawer .lyu__btn:hover { background: var(--lyk-cream) !important; color: #12372c !important; border-color: var(--lyk-cream) !important; }
+html body.lym-site #CartDrawer .lyu__btn:focus-visible { outline: 3px solid var(--lyk-gold); outline-offset: 2px; }
+html body.lym-site #CartDrawer .lyu__btn[aria-busy="true"] { opacity: .6; cursor: progress; }
+html body.lym-site #CartDrawer .lyu__btn span { opacity: .6; }
+
+/* empty cart */
+html body.lym-site #CartDrawer :is(.cart__empty-text, .drawer__inner-empty h2) { color: #fff !important; font-weight: 500 !important; }
+html body.lym-site #CartDrawer .drawer__inner-empty :is(p, a:not(.button)) { color: var(--lyk-muted) !important; }
+html body.lym-site #CartDrawer .drawer__inner-empty .button { border-radius: 999px !important; background: var(--lyk-cream) !important; color: #12372c !important; border: 0 !important; }
+html body.lym-site #CartDrawer .drawer__close { min-width: 44px !important; max-width: 44px !important; padding: 0 !important; flex: 0 0 44px; }
+html body.lym-site #CartDrawer .drawer__inner-empty .button, html body.lym-site #CartDrawer .drawer__inner-empty .button * { color: #12372c !important; box-shadow: none !important; font-family: Poppins, sans-serif !important; }
+html body.lym-site #CartDrawer.cart-drawer .drawer__inner-empty :is(h2, h3, .cart__login-title) { font-family: Poppins, sans-serif !important; font-weight: 500 !important; }
+html body.lym-site #CartDrawer.cart-drawer .drawer__inner-empty .cart__login-title { color: #fff !important; }
+html body.lym-site #CartDrawer .drawer__header > .drawer__close { top: 50% !important; right: 16px !important; transform: translateY(-50%) !important; }

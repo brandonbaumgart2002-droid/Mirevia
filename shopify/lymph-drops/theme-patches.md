@@ -99,3 +99,25 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Deep-green hero with botanical art, gold eyebrow, serif-italic accent, three reassurance chips (guarantee, free shipping, a real person replies); white form card overlapping the hero (Shopify contact form, same field names as before); cream "Before you write" panel with arrow links; "Quick answers" accordion rows on cream, FAQ JSON-LD kept.
 - The theme paints every `<section>` cream, overridden on `.lyc__main`.
 - Product page `default_tier` was 3 on the theme; now 2 (2 Bottles loads selected).
+
+## Cart drawer (Lymphur, dark green, modelled on Lymphoria)
+- `assets/lymphur-cart.css` and `assets/lymphur-cart.js` load only on Lymphur pages: `layout/theme.liquid`, inside the `lym_scope == 'lym'` stylesheet line.
+- CSS is scoped to `body.lym-site #CartDrawer`, so ParaPatrol pages are unchanged.
+- `snippets/lymphur-cart-scope.liquid` returns "lym" on Lymphur pages or when the cart holds Lymphur, because cart section re-renders have no page template.
+- `sections/cart-drawer.liquid`:
+  - The `pp_text_banner` block shows "Free shipping worldwide on every order" on Lymphur.
+  - `{%- render 'lymphur-cart-upgrade' -%}` goes just before `#CartDrawer-LiveRegionText`.
+- `snippets/lymphur-cart-upgrade.liquid` is the "Upgrade your supply" card: 1 → 2 bottles ("Most popular"), 2 → 3 bottles ("Best value").
+  - The button swaps the line through `/cart/update.js` and re-renders the drawer (delegated click in `lymphur-cart.js`).
+  - Variant `position` is blank in the cart context, so the next bundle is found by variant order.
+- `snippets/cart-money_back_guarantee.liquid` shows "90-Day Money Back Guarantee" on Lymphur and drops the inline navy colour there.
+
+## Everything goes to the Lymphur product page
+- `snippets/lymphur-redirect.liquid` is rendered first thing in `<head>` (`layout/theme.liquid`).
+  - Any page outside Lymphur scope is sent to `/products/lymphur`, keeping the query string, with `noindex`.
+  - That covers the home page (where the checkout logo links), 404s, collections, search, blogs, old Mirevia/ParaPatrol pages and products.
+  - Kept: cart, customer accounts, password page, gift cards, the theme editor.
+- `sections/header.liquid`: `logo_href` is always `/products/lymphur`.
+- Continue shopping goes to `/products/lymphur`: `snippets/cart-empty.liquid`, `sections/main-cart-items.liquid` line 243.
+- Breadcrumb home links go to `/products/lymphur`: `sections/breadcrumb.liquid`, `content-sidebar.liquid`, `content-sidebar-v2.liquid`.
+- Old URL redirects (31 to the archived FetchCam product, 1 to archived ReadySip) still 404 at their target. The theme then forwards those visitors to Lymphur.

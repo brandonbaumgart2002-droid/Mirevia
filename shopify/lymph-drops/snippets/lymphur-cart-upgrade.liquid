@@ -1,0 +1,65 @@
+{%- comment -%}
+  Lymphur cart upgrade card: offers the next bundle size (1 → 2 bottles, 2 → 3 bottles) for the Lymphur line in the cart.
+  The button (handled in assets/lymphur-cart.js) swaps the line for the bigger bundle at the same quantity and re-renders the drawer.
+{%- endcomment -%}
+{%- liquid
+  assign up_line = nil
+  for item in cart.items
+    if item.product.handle == 'lymphur'
+      assign up_line = item
+      break
+    endif
+  endfor
+  if up_line
+    assign up_product = up_line.product
+    assign up_next = nil
+    assign up_take = false
+    assign up_idx = 0
+    for v in up_product.variants
+      if up_take
+        if v.available
+          assign up_next = v
+          assign up_idx = forloop.index
+        endif
+        break
+      endif
+      if v.id == up_line.variant.id
+        assign up_take = true
+      endif
+    endfor
+  endif
+-%}
+{%- if up_line and up_next -%}
+  {%- liquid
+    assign up_diff = up_next.price | minus: up_line.variant.price | times: up_line.quantity
+    assign up_bottles = up_next.title | split: ' ' | first | plus: 0
+    assign up_days = up_bottles | times: 30
+    if up_idx == 2
+      assign up_badge = 'Most popular'
+    else
+      assign up_badge = 'Best value'
+    endif
+    assign up_img = up_next.featured_image | default: up_product.featured_image
+  -%}
+  <style>body:not(.lym-site) #CartDrawer .lyu{display:none}</style>
+  <div class="lyu" data-lyu>
+    <p class="lyu__h">Upgrade your <em>supply</em></p>
+    <div class="lyu__card">
+      <span class="lyu__badge">{{ up_badge }}</span>
+      <div class="lyu__row">
+        {%- if up_img -%}<img class="lyu__img" src="{{ up_img | image_url: width: 160 }}" alt="" width="76" height="76" loading="lazy">{%- endif -%}
+        <div>
+          <p class="lyu__t">{{ up_next.title }}</p>
+          <p class="lyu__s">{{ up_days }}-day supply{% if up_bottles > 1 %} · free gifts included{% endif %}</p>
+        </div>
+        <div class="lyu__p">
+          {%- if up_next.compare_at_price > up_next.price -%}<s>{{ up_next.compare_at_price | times: up_line.quantity | money }}</s>{%- endif -%}
+          <strong>{{ up_next.price | times: up_line.quantity | money }}</strong>
+        </div>
+      </div>
+      <button type="button" class="lyu__btn disable-global-button-styling" data-from="{{ up_line.variant.id }}" data-to="{{ up_next.id }}" data-qty="{{ up_line.quantity }}">
+        Upgrade <span>·</span> +{{ up_diff | money }}
+      </button>
+    </div>
+  </div>
+{%- endif -%}
