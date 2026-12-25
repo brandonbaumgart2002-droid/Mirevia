@@ -137,3 +137,8 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - `sections/lp-adv.liquid`: new setting "Button and accent colours" (`palette`: classic | lymphur). `lymphur` adds `adv--lymphur` to the article.
 - `assets/lp-adv.css`: `.adv--lymphur` overrides at the end: green #163f33 buttons with cream text and 10px corners (same as the product page), gold #c9a13b dots, quote bar, seal ring and FREE tags, leaf #2f6b55 eyebrows, mint #e4eee6 urgency and P.S. boxes. Problem callouts and crosses stay warm red.
 - `templates/page.lymph-prelander-v2.json`: `palette: "lymphur"`. v1 (`page.lymph-prelander.json`) has no setting, so it stays on the classic orange.
+
+## Product page sticky bar: Buy Now scrolls to the bundle box (theme only)
+- `sections/lp-product.liquid` (theme copy): the sticky bar's button is now `<a href="#buy" data-lp-jump>` instead of a submit button for the cart form, so it no longer adds to cart.
+- A small inline script right after the sticky bar scrolls smoothly to `.lp-tiers-wrap` ("Choose your supply"), leaving room for the header. It calls `stopPropagation()` because the theme's global `a[href^="#"]` handler (assets/global.js) would otherwise scroll to the top of `#buy` instead.
+- Label stays the section setting `sticky_label` ("Buy Now"). Tested on mobile and desktop: lands with the bundles in view, cart stays empty.
