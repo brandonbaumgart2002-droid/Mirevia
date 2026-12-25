@@ -93,3 +93,9 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - `sections/lp-faq.liquid` gains a `style` setting: "classic" (old list, the default) or "panel" (new). New `assets/lp-faq-panel.css` and `art` image setting.
 - Panel, modelled on Lymphoria's FAQ: deep-green gradient, faint botanical line art (`lymphur-footer-botanical.png`, same as footer), centred white heading with the serif italic accent, questions split into two columns (first half left), translucent rows with a cream circular chevron that turns gold and rotates when open, answers open one at a time (`<details name>`), smooth height animation where supported, small print centred underneath. One column below 900px.
 - Product template FAQ set to style panel, padding 80/80. FAQ JSON-LD unchanged. Copy unchanged.
+
+## Contact page rebuild (theme commits f02fca4d, e97baf77) + 2-bottle default (d39a4c5f)
+- New `sections/lymphur-contact.liquid` + `assets/lymphur-contact.css`; `templates/page.contact.json` now holds just this section (content carried over from the old mirevia-page-header / mirevia-contact / mirevia-faq sections, which stay in the theme unused here).
+- Deep-green hero with botanical art, gold eyebrow, serif-italic accent, three reassurance chips (guarantee, free shipping, a real person replies); white form card overlapping the hero (Shopify contact form, same field names as before); cream "Before you write" panel with arrow links; "Quick answers" accordion rows on cream, FAQ JSON-LD kept.
+- The theme paints every `<section>` cream, overridden on `.lyc__main`.
+- Product page `default_tier` was 3 on the theme; now 2 (2 Bottles loads selected).

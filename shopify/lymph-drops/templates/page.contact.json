@@ -1,25 +1,9 @@
 {
   "sections": {
-    "header": {
-      "type": "mirevia-page-header",
-      "settings": {
-        "eyebrow": "Contact",
-        "heading": "We're here to help",
-        "text": "Questions about your order, or not sure which bundle suits your dog? Send us a note and a real person will write back.",
-        "surface": "parchment"
-      }
-    },
-    "form": {
-      "type": "mirevia-contact",
-      "settings": {
-        "button_label": "Send message",
-        "success_text": "Thank you. We've got your message and will be in touch soon.",
-        "small_print": "We only use your details to reply to you.",
-        "aside_heading": "Before you write",
-        "surface": "canvas"
-      },
+    "contact": {
+      "type": "lymphur-contact",
       "blocks": {
-        "returns": {
+        "l_returns": {
           "type": "link",
           "settings": {
             "title": "Returns and refunds",
@@ -27,7 +11,7 @@
             "link": "/policies/refund-policy"
           }
         },
-        "order": {
+        "l_order": {
           "type": "link",
           "settings": {
             "title": "Your order",
@@ -35,7 +19,7 @@
             "link": "/account/login"
           }
         },
-        "faq": {
+        "l_faq": {
           "type": "link",
           "settings": {
             "title": "Common questions",
@@ -43,47 +27,36 @@
             "link": "#faq"
           }
         },
-        "shop": {
+        "l_shop": {
           "type": "link",
           "settings": {
             "title": "Choosing your bundle",
             "text": "1, 2 or 3 bottles of Lymphur™ drops.",
             "link": "shopify://products/lymphur"
           }
-        }
-      },
-      "block_order": [
-        "returns",
-        "order",
-        "faq",
-        "shop"
-      ]
-    },
-    "faq": {
-      "type": "mirevia-faq",
-      "blocks": {
-        "what": {
+        },
+        "q_what": {
           "type": "question",
           "settings": {
             "question": "What is Lymphur™?",
             "answer": "<p>A liquid herbal supplement for adult and senior dogs. You add it to their food once a day to support healthy lymph flow, comfortable movement and everyday energy. It's made for dogs whose vet has said a lump is probably fatty and to keep an eye on it.</p>"
           }
         },
-        "dose": {
+        "q_dose": {
           "type": "question",
           "settings": {
             "question": "How much do I give?",
             "answer": "<p>It depends on your dog's weight. See the dosage table on the <a href=\"/products/lymphur\">product page</a>, and always follow the directions on the label.</p>"
           }
         },
-        "ship": {
+        "q_ship": {
           "type": "question",
           "settings": {
             "question": "How long does shipping take?",
             "answer": "<p>Orders are packed within 1-3 business days, then arrive in 6-12 business days. We email you tracking as soon as it ships. Global free shipping on every order.</p>"
           }
         },
-        "returns": {
+        "q_returns": {
           "type": "question",
           "settings": {
             "question": "What if it's not right for us?",
@@ -92,22 +65,31 @@
         }
       },
       "block_order": [
-        "what",
-        "dose",
-        "ship",
-        "returns"
+        "l_returns",
+        "l_order",
+        "l_faq",
+        "l_shop",
+        "q_what",
+        "q_dose",
+        "q_ship",
+        "q_returns"
       ],
       "settings": {
-        "heading": "Quick answers",
-        "contact_text": "",
-        "contact_link": "/pages/contact",
-        "surface": "parchment"
+        "eyebrow": "Contact",
+        "heading": "We're here to [help]",
+        "text": "Questions about your order, or not sure which bundle suits your dog? Send us a note and a real person will write back.",
+        "chips": "90-day money-back guarantee\nFree shipping worldwide\nA real person writes back",
+        "art": "shopify://shop_images/lymphur-footer-botanical.png",
+        "form_heading": "Send us a message",
+        "button_label": "Send message",
+        "success_text": "Thank you. We've got your message and will be in touch soon.",
+        "small_print": "We only use your details to reply to you.",
+        "aside_heading": "Before you write",
+        "faq_heading": "Quick [answers]"
       }
     }
   },
   "order": [
-    "header",
-    "form",
-    "faq"
+    "contact"
   ]
 }
