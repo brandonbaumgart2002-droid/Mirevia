@@ -88,3 +88,8 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Helpful votes POST to `judge.me/thumbs` (same as Judge.me's widget), one per review per browser (localStorage `lyr_votes`).
 - Write a review: own modal posting to `api.judge.me/api/v1/reviews` (rating, title, body, name, email); Judge.me moderation applies. Not test-submitted, to avoid adding a junk review; client-side validation checked.
 - Star rating line under the product title (block `rating_3`) disabled at the user's request.
+
+## FAQ green panel (theme commit 026059ba)
+- `sections/lp-faq.liquid` gains a `style` setting: "classic" (old list, the default) or "panel" (new). New `assets/lp-faq-panel.css` and `art` image setting.
+- Panel, modelled on Lymphoria's FAQ: deep-green gradient, faint botanical line art (`lymphur-footer-botanical.png`, same as footer), centred white heading with the serif italic accent, questions split into two columns (first half left), translucent rows with a cream circular chevron that turns gold and rotates when open, answers open one at a time (`<details name>`), smooth height animation where supported, small print centred underneath. One column below 900px.
+- Product template FAQ set to style panel, padding 80/80. FAQ JSON-LD unchanged. Copy unchanged.

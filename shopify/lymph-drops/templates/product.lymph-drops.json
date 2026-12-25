@@ -609,8 +609,10 @@
         "heading": "Questions, [answered]",
         "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
         "tone": "sage",
-        "pad_top": 64,
-        "pad_bottom": 64
+        "pad_top": 80,
+        "pad_bottom": 80,
+        "style": "panel",
+        "art": "shopify://shop_images/lymphur-footer-botanical.png"
       },
       "blocks": {
         "question_1": {

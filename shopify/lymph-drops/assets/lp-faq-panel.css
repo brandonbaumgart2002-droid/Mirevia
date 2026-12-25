@@ -1,0 +1,53 @@
+/* FAQ "green panel, two columns" style (sections/lp-faq.liquid, style: panel) */
+.lpf {
+  --lpf-cream: #f7f2e8; --lpf-text: #d9e6df; --lpf-gold: #c9a13b;
+  --font-body-family-override: Poppins, sans-serif;
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, #12372c 0%, #174536 45%, #1f5541 100%) !important;
+  color: var(--lpf-text);
+  interpolate-size: allow-keywords;
+}
+.lpf.lpf :is(p, a, li, span, strong, em, h2, summary, div) { font-family: Poppins, sans-serif !important; }
+.lpf .lpf__art { display: block !important; position: absolute; inset: 0; z-index: -1; background-repeat: no-repeat; background-position: center; background-size: cover; opacity: 0.08; pointer-events: none; }
+.lpf__wrap { width: min(1160px, 100% - 40px); }
+
+.lpf.lpf .lpf__h { margin: 0 0 44px; font-size: clamp(30px, 3.6vw, 46px) !important; font-weight: 600 !important; line-height: 1.1; letter-spacing: -0.02em; color: #fff !important; text-align: center; text-transform: none; }
+.lpf.lpf .lpf__h em { font-family: "Libre Baskerville", Georgia, serif !important; font-style: italic; font-weight: 400; color: var(--lpf-cream); }
+
+.lpf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 44px; align-items: start; }
+.lpf__col { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+.lpf__item { margin: 0; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: rgba(255, 255, 255, 0.09); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset; transition: background .2s ease, border-color .2s ease; }
+.lpf__item:hover { background: rgba(255, 255, 255, 0.13); }
+.lpf__item[open] { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.18); }
+.lpf__item summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 62px; padding: 14px 20px 14px 22px; cursor: pointer; border-radius: 10px; }
+.lpf__item summary::-webkit-details-marker { display: none; }
+.lpf__item summary::before, .lpf__item summary::after { content: none !important; display: none !important; }
+.lpf__item summary:focus-visible { outline: 2px solid var(--lpf-gold); outline-offset: 2px; }
+.lpf.lpf .lpf__q { font-size: 17px; font-weight: 500 !important; line-height: 1.4; color: #fff; }
+.lpf__ic { flex: 0 0 24px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--lpf-cream); color: #174536; transition: transform .25s ease, background .2s ease; }
+.lpf__ic svg { width: 13px; height: 13px; }
+.lpf__item[open] .lpf__ic { transform: rotate(90deg); background: var(--lpf-gold); color: #12372c; }
+
+.lpf__item::details-content { block-size: 0; overflow: hidden; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+.lpf__item[open]::details-content { block-size: auto; }
+.lpf__a { padding: 0 22px 20px; }
+.lpf.lpf .lpf__a :is(p, li) { margin: 0 0 10px; font-size: 15.5px; line-height: 1.65; color: var(--lpf-text) !important; }
+.lpf__a > :last-child { margin-bottom: 0 !important; }
+.lpf.lpf .lpf__a strong { color: #fff; font-weight: 600; }
+.lpf.lpf .lpf__a a { color: var(--lpf-cream) !important; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--lpf-gold); }
+.lpf__a ul, .lpf__a ol { margin: 0 0 10px; padding-left: 20px; }
+
+.lpf__small { max-width: 760px; margin: 36px auto 0; text-align: center; }
+.lpf.lpf .lpf__small :is(p, a) { margin: 0; font-size: 12.5px; line-height: 1.6; color: rgba(217, 230, 223, 0.72) !important; }
+
+@media (max-width: 899px) {
+  .lpf__grid { grid-template-columns: 1fr; gap: 12px; }
+  .lpf__col { gap: 12px; }
+  .lpf.lpf .lpf__h { margin-bottom: 30px; }
+  .lpf__item summary { min-height: 58px; padding: 14px 16px 14px 18px; gap: 14px; }
+  .lpf.lpf .lpf__q { font-size: 16px; }
+  .lpf__a { padding: 0 18px 18px; }
+  .lpf .lpf__art { background-size: 180% auto; background-position: center top; }
+}
+@media (prefers-reduced-motion: reduce) { .lpf * { transition: none !important; } }
