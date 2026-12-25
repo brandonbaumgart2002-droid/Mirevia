@@ -1,0 +1,128 @@
+{%- comment -%}
+  Lymphur footer (used by sections/footer-pet-group.json on Lymphur pages).
+  Rounded deep-green panel with faint botanical line art: logo + newsletter, link columns + vet disclaimer, copyright + payment icons.
+  Policies column lists only the store policies that exist, so no link leads to a 404.
+{%- endcomment -%}
+<style>
+  {{ section.settings.serif_font | font_face: font_display: 'swap' }}
+  #lyf-{{ section.id }} { --lyf-serif: {{ section.settings.serif_font.family }}, {{ section.settings.serif_font.fallback_families }}; }
+</style>
+{{ 'lymphur-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="lyf" id="lyf-{{ section.id }}">
+  {%- if section.settings.botanical != blank -%}
+    <div class="lyf__art" aria-hidden="true" style="background-image: url('{{ section.settings.botanical | image_url: width: 1400 }}');"></div>
+  {%- endif -%}
+  <div class="lyf__in">
+
+    <div class="lyf__top">
+      <div class="lyf__brand">
+        <a href="{{ section.settings.logo_link | default: '/products/lymphur' }}" class="lyf__logo-link">
+          {%- if section.settings.logo != blank -%}
+            {{ section.settings.logo | image_url: width: 400 | image_tag: class: 'lyf__logo', alt: 'Lymphur', loading: 'lazy' }}
+          {%- else -%}
+            <img src="{{ 'lymphur-logo-light.svg' | asset_url }}" alt="Lymphur" class="lyf__logo" width="170" height="44" loading="lazy">
+          {%- endif -%}
+        </a>
+        {%- if section.settings.tagline != blank -%}<p class="lyf__tagline">{{ section.settings.tagline | escape }}</p>{%- endif -%}
+      </div>
+
+      {%- if section.settings.show_newsletter -%}
+        <div class="lyf__news">
+          {%- if section.settings.news_heading != blank -%}<h2 class="lyf__news-h">{{ section.settings.news_heading | escape }}</h2>{%- endif -%}
+          {%- if section.settings.news_text != blank -%}<p class="lyf__news-p">{{ section.settings.news_text | escape }}</p>{%- endif -%}
+          {%- form 'customer', id: 'LyfNews', class: 'lyf__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,lymphur">
+            {%- if form.posted_successfully? -%}
+              <p class="lyf__msg" role="status">Thanks, you’re on the list.</p>
+            {%- else -%}
+              <div class="lyf__field">
+                <label class="lyf__sr" for="LyfNews-email">Email address</label>
+                <input id="LyfNews-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="Your email" {% if form.errors %}aria-invalid="true" aria-describedby="LyfNews-err"{% endif %}>
+                <button type="submit" class="disable-global-button-styling">{{ section.settings.news_button | default: 'Subscribe' | escape }}</button>
+              </div>
+              {%- if form.errors -%}<p class="lyf__msg lyf__msg--err" id="LyfNews-err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="lyf__mid">
+      <nav class="lyf__cols" aria-label="Footer">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'links' -%}
+            <div class="lyf__col" {{ block.shopify_attributes }}>
+              <h3 class="lyf__col-h">{{ block.settings.heading | escape }}</h3>
+              <ul role="list">
+                {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign clean = line | strip -%}
+                  {%- if clean != blank -%}
+                    {%- assign parts = clean | split: '|' -%}
+                    <li><a href="{{ parts[1] | strip | default: '#' }}">{{ parts[0] | strip | escape }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- elsif block.type == 'policies' -%}
+            {%- if shop.policies.size > 0 -%}
+              <div class="lyf__col" {{ block.shopify_attributes }}>
+                <h3 class="lyf__col-h">{{ block.settings.heading | escape }}</h3>
+                <ul role="list">
+                  {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>{%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      <div class="lyf__legal">
+        {%- if section.settings.disclaimer != blank -%}<p class="lyf__box">{{ section.settings.disclaimer | escape }}</p>{%- endif -%}
+        {%- if section.settings.disclaimer_2 != blank -%}<p class="lyf__small">{{ section.settings.disclaimer_2 | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+
+    <div class="lyf__bottom">
+      <p class="lyf__copy">© {{ 'now' | date: '%Y' }} Lymphur. All rights reserved.</p>
+      {%- if section.settings.show_payment and shop.enabled_payment_types.size > 0 -%}
+        <ul class="lyf__pay" role="list" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'lyf__pay-icon' }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Lymphur footer",
+  "tag": "div",
+  "class": "lyf-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo (light)", "info": "Leave empty for the built-in Lymphur logo." },
+    { "type": "url", "id": "logo_link", "label": "Logo link" },
+    { "type": "text", "id": "tagline", "label": "Line under the logo", "default": "Gentle daily herbal support for adult and senior dogs." },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "Tips for your senior dog" },
+    { "type": "textarea", "id": "news_text", "label": "Newsletter text" },
+    { "type": "text", "id": "news_button", "label": "Button label", "default": "Subscribe" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer (boxed)" },
+    { "type": "textarea", "id": "disclaimer_2", "label": "Second disclaimer line" },
+    { "type": "checkbox", "id": "show_payment", "label": "Show payment icons", "default": true },
+    { "type": "image_picker", "id": "botanical", "label": "Background line art", "info": "White line art on a transparent background works best." },
+    { "type": "font_picker", "id": "serif_font", "label": "Heading serif", "default": "libre_baskerville_n4" }
+  ],
+  "blocks": [
+    { "type": "links", "name": "Link column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Help" },
+      { "type": "textarea", "id": "links", "label": "Links", "info": "One per line: Label | /url" }
+    ] },
+    { "type": "policies", "name": "Policies column", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Policies" },
+      { "type": "paragraph", "content": "Lists the store policies you have published in Settings > Policies." }
+    ] }
+  ]
+}
+{% endschema %}

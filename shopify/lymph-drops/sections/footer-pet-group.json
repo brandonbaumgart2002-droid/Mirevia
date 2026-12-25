@@ -1,74 +1,52 @@
 {
-  "name": "Pet footer",
   "type": "footer",
+  "name": "Pet footer",
   "sections": {
-    "pet_footer": {
-      "type": "custom-footer",
-      "name": "Pet footer",
+    "lymphur_footer": {
+      "type": "lymphur-footer",
       "blocks": {
-        "help_links": {
-          "type": "custom_links",
+        "shop": {
+          "type": "links",
           "settings": {
-            "heading": "Help",
-            "link_1_text": "Our story",
-            "link_1_url": "/pages/our-story",
-            "link_2_text": "Contact us",
-            "link_2_url": "/pages/contact",
-            "link_3_text": "Track your order",
-            "link_3_url": "/account/login",
-            "link_4_text": "FAQs",
-            "link_4_url": "#faq"
+            "heading": "Shop",
+            "links": "Lymphur drops | /products/lymphur\nOur story | /pages/our-story"
           }
         },
-        "social": {
-          "type": "social_column",
+        "help": {
+          "type": "links",
           "settings": {
-            "heading": "Follow Us",
-            "icon_color": "#F7F2E6",
-            "icon_hover_color": "#F2A867",
-            "icon_size": 24,
-            "icon_spacing": 16
+            "heading": "Help",
+            "links": "Contact us | /pages/contact\nTrack your order | /account/login\nFAQs | /products/lymphur#faq"
+          }
+        },
+        "policies": {
+          "type": "policies",
+          "settings": {
+            "heading": "Policies"
           }
         }
       },
       "block_order": [
-        "help_links",
-        "social"
+        "shop",
+        "help",
+        "policies"
       ],
       "settings": {
+        "logo_link": "/products/lymphur",
+        "tagline": "Gentle daily herbal support for adult and senior dogs.",
         "show_newsletter": true,
-        "newsletter_title": "Tips for your senior dog",
-        "newsletter_subtitle": "Simple ways to keep track of lumps and bumps, everyday care for older dogs, and the occasional offer. Never spam.",
-        "newsletter_title_size": 40,
-        "brand_name": "Mirevia",
-        "brand_description": "Gentle daily herbal support for adult and senior dogs.",
-        "footer_columns": "4",
-        "mobile_columns": "2",
-        "newsletter_bg_color": "#F7F2E6",
-        "newsletter_text_color": "#1B4B43",
-        "newsletter_button_color": "#D9772B",
-        "newsletter_button_bg_color": "#D9772B",
-        "newsletter_button_text_color": "#FFFFFF",
-        "newsletter_button_border_radius": 8,
-        "newsletter_input_border_color": "#E2D9C4",
-        "newsletter_input_bg_color": "#FFFFFF",
-        "newsletter_input_text_color": "#1B4B43",
-        "footer_bg_color": "#1B4B43",
-        "footer_text_color": "#CFE0D9",
-        "footer_link_color": "#F7F2E6",
-        "footer_link_hover_color": "#F2A867",
-        "footer_heading_color": "#F7F2E6",
-        "footer_border_color": "#2F6259",
-        "footer_menu_color": "#CFE0D9",
-        "footer_menu_hover_color": "#F7F2E6",
-        "footer_divider_color": "#2F6259",
-        "localization_label_color": "#CFE0D9",
-        "footer_heading_size": 17,
-        "_note": "Other settings copied unchanged from footer-group.json"
+        "news_heading": "Tips for your senior dog",
+        "news_text": "Simple ways to keep track of lumps and bumps, everyday care for older dogs, and the occasional offer. Never spam.",
+        "news_button": "Subscribe",
+        "disclaimer": "Lymphur is a herbal supplement that supports healthy lymphatic function. It is not intended to diagnose, treat, cure or prevent any disease, and it is not a substitute for veterinary care.",
+        "disclaimer_2": "Always have any new lump checked by your vet. Talk to your vet before starting any supplement, especially if your dog is pregnant, nursing or on medication.",
+        "show_payment": true,
+        "botanical": "shopify://shop_images/lymphur-footer-botanical.png",
+        "serif_font": "libre_baskerville_n4"
       }
     }
   },
   "order": [
-    "pet_footer"
+    "lymphur_footer"
   ]
 }
