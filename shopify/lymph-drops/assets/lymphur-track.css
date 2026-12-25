@@ -1,0 +1,59 @@
+/* Lymphur track order page (sections/lymphur-track.liquid). Hero and form fields come from lymphur-contact.css. */
+.lyt__card { padding: 38px 40px 34px; border: 1px solid var(--lyc-line); border-radius: 24px; background: #fff; box-shadow: 0 24px 60px -28px rgba(18, 55, 44, .35); }
+.lyc.lyc .lyt__h2 { margin-bottom: 26px; text-align: center; }
+.lyt__cols { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); align-items: stretch; }
+.lyt__col { display: flex; flex-direction: column; min-width: 0; padding: 26px 26px 24px; border: 1px solid #ece4d3; border-radius: 18px; background: #fcfaf5; }
+.lyc.lyc .lyt__col-t { margin: 0 0 4px; font-size: 17px; font-weight: 600 !important; color: var(--lyc-green) !important; }
+.lyc.lyc .lyt__col-d { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--lyc-muted) !important; }
+.lyt__col .lyc__btn { margin-top: auto !important; }
+.lyc.lyc .lyt__col .lyc__fl input { background: #fff !important; }
+.lyt__or { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.lyt__or::before, .lyt__or::after { content: ""; flex: 1; width: 1px; border-left: 1px dashed #d6cdb9; }
+.lyc.lyc .lyt__or span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--lyc-cream); font-size: 13px; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .08em; color: var(--lyc-green); }
+.lyc.lyc .lyc__btn--alt { background: #fff !important; color: var(--lyc-green) !important; border: 1.5px solid var(--lyc-green) !important; box-shadow: none !important; }
+.lyc.lyc .lyc__btn--alt:hover { background: var(--lyc-green) !important; color: #fff !important; }
+.lyc.lyc .lyt__err { margin: -8px 0 12px; font-size: 13.5px; color: #a3412a !important; }
+.lyc.lyc .lyc__fl input[aria-invalid="true"] { border-color: #c7664c !important; }
+
+/* inline result */
+.lyt__result { margin-top: 26px; scroll-margin-top: 110px; }
+.lyt__result[hidden] { display: none !important; }
+.lyt__result-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lyc.lyc .lyt__result-t { margin: 0; font-size: 16px; font-weight: 600 !important; color: var(--lyc-green) !important; }
+.lyc.lyc .lyt__result-t span { font-weight: 500 !important; color: var(--lyc-muted); word-break: break-all; }
+.lyc.lyc .lyt__clear { padding: 8px 16px; border: 1px solid var(--lyc-line) !important; border-radius: 999px !important; background: #fff !important; color: var(--lyc-green) !important; font-size: 14px !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; cursor: pointer; box-shadow: none !important; }
+.lyc.lyc .lyt__clear:hover { border-color: var(--lyc-green) !important; }
+.lyt .lyt__yq { display: block !important; min-height: 120px; overflow: hidden; border: 1px solid var(--lyc-line); border-radius: 18px; background: #fff; }
+.lyc.lyc .lyt__wait { margin: 0; padding: 44px 20px; text-align: center; font-size: 15px; color: var(--lyc-muted) !important; }
+
+/* account strip */
+.lyt__acct { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 18px 20px; border-radius: 18px; background: var(--lyc-mint); }
+.lyt__acct-ic { flex: 0 0 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--lyc-green); }
+.lyt__acct-ic svg { width: 22px; height: 22px; }
+.lyt__acct-tx { flex: 1; min-width: 0; }
+.lyc.lyc .lyt__acct-t { margin: 0; font-size: 16px; font-weight: 600 !important; color: var(--lyc-green) !important; }
+.lyc.lyc .lyt__acct-d { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: #4d5c55 !important; }
+.lyc.lyc .lyt__acct-btn { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 12px 20px; border-radius: 999px; background: var(--lyc-green); color: #fff !important; font-size: 15px; font-weight: 600 !important; text-decoration: none; transition: background .2s ease; }
+.lyc.lyc .lyt__acct-btn:hover { background: #1d5444; }
+.lyc.lyc .lyt__acct-btn:focus-visible { outline: 3px solid var(--lyc-gold); outline-offset: 2px; }
+.lyt__acct-btn svg { width: 14px; height: 14px; }
+
+/* good to know */
+.lyt__tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.lyt__tip { padding: 22px 22px 20px; border: 1px solid #ece4d3; border-radius: 18px; background: var(--lyc-cream); }
+.lyc.lyc .lyt__tip-n { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--lyc-green); color: #fff !important; font-size: 13px; font-weight: 600 !important; }
+.lyc.lyc .lyt__tip-t { margin: 0 0 4px; font-size: 16px; font-weight: 600 !important; color: var(--lyc-green) !important; }
+.lyc.lyc .lyt__tip-d { margin: 0; font-size: 14px; line-height: 1.55; color: var(--lyc-muted) !important; }
+.lyc.lyc .lyt__help { margin: 26px 0 0; text-align: center; font-size: 15px; color: var(--lyc-muted) !important; }
+.lyc.lyc .lyt__help a { color: var(--lyc-green); font-weight: 600 !important; }
+
+@media (max-width: 860px) {
+  .lyt__card { padding: 28px 18px 22px; border-radius: 20px; }
+  .lyt__cols { grid-template-columns: 1fr; }
+  .lyt__or { flex-direction: row; height: 56px; }
+  .lyt__or::before, .lyt__or::after { width: auto; height: 1px; border-left: 0; border-top: 1px dashed #d6cdb9; }
+  .lyt__col { padding: 22px 18px 20px; }
+  .lyt__acct { flex-wrap: wrap; }
+  .lyt__acct-btn { width: 100%; justify-content: center; }
+  .lyt__tips { grid-template-columns: 1fr; }
+}

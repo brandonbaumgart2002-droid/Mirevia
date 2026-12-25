@@ -121,3 +121,13 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Continue shopping goes to `/products/lymphur`: `snippets/cart-empty.liquid`, `sections/main-cart-items.liquid` line 243.
 - Breadcrumb home links go to `/products/lymphur`: `sections/breadcrumb.liquid`, `content-sidebar.liquid`, `content-sidebar-v2.liquid`.
 - Old URL redirects (31 to the archived FetchCam product, 1 to archived ReadySip) still 404 at their target. The theme then forwards those visitors to Lymphur.
+
+## Track your order page (/pages/track-order)
+- `sections/lymphur-track.liquid` + `assets/lymphur-track.css` + `templates/page.lymph-track.json` (reuses the contact page hero from `lymphur-contact.css`).
+- Tracking number: shown inline with the official 17TRACK widget (`https://www.17track.net/externalcall.js`, `YQV5.trackSingle`). If the script can't load, it opens `t.17track.net/en#nums=…`. `?nums=NUMBER` on the page URL tracks straight away.
+- Order number + email: GET to the 17TRACK app page `/apps/17TRACK` (app proxy) with fields `order` and `email`; the URL and both field names are section settings. Not verified against 17TRACK (its page sits behind a bot check), so test with a real order.
+- Log in: `routes.account_login_url`, or "View my orders" (`routes.account_url`) when signed in.
+- `snippets/lymphur-scope.liquid`: adds `lymph-track`. `snippets/lymphur-redirect.liquid`: `/apps/` paths are not redirected.
+- `layout/theme.liquid`: the `lp-pdp.css` / `lymphur-site.css` line also loads for `template.suffix == 'lymph-track'` (fonts).
+- Footer Help → "Track your order" now goes to `/pages/track-order`.
+- Page created in admin: "Track your order", handle `track-order`, template `lymph-track`.

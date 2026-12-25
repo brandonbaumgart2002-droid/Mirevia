@@ -1,7 +1,7 @@
 {%- comment -%}
   Sends every page that is not a Lymphur page to the Lymphur product page: the home page (which is also where the checkout logo goes),
   404s, collections, search, blogs, and the old Mirevia / ParaPatrol pages and products.
-  Kept: Lymphur pages (snippets/lymphur-scope), the cart, customer accounts, the password page, gift cards, and the theme editor.
+  Kept: Lymphur pages (snippets/lymphur-scope), the cart, customer accounts, app pages (/apps/, e.g. 17TRACK), the password page, gift cards, and the theme editor.
 {%- endcomment -%}
 {%- liquid
   capture lym_r
@@ -15,7 +15,7 @@
     when 'cart', 'password', 'gift_card'
       assign lym_go = false
   endcase
-  if template.directory == 'customers' or request.path contains '/account'
+  if template.directory == 'customers' or request.path contains '/account' or request.path contains '/apps/'
     assign lym_go = false
   endif
 -%}

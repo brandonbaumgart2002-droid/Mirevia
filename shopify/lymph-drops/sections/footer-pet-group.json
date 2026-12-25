@@ -16,7 +16,7 @@
           "type": "links",
           "settings": {
             "heading": "Help",
-            "links": "Contact us | /pages/contact\nTrack your order | /account/login\nFAQs | /products/lymphur#faq"
+            "links": "Contact us | /pages/contact\nTrack your order | /pages/track-order\nFAQs | /products/lymphur#faq"
           }
         },
         "policies": {

@@ -1,0 +1,185 @@
+{%- comment -%}
+  Lymphur "Track your order" page: green hero, a card with two ways to track (tracking number, shown inline
+  with the official 17TRACK widget, or order number + email, sent to the 17TRACK app's tracking page),
+  and a log-in strip for customers with an account. Styles: lymphur-contact.css (hero) + lymphur-track.css.
+  ?nums=TRACKINGNUMBER on the page URL tracks that number straight away.
+{%- endcomment -%}
+{{ 'lymphur-contact.css' | asset_url | stylesheet_tag }}
+{{ 'lymphur-track.css' | asset_url | stylesheet_tag }}
+{%- assign tips = section.blocks | where: 'type', 'tip' -%}
+<div class="lyc lyt" id="lyt-{{ section.id }}">
+  <section class="lyc__hero">
+    {%- if section.settings.art != blank -%}
+      <div class="lyc__art" aria-hidden="true" style="background-image: url('{{ section.settings.art | image_url: width: 1600 }}');"></div>
+    {%- endif -%}
+    <div class="lyc__in lyc__hero-in">
+      {%- if section.settings.eyebrow != blank -%}<p class="lyc__eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="lyc__h1">{{ section.settings.heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h1>
+      {%- if section.settings.text != blank -%}<p class="lyc__lede">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+  </section>
+
+  <section class="lyc__main">
+    <div class="lyc__in">
+      <div class="lyt__card">
+        <h2 class="lyc__h2 lyt__h2">{{ section.settings.card_heading | escape | replace: '[', '<em>' | replace: ']', '</em>' }}</h2>
+        <div class="lyt__cols">
+          <form class="lyt__col" data-lyt-num novalidate>
+            <p class="lyt__col-t">{{ section.settings.num_heading | escape }}</p>
+            <p class="lyt__col-d">{{ section.settings.num_text | escape }}</p>
+            <label class="lyc__fl">Tracking number
+              <input type="text" name="nums" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="e.g. YT2412345678901234">
+            </label>
+            <p class="lyt__err" data-lyt-num-err hidden>Please enter your tracking number.</p>
+            <button type="submit" class="lyc__btn disable-global-button-styling">Track</button>
+          </form>
+
+          <div class="lyt__or" aria-hidden="true"><span>or</span></div>
+
+          <form class="lyt__col" action="{{ section.settings.app_url | default: '/apps/17TRACK' }}" method="get" data-lyt-order>
+            <p class="lyt__col-t">{{ section.settings.order_heading | escape }}</p>
+            <p class="lyt__col-d">{{ section.settings.order_text | escape }}</p>
+            <label class="lyc__fl">Order number
+              <input type="text" name="{{ section.settings.order_param | default: 'order' }}" autocomplete="off" required placeholder="e.g. #1042">
+            </label>
+            <label class="lyc__fl">Email
+              <input type="email" name="{{ section.settings.email_param | default: 'email' }}" autocomplete="email" spellcheck="false" autocapitalize="off" required{% if customer %} value="{{ customer.email }}"{% endif %}>
+            </label>
+            <button type="submit" class="lyc__btn lyc__btn--alt disable-global-button-styling">Find my order</button>
+          </form>
+        </div>
+
+        <div class="lyt__result" data-lyt-result hidden>
+          <div class="lyt__result-h">
+            <p class="lyt__result-t">Tracking <span data-lyt-result-num></span></p>
+            <button type="button" class="lyt__clear disable-global-button-styling" data-lyt-clear>Track another</button>
+          </div>
+          <div id="YQContainer-{{ section.id }}" class="lyt__yq"></div>
+        </div>
+
+        <div class="lyt__acct">
+          <span class="lyt__acct-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div class="lyt__acct-tx">
+            {%- if customer -%}
+              <p class="lyt__acct-t">Hi {{ customer.first_name | default: 'there' | escape }}, your orders are in your account</p>
+              <p class="lyt__acct-d">See every order you've placed and the tracking for each one.</p>
+            {%- else -%}
+              <p class="lyt__acct-t">{{ section.settings.acct_heading | escape }}</p>
+              <p class="lyt__acct-d">{{ section.settings.acct_text | escape }}</p>
+            {%- endif -%}
+          </div>
+          <a class="lyt__acct-btn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% if customer %}View my orders{% else %}Log in{% endif %}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      {%- if tips.size > 0 -%}
+        <div class="lyt__tips">
+          {%- for b in tips -%}
+            <div class="lyt__tip" {{ b.shopify_attributes }}>
+              <span class="lyt__tip-n">{{ forloop.index }}</span>
+              <p class="lyt__tip-t">{{ b.settings.title | escape }}</p>
+              <p class="lyt__tip-d">{{ b.settings.text | escape }}</p>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.help != blank -%}
+        <p class="lyt__help">{{ section.settings.help | escape }} <a href="{{ section.settings.help_link | default: '/pages/contact' }}">{{ section.settings.help_label | escape }}</a></p>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('lyt-{{ section.id }}');
+    if (!root) return;
+    var form = root.querySelector('[data-lyt-num]');
+    var input = form.querySelector('input[name="nums"]');
+    var err = root.querySelector('[data-lyt-num-err]');
+    var box = root.querySelector('[data-lyt-result]');
+    var label = root.querySelector('[data-lyt-result-num]');
+    var containerId = 'YQContainer-{{ section.id }}';
+    var loading = null;
+
+    function loadWidget() {
+      if (window.YQV5) return Promise.resolve();
+      if (loading) return loading;
+      loading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://www.17track.net/externalcall.js';
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+      return loading;
+    }
+
+    function track(num) {
+      num = (num || '').replace(/\s+/g, '').trim();
+      if (!num) { err.hidden = false; input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
+      err.hidden = true; input.removeAttribute('aria-invalid');
+      label.textContent = num;
+      box.hidden = false;
+      document.getElementById(containerId).innerHTML = '<p class="lyt__wait">Looking up your parcel…</p>';
+      loadWidget().then(function () {
+        document.getElementById(containerId).innerHTML = '';
+        window.YQV5.trackSingle({ YQ_ContainerId: containerId, YQ_Height: 560, YQ_Fc: '0', YQ_Lang: 'en', YQ_Num: num });
+      }).catch(function () {
+        window.location.href = 'https://t.17track.net/en#nums=' + encodeURIComponent(num);
+      });
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { history.replaceState(null, '', location.pathname + '?nums=' + encodeURIComponent(num)); } catch (e) {}
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); track(input.value); });
+    root.querySelector('[data-lyt-clear]').addEventListener('click', function () {
+      box.hidden = true; input.value = ''; input.focus();
+      try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    });
+    var q = new URLSearchParams(location.search).get('nums');
+    if (q) { input.value = q; track(q); }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Lymphur track order",
+  "tag": "section",
+  "class": "lymphur-track-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Order tracking" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Wrap a word in [ ] for the italic accent.", "default": "Where's my [order]?" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Enter your tracking number, or your order number and email, to see where your Lymphur is. Tracking can take 2–4 days to show after your order ships." },
+    { "type": "image_picker", "id": "art", "label": "Hero line art" },
+    { "type": "text", "id": "card_heading", "label": "Card heading", "default": "Track your [parcel]" },
+    { "type": "text", "id": "num_heading", "label": "Tracking number title", "default": "I have a tracking number" },
+    { "type": "text", "id": "num_text", "label": "Tracking number text", "default": "It's in the shipping email we sent you." },
+    { "type": "text", "id": "order_heading", "label": "Order lookup title", "default": "I have my order number" },
+    { "type": "text", "id": "order_text", "label": "Order lookup text", "default": "It's in your order confirmation email." },
+    { "type": "header", "content": "17TRACK order lookup" },
+    { "type": "text", "id": "app_url", "label": "17TRACK tracking page", "default": "/apps/17TRACK" },
+    { "type": "text", "id": "order_param", "label": "Order number field name", "default": "order" },
+    { "type": "text", "id": "email_param", "label": "Email field name", "default": "email" },
+    { "type": "header", "content": "Account" },
+    { "type": "text", "id": "acct_heading", "label": "Title", "default": "Have an account?" },
+    { "type": "text", "id": "acct_text", "label": "Text", "default": "Log in to see every order you've placed and the tracking for each one." },
+    { "type": "header", "content": "Help line" },
+    { "type": "text", "id": "help", "label": "Text", "default": "Can't find your parcel, or something doesn't look right?" },
+    { "type": "text", "id": "help_label", "label": "Link label", "default": "Contact us" },
+    { "type": "url", "id": "help_link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "tip",
+      "name": "Good to know",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Lymphur track order" }]
+}
+{% endschema %}
