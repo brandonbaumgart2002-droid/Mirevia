@@ -65,3 +65,8 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Uses existing images: lymphur-pl-diagram.jpg (same diagram as the pre-lander), mirevia-vet-emily-hartwell.jpg, lymphur-herbs-v4.jpg.
 - Shopify page "Our Story" (gid://shopify/Page/166038929688), handle `our-story`, suffix `lymph-story`, left UNPUBLISHED until the placeholders and real photos are in. Unpublished pages 404 even in theme preview.
 - Navigation: `lymphur-menu` is now Home → Our story (page link) → Contact. Footer (footer-pet-group, theme commit a08245f4) Help column starts with "Our story" → /pages/our-story. Only the draft theme uses these, and the link 404s until the page is published.
+
+## Founder voice message on the product page (theme commit 4c347a3c)
+- New block `founder_audio` in lp-product.liquid (rendered by `snippets/lp-founder-audio.liquid`), placed in the template right above `tiers_5` as `founder_audio_1`.
+- Kate's photo `shopify://shop_images/lymphur-kate-founder.jpg` (MediaImage 47616441188632) and the MP3 (GenericFile 47616441221400, cdn .../files/lymphur-kate-founder-message.mp3), 57 s. Copies in source/founder/.
+- Waveform bars (48) are the RMS of the real recording, stored in the block's `waveform` setting. Play/pause, click or drag to seek, arrow keys on the waveform. Optional transcript setting (empty).

@@ -172,6 +172,9 @@
               </ul>
             {%- endif -%}
 
+          {%- when 'founder_audio' -%}
+            {% render 'lp-founder-audio', block: block %}
+
           {%- when 'tiers' -%}
             {%- if product.has_only_default_variant == false -%}
               {%- liquid
@@ -474,6 +477,16 @@
     { "type": "bullets", "name": "Benefit bullets", "settings": [
       { "type": "select", "id": "layout", "label": "Layout", "default": "list", "options": [ { "value": "list", "label": "List with ticks" }, { "value": "grid", "label": "Icon grid (2 columns)" } ] },
       { "type": "textarea", "id": "lines", "label": "Bullets", "info": "One per line. List: put | between the bold part and the rest. Icon grid: icon | short label. Icons: vet, drop, shield, paw, heart, leaf, check." }
+    ] },
+    { "type": "founder_audio", "name": "Founder voice message", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Message from the founder" },
+      { "type": "image_picker", "id": "photo", "label": "Photo" },
+      { "type": "text", "id": "audio_url", "label": "Audio file URL", "info": "Upload the MP3 in Content > Files and paste its link here." },
+      { "type": "text", "id": "duration", "label": "Length shown before it loads", "default": "0:57" },
+      { "type": "text", "id": "name", "label": "Name" },
+      { "type": "text", "id": "role", "label": "Role" },
+      { "type": "textarea", "id": "waveform", "label": "Waveform bar heights", "info": "Comma-separated, 0 to 100. Leave as is unless the audio changes." },
+      { "type": "textarea", "id": "transcript", "label": "Transcript (optional)", "info": "Shown under a Read the message link, for people who cannot play audio." }
     ] },
     { "type": "tiers", "name": "Bundle picker", "limit": 1, "settings": [
       { "type": "paragraph", "content": "Each product variant becomes a bundle card. Name variants like \"2 Bottles\" so the card can show the days of supply and price per day." },
