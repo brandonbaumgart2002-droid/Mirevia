@@ -26,7 +26,7 @@
   }
 </style>
 
-<article class="adv" data-adv>
+<article class="adv{% if section.settings.palette == 'lymphur' %} adv--lymphur{% endif %}" data-adv>
   {%- if section.settings.masthead_title != blank -%}
     <div class="adv-masthead">
       <div class="adv-masthead__inner">
@@ -250,6 +250,7 @@
     { "type": "url", "id": "cta_link", "label": "Button link (all buttons)" },
     { "type": "text", "id": "masthead_title", "label": "Top bar title", "default": "Senior Dog Journal" },
     { "type": "text", "id": "masthead_badge", "label": "Top bar badge", "default": "Advertorial" },
+    { "type": "select", "id": "palette", "label": "Button and accent colours", "default": "classic", "options": [ { "value": "classic", "label": "Classic (orange)" }, { "value": "lymphur", "label": "Lymphur (green and gold, matches the product page)" } ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Advertorial · Senior dog care" },
     { "type": "textarea", "id": "headline", "label": "Headline", "default": "The Vet Said “Let’s Just Keep an Eye on It.” So I Did Something Instead." },
     { "type": "textarea", "id": "subhead", "label": "Subheadline" },

@@ -207,3 +207,33 @@
 .adv-sticky-start { height: 0; }
 .adv-sticky .adv-sticky__text { font-weight: 700 !important; }
 .adv-sticky { background: #ffffff; }
+
+/* Lymphur palette (section setting "Button and accent colours" = Lymphur): matches the product page.
+   Green #163f33 buttons with cream text, gold #c9a13b accents, leaf #2f6b55 eyebrows, mint callouts. */
+.adv.adv--lymphur {
+  --adv-green: #163f33;
+  --adv-green-dk: #12372c;
+  --adv-orange: #c9a13b;
+  --adv-orange-dk: #b48d2c;
+  --adv-rust: #2f6b55;
+  --adv-cream: #f7f2e8;
+  --adv-line: #e6dfd0;
+}
+.adv--lymphur .adv-eyebrow { color: #2f6b55; }
+.adv--lymphur .adv-btn,
+.adv--lymphur .adv-sticky .adv-btn--sm { background: #163f33; color: #f7f2e8 !important; border-radius: 10px; font-weight: 600; box-shadow: 0 12px 26px -14px rgba(22, 63, 51, .75); }
+.adv--lymphur .adv-btn:hover { background: #1d5444; color: #f7f2e8 !important; }
+.adv--lymphur .adv-btn:focus-visible { outline-color: #c9a13b; }
+.adv--lymphur .adv-sticky .adv-btn--sm { box-shadow: none; }
+.adv--lymphur .adv-text ul li::before { box-shadow: 0 0 0 4px #f5ecd2; }
+.adv--lymphur .adv-text--checkbox ul li::before { border-color: #2f6b55; }
+.adv--lymphur .adv-quote { border-left-color: #c9a13b; }
+.adv--lymphur .adv-seal__top { color: #e3c46f; }
+.adv--lymphur .adv-gifts li { border-color: #e3d3a3; }
+.adv--lymphur .adv-gifts__tag { background: #c9a13b; color: #12372c; }
+.adv--lymphur .adv-offer__urgency { background: #e4eee6; color: #163f33; }
+.adv--lymphur .adv-ps { background: #e4eee6; }
+.adv--lymphur .adv-faq__item summary:focus-visible, .adv--lymphur .adv-skip:focus-visible { outline-color: #c9a13b; }
+/* problem callouts and crosses keep a warm red so "bad" still reads as bad */
+.adv--lymphur .adv-text--cross ul li::before { color: #a5482f; }
+.adv--lymphur .adv-box--problem strong { color: #a5482f; }

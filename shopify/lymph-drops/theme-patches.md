@@ -132,3 +132,8 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Footer Help → "Track your order" now goes to `/pages/track-order`.
 - Page created in admin: "Track your order", handle `track-order`, template `lymph-track`.
 - Header: "Track order" added to the `lymphur-menu` navigation (admin menu, between Our story and Contact), so it shows on desktop and in the mobile menu.
+
+## Pre-lander v2 colours (Lymphur palette)
+- `sections/lp-adv.liquid`: new setting "Button and accent colours" (`palette`: classic | lymphur). `lymphur` adds `adv--lymphur` to the article.
+- `assets/lp-adv.css`: `.adv--lymphur` overrides at the end: green #163f33 buttons with cream text and 10px corners (same as the product page), gold #c9a13b dots, quote bar, seal ring and FREE tags, leaf #2f6b55 eyebrows, mint #e4eee6 urgency and P.S. boxes. Problem callouts and crosses stay warm red.
+- `templates/page.lymph-prelander-v2.json`: `palette: "lymphur"`. v1 (`page.lymph-prelander.json`) has no setting, so it stays on the classic orange.
