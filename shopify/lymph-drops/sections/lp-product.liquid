@@ -275,9 +275,9 @@
                     <ul class="lp-gifts__row" role="list">
                       {%- if block.settings.ship_label != blank -%}
                         <li class="lp-gift" data-lp-gift-min="1">
-                          <span class="lp-gift__tag">Free</span>
+                          <span class="lp-gift__value">Every order</span>
                           <span class="lp-gift__pic lp-gift__pic--icon"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h24v20H4z"/><path d="M28 19h8l6 7v6H28z"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="35" cy="35" r="4" fill="#fff"/></svg></span>
-                          <span class="lp-gift__name">{{ block.settings.ship_label | escape }}</span>
+                          <span class="lp-gift__name"><strong>Free</strong> {{ block.settings.ship_label | escape }}</span>
                         </li>
                       {%- endif -%}
                       {%- for gp in (2..3) -%}
@@ -292,12 +292,12 @@
                         -%}
                         {%- if g != blank -%}
                           <li class="lp-gift{% if cur_index < gp %} is-locked{% endif %}" data-lp-gift-min="{{ gp }}">
-                            <span class="lp-gift__tag">Free{% if gv.price > 0 %} <s>{{ gv.price | money }}</s>{% endif %}</span>
+                            <span class="lp-gift__value">{% if gv.price > 0 %}<span class="lp-visually-hidden">Worth </span><s>{{ gv.price | money }}</s>{% endif %}</span>
                             <span class="lp-gift__pic">
                               {%- if g.featured_image -%}{{ g.featured_image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', class: 'lp-gift__img', width: 120, height: 120 }}{%- endif -%}
                               <span class="lp-gift__lock" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>
                             </span>
-                            <span class="lp-gift__name">{{ g.title | escape }}</span>
+                            <span class="lp-gift__name"><strong>Free</strong> {{ g.title | escape }}</span>
                             <span class="lp-visually-hidden lp-gift__status">{% if cur_index < gp %}Unlocks with bundle {{ gp }}{% else %}Included free{% endif %}</span>
                           </li>
                         {%- endif -%}
