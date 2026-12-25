@@ -142,7 +142,7 @@
             <div class="st-text">{{ block.settings.text | replace: '[', '<mark class="st-todo">[' | replace: ']', ']</mark>' }}</div>
             <div class="st-sign">
               {%- if block.settings.signature != blank -%}
-                {{ block.settings.signature | image_url: width: 400 | image_tag: loading: 'lazy', class: 'st-sign__img', alt: block.settings.name }}
+                {{ block.settings.signature | image_url: width: 400 | image_tag: loading: 'lazy', widths: '128, 200', sizes: '64px', class: 'st-sign__img', alt: block.settings.name }}
               {%- elsif block.settings.signature_label != blank -%}
                 <div class="st-ph st-ph--sign"><span class="st-ph__tag">{{ ph_label }}</span>{{ block.settings.signature_label | escape }}</div>
               {%- endif -%}

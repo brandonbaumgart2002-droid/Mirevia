@@ -10,7 +10,8 @@
             "heading": "Made for Charlie. [Made for yours.]",
             "subheading": "Why I teamed up with vets, herbalists and lymphatic specialists from around the world to create Lymphur.",
             "byline": "By Kate, co-founder of Lymphur",
-            "image_label": "Kate and Charlie together: a real, candid photo at home or on a walk"
+            "image_label": "Kate and Charlie together: a real, candid photo at home or on a walk",
+            "image": "shopify://shop_images/lymphur-story-kate-charlie.jpg"
           }
         },
         "started": {
@@ -23,7 +24,9 @@
             "image_label": "Charlie as a young Lab",
             "image_caption": "Charlie, young",
             "image_2_label": "A recent photo of Charlie",
-            "image_2_caption": "Charlie, now"
+            "image_2_caption": "Charlie, now",
+            "image": "shopify://shop_images/lymphur-story-charlie-young.jpg",
+            "image_2": "shopify://shop_images/lymphur-story-charlie-now.jpg"
           }
         },
         "trust": {
@@ -53,7 +56,8 @@
             "heading": "Built with people who [know far more than us]",
             "image_position": "bottom",
             "text": "<p>We’re not vets, and we knew we couldn’t do this alone. So we went looking for the best people we could find.</p><p>We worked with top vets, herbalists and lymphatic specialists across the world, in [COUNTRIES], to create Lymphur. Each brought something different:</p><ul><li><strong>Vets</strong> kept us focused on what’s suitable for older dogs, from dosing by weight to keeping the formula alcohol-free.</li><li><strong>Herbalists</strong> helped us choose herbs with a long history of traditional use for lymphatic support.</li><li><strong>Lymphatic specialists</strong> helped us understand how lymph moves, and why that matters more as dogs slow down.</li></ul><p>It took a lot of back and forth. Every herb had to earn its place, and so did every decision about how it’s taken.</p>",
-            "image_label": "Real photos from development: formula sheets, herb samples, calls or meetings with the experts (with their permission)"
+            "image_label": "Real photos from development: formula sheets, herb samples, calls or meetings with the experts (with their permission)",
+            "image": "shopify://shop_images/lymphur-story-development.jpg"
           }
         },
         "vet": {
@@ -100,7 +104,9 @@
             "role": "Co-founder, Lymphur",
             "button_label": "Shop Lymphur",
             "button_link": "/products/lymphur",
-            "button_note": "90-day money-back guarantee · Free shipping worldwide"
+            "button_note": "90-day money-back guarantee · Free shipping worldwide",
+            "image": "shopify://shop_images/lymphur-story-charlie-loves.jpg",
+            "signature": "shopify://shop_images/lymphur-kate-founder.jpg"
           }
         },
         "disclaimer": {

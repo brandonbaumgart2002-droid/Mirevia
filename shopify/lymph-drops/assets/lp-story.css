@@ -103,3 +103,8 @@
 /* The store's typography layer forces its own font on text; keep Poppins for body copy and the serif where it belongs. */
 .st :is(p, li, span, a, figcaption, blockquote, strong, em, mark, div) { font-family: Poppins, sans-serif !important; }
 .st .st-quote__text p, .st .st-sign__name strong, .st .st-h1 em, .st .st-h2 em { font-family: var(--st-serif-stack) !important; }
+
+/* Photos: keep the portrait hero a sensible size on desktop; Kate's small photo in the sign-off is round. */
+@media (min-width: 750px) { .st-fig--hero { max-width: 560px; margin-inline: auto; } }
+.st-fig--hero .st-img { border-radius: 22px; }
+.st-sign__img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 64px; }
