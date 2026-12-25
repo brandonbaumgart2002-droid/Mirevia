@@ -606,7 +606,7 @@
     "faq": {
       "type": "lp-faq",
       "settings": {
-        "heading": "Questions, [answered]",
+        "heading": "Frequently Asked Questions",
         "disclaimer": "<p>This product is a pet supplement. It is not intended to diagnose, treat, cure or prevent any disease. Always ask your vet about any lump, swelling or change in your dog's health.</p>",
         "tone": "sage",
         "pad_top": 80,
