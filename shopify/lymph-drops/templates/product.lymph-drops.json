@@ -120,6 +120,7 @@
         },
         "founder_audio_1": {
           "type": "founder_audio",
+          "disabled": true,
           "settings": {
             "heading": "Message from the founder",
             "photo": "shopify://shop_images/lymphur-kate-founder.jpg",

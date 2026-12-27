@@ -142,3 +142,7 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - `sections/lp-product.liquid` (theme copy): the sticky bar's button is now `<a href="#buy" data-lp-jump>` instead of a submit button for the cart form, so it no longer adds to cart.
 - A small inline script right after the sticky bar scrolls smoothly to `.lp-tiers-wrap` ("Choose your supply"), leaving room for the header. It calls `stopPropagation()` because the theme's global `a[href^="#"]` handler (assets/global.js) would otherwise scroll to the top of `#buy` instead.
 - Label stays the section setting `sticky_label` ("Buy Now"). Tested on mobile and desktop: lands with the bundles in view, cart stays empty.
+
+## Founder message hidden; Diane's age
+- `templates/product.lymph-drops.json`: the `founder_audio` block (Kate's voice message) has `"disabled": true`. Code, photo and audio settings are kept; turn it back on in the theme editor (eye icon on the block).
+- `templates/page.lymph-prelander-v2.json`: byline is now "By Diane, 55, dog mum to Buster (9)".
