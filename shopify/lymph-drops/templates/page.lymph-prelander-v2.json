@@ -14,8 +14,8 @@
         "byline": "By Diane, 55, dog mum to Buster (9)",
         "byline_note": "",
         "date": "Updated December 2026 · 12 min read",
-        "hero_image": "shopify://shop_images/lymphur-pl-hero-split.jpg",
-        "hero_alt": "What you feel: a soft lump behind Buster’s front leg. What’s going on underneath: lymph moving slowly at the armpit",
+        "hero_image": "shopify://shop_images/lymphur-pl-hero-split-v2.png",
+        "hero_alt": "What you feel: soft lumps on Buster’s chest and side. What’s going on underneath: lymph pooling where it has slowed down",
         "hero_caption": "",
         "skip_text": "Want to skip ahead? Click to see what finally helped Buster",
         "sticky_text": "Free gifts with the 90‑Day Course",
@@ -70,8 +70,8 @@
         "image_6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-nightly-split.jpg",
-            "alt": "The same photo of Buster asleep on the rug in month 1 and month 4: by month 4 the lump behind his leg is bigger, there are two new lumps and the skin over the biggest one is red",
+            "image": "shopify://shop_images/lymphur-pl-nightly-split-v2.png",
+            "alt": "Diane’s nightly check on Buster in month 1 and month 4: by month 4 the lump behind his leg is bigger and sore, and there are two new lumps",
             "caption": ""
           }
         },
@@ -415,7 +415,7 @@
         "image_scale": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-scale.jpg",
+            "image": "shopify://shop_images/lymphur-pl-scale-v2.png",
             "alt": "Buster on the bathroom scale at 28.6 kg, leaner than before, with his fatty lumps still showing",
             "caption": "Leaner, and the lumps were still there."
           }
