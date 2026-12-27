@@ -48,8 +48,8 @@
         "image_3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-waiting-room.jpg",
-            "alt": "Diane and Buster waiting together in the vet clinic waiting room",
+            "image": "shopify://shop_images/lymphur-pl-needle-check.png",
+            "alt": "Buster on the vet’s table having a quick needle test on the lump on his chest, with Diane holding him",
             "caption": ""
           }
         },
@@ -522,10 +522,18 @@
         "sticky_start": {
           "type": "sticky_start",
           "settings": {}
+        },
+        "text_meet": {
+          "type": "text",
+          "settings": {
+            "heading": "",
+            "text": "<p><strong>I’m Diane. I’m 55, and for the last nine years my best friend has been Buster, my big soft yellow Lab.</strong></p><p>So when my hand found the first soft lump on his chest, I heard every one of those lines too. And I did exactly what I was told. I kept an eye on it.</p>"
+          }
         }
       },
       "block_order": [
         "text_intro",
+        "text_meet",
         "text_tried",
         "text_wrong",
         "image_tried",

@@ -146,3 +146,5 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 ## Founder message hidden; Diane's age
 - `templates/product.lymph-drops.json`: the `founder_audio` block (Kate's voice message) has `"disabled": true`. Code, photo and audio settings are kept; turn it back on in the theme editor (eye icon on the block).
 - `templates/page.lymph-prelander-v2.json`: byline is now "By Diane, 55, dog mum to Buster (9)".
+- Pre-lander v2: new `text_meet` block straight after `text_intro`: "I'm Diane. I'm 55, and for the last nine years my best friend has been Buster…".
+- Pre-lander v2: `image_3` (under "Let's just keep an eye on it") is now `lymphur-pl-needle-check.png`, a darker, low-key photo of Buster having the needle test with Diane holding him (Polaris GPT Image 2.5, 2K, 1:1; copy in images/). v1 still uses `lymphur-pl-waiting-room.jpg`.
