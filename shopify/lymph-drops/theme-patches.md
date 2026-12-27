@@ -152,3 +152,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
   - Hero: `lymphur-pl-hero-split-v2.png`, "What you feel" / "What's going on underneath" in a lived-in kitchen.
   - `image_6` nightly check: `lymphur-pl-nightly-split-v3.png`, Month 1 / Month 4 from above, no hands, lumps circled in red pen (v2 had a hand that faded out between panels; replaced).
   - `image_scale`: `lymphur-pl-scale-v2.png`, Buster on the bathroom scale reading 28.6 kg.
+  - `image_16` (right after "It's called Lymphur™"): `lymphur-pl-intro-hand.png`, Diane's hand (55) holding the Lymphur bottle up in her kitchen with Buster eating behind. Replaces `lymphur-pl-inside-v2.jpg` (bottle and 7 herbs) on v2 only; v1 still uses that file.
