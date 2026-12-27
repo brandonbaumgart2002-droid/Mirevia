@@ -150,5 +150,5 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Pre-lander v2: `image_3` (under "Let's just keep an eye on it") is now `lymphur-pl-needle-check.png`, a darker, low-key photo of Buster having the needle test with Diane holding him (Polaris GPT Image 2.5, 2K, 1:1; copy in images/). v1 still uses `lymphur-pl-waiting-room.jpg`.
 - Pre-lander v2 photos re-rendered to look like real phone photos (Polaris GPT Image 2.5, 2K, 1:1; copies in images/, all saved under new names so v1 keeps the originals):
   - Hero: `lymphur-pl-hero-split-v2.png`, "What you feel" / "What's going on underneath" in a lived-in kitchen.
-  - `image_6` nightly check: `lymphur-pl-nightly-split-v2.png`, Month 1 / Month 4 from above with Diane's hand and red marker circles (the first render's newspaper showed a real masthead, so it was replaced with a plain book).
+  - `image_6` nightly check: `lymphur-pl-nightly-split-v3.png`, Month 1 / Month 4 from above, no hands, lumps circled in red pen (v2 had a hand that faded out between panels; replaced).
   - `image_scale`: `lymphur-pl-scale-v2.png`, Buster on the bathroom scale reading 28.6 kg.
