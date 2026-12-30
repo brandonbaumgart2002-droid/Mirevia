@@ -141,7 +141,7 @@
         "image_16": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-inside-v2.jpg",
+            "image": "shopify://shop_images/lymphur-pl-inside-v5.png",
             "alt": "The Lymphur bottle on a kitchen bench with its 7 herbs laid out and labelled",
             "caption": ""
           }
@@ -170,7 +170,7 @@
         "image_pair_20": {
           "type": "image_pair",
           "settings": {
-            "image_1": "shopify://shop_images/lymphur-dropper.jpg",
+            "image_1": "shopify://shop_images/lymphur-dropper-v5.png",
             "alt_1": "Lymphur drops going onto a dog's dinner",
             "caption_1": "A few drops on dinner",
             "image_2": "shopify://shop_images/lymphur-pl-bowl.jpg",
@@ -327,7 +327,7 @@
           "type": "offer",
           "settings": {
             "heading": "Try Lymphur for your dog",
-            "image": "shopify://shop_images/lymphur-pl-offer-v2.jpg",
+            "image": "shopify://shop_images/lymphur-pl-offer-v5.png",
             "alt": "Three bottles of Lymphur with the free Gentle Massage Brush and Soothing Massage Gel",
             "badge_top": "Money-back",
             "badge_big": "90",
