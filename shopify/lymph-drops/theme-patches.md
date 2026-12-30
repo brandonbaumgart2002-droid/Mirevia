@@ -163,3 +163,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Theme refs updated in product.lymph-drops.json (life x3, tiers x3, compare-us, bundle-cream), page.lymph-prelander.json (inside, dropper, offer), page.lymph-prelander-v2.json (intro-hand, dropper, offer), page.lymph-story.json (herbs).
 - Not changed, still showing the paw packaging: product media `lymphur-vet-quote.jpg` (fabricated vet endorsement, recommend removing) and `Lymphur_Dog_Care_Collage.png` (merchant-made collage). The header logo also still uses the paw mark.
 - The local copy of templates/product.lymph-drops.json is stale; the theme copy is the source of truth.
+- Pre-lander v2 `image_pair_20` left image ("A few drops on dinner"): `lymphur-pl-drops-before.png`, an evening phone photo in the same kitchen as `lymphur-pl-bowl.jpg`, with Diane's hands adding drops while Buster waits. v1 still uses `lymphur-dropper-v5.png` there.
