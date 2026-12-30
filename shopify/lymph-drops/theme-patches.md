@@ -153,3 +153,13 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
   - `image_6` nightly check: `lymphur-pl-nightly-split-v3.png`, Month 1 / Month 4 from above, no hands, lumps circled in red pen (v2 had a hand that faded out between panels; replaced).
   - `image_scale`: `lymphur-pl-scale-v2.png`, Buster on the bathroom scale reading 28.6 kg.
   - `image_16` (right after "It's called Lymphur™"): `lymphur-pl-intro-hand.png`, Diane's hand (55) holding the Lymphur bottle up in her kitchen with Buster eating behind. Replaces `lymphur-pl-inside-v2.jpg` (bottle and 7 herbs) on v2 only; v1 still uses that file.
+
+## Packaging v5 (Labrador-head emblem replaces the paw print)
+- Reference packshot: Shopify Files `lymphur-packaging-v5.png`; copies of every new image in `images/lymphur-v5/`.
+- Built from the exact packshot (no AI): `lymphur-hero-v5.jpg`, `lymphur-benefits-v5.jpg`, `lymphur-compare-us-v5.jpg`, `lymphur-bundle-cream-v5.jpg`, `lymphur-tier-{1,2,3}-v5.png`.
+- Emblem swapped on the existing image (rest untouched): `lymphur-herbs-v5.jpg`, `lymphur-vs-tried-v5.jpg`, `lymphur-guarantee-v5.jpg`, `lymphur-pl-intro-hand-v5.jpg`.
+- Re-rendered on Polaris with the packshot as reference: `lymphur-dropper-v5.png`, `lymphur-bundle-v5.png`, `lymphur-life-{boxer,lab,sofa}-v5.png`, `lymphur-pl-inside-v5.png`, `lymphur-pl-offer-v5.png`.
+- Product media replaced in place with fileUpdate (same IDs and order; file names keep the old v4 names): hero, benefits, vs-tried, herbs, dropper, guarantee, bundle. Product media is not theme-scoped, so this is already live.
+- Theme refs updated in product.lymph-drops.json (life x3, tiers x3, compare-us, bundle-cream), page.lymph-prelander.json (inside, dropper, offer), page.lymph-prelander-v2.json (intro-hand, dropper, offer), page.lymph-story.json (herbs).
+- Not changed, still showing the paw packaging: product media `lymphur-vet-quote.jpg` (fabricated vet endorsement, recommend removing) and `Lymphur_Dog_Care_Collage.png` (merchant-made collage). The header logo also still uses the paw mark.
+- The local copy of templates/product.lymph-drops.json is stale; the theme copy is the source of truth.
