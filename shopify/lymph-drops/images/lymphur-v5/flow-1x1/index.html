@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{background:#f4efe4;font-family:Poppins,sans-serif;color:#163f33;position:relative}
+.frame{position:absolute;inset:0;padding:66px 64px 0}
+h1{font-size:62px;line-height:1.08;font-weight:700;letter-spacing:-0.02em;text-align:center}
+h1 em{font-style:normal;color:#2f6b55}
+.sub{margin:22px auto 0;max-width:860px;text-align:center;font-size:27px;line-height:1.4;font-weight:400;color:#1d2b27}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:46px}
+.card{--fc:#1f4a42;--ft:#e3eee6;background:#fff;border:3px solid #1f4a42;border-radius:28px;padding:28px 28px 10px}
+.card.bad{--fc:#a5482f;--ft:#f3e5dd;border-color:#a5482f}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;padding:11px 24px 11px 18px;border-radius:999px;background:var(--fc);color:#fff;font-size:25px;font-weight:700;line-height:1.2}
+.pill svg{width:22px;height:22px}
+.tube{position:relative;height:66px;border:4px solid var(--fc);border-radius:999px;background:var(--ft);overflow:hidden}
+.good .tube::before{content:"";position:absolute;top:0;bottom:0;left:-48px;right:0;background:radial-gradient(circle at center,var(--fc) 0 13px,transparent 13.5px) 0 50%/48px 100% repeat-x;animation:mv 1.1s linear infinite}
+.bad .tube::before{content:"";position:absolute;top:0;bottom:0;left:10px;width:calc(50% - 14px);background:radial-gradient(circle at center,#b2654c 0 10.5px,transparent 11px) 0 50%/24px 100% repeat-x;animation:stuck 1.65s ease-in-out infinite alternate}
+.block{position:absolute;top:0;bottom:0;left:50%;width:18px;border-radius:4px;background:var(--fc)}
+.hint{display:flex;align-items:center;justify-content:center;gap:12px;height:48px;color:var(--fc)}
+.good .hint svg{width:40px;height:20px;animation:nudge 1.1s ease-in-out infinite}
+.bad .hint span{width:8px;height:8px;border-radius:50%;background:var(--fc);animation:dots 1.65s ease-in-out infinite}
+.bad .hint span:nth-child(2){animation-delay:.275s}.bad .hint span:nth-child(3){animation-delay:.55s}
+ul{list-style:none;border-top:1px solid #ebe7df}
+li{display:flex;align-items:center;gap:14px;padding:15px 2px;border-bottom:1px solid #ebe7df;font-size:23px;font-weight:600;line-height:1.3;color:#1d2b27}
+li:last-child{border-bottom:0}
+li::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:var(--fc)}
+.foot{position:absolute;left:64px;right:64px;bottom:30px;height:262px;display:flex;align-items:center;gap:30px}
+.foot p{flex:1;font-size:47px;line-height:1.15;font-weight:700;letter-spacing:-0.015em}
+.foot p em{font-style:normal;color:#b8862a}
+.foot img.b{height:262px;margin-right:70px;filter:drop-shadow(0 14px 18px rgba(22,63,51,.18))}
+@keyframes mv{to{transform:translateX(48px)}}
+@keyframes stuck{from{transform:translateX(0)}to{transform:translateX(6px)}}
+@keyframes nudge{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@keyframes dots{0%,100%{opacity:.25}40%{opacity:1}}
+</style></head><body>
+<div class="frame">
+  <h1>Why lumps keep showing up<br><em>as he slows down.</em></h1>
+  <p class="sub">Lymph has no heart to pump it. It moves when your dog moves, so when he slows down, flow can slow too.</p>
+  <div class="flow">
+    <div class="card good">
+      <div class="pill"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Flowing lymph</div>
+      <div class="tube"></div>
+      <div class="hint"><svg viewBox="0 0 32 16"><path d="M2 8h26M21 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <ul><li>Fluid keeps moving</li><li>Waste carried away steadily</li><li>Energy for walks and play</li></ul>
+    </div>
+    <div class="card bad">
+      <div class="pill"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>Sluggish lymph</div>
+      <div class="tube"><span class="block"></span></div>
+      <div class="hint"><span></span><span></span><span></span></div>
+      <ul><li>Fluid moves more slowly</li><li>Waste cleared less efficiently</li><li>Stiffness after rest</li></ul>
+    </div>
+  </div>
+</div>
+<div class="foot">
+  <p>Seven herbs, traditionally<br>used to <em>support healthy<br>lymph flow.</em></p>
+  <img class="b" src="bottle.png" alt="">
+</div>
+</body></html>
