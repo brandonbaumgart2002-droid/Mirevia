@@ -256,7 +256,7 @@
                         {%- if tier_img != blank -%}{{ tier_img | image_url: width: 180 | image_tag: alt: '', class: 'lp-tier__img', width: 90, height: 90, loading: 'lazy' }}{%- endif -%}
                       </span>
                       <span class="lp-tier__mid">
-                        <span class="lp-tier__name">{{ variant.title | escape }}{%- if save_pct > 0 %} <span class="lp-tier__save">Save {{ save_pct }}%</span>{%- endif -%}</span>
+                        <span class="lp-tier__name">{{ variant.title | escape }}</span>
                         <span class="lp-tier__note">
                           {%- if block.settings[note_key] != blank -%}{{ block.settings[note_key] | escape }}{%- else -%}{{ days }}-day supply{%- endif -%}
                         </span>

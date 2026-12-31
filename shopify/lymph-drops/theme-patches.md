@@ -179,3 +179,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - Comment under the buy box (block `comment_15`, which exists only in the theme because it was added in the editor): changed to Susan Mitchell's review, word for word, with her photo `shopify://shop_images/lymphur-review-susan-mitchell.jpg` (MediaImage 47764651606296). The user confirmed she is a real customer and consented. The featured-review block review_8 stays empty and hidden.
 - Bundle tiers: the note now shows only "N-day supply". A per-bottle price (`.lp-tier__per`, rounded) is shown under the crossed-out price.
 - The 3-bottle BXGY discount now covers only the Massage Brush (get 1). The eBook is $0, so it needs no discount.
+- Bundle tiles: the "Save X%" pill next to the bundle name is removed.
