@@ -185,3 +185,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - eBook product image replaced in place with a transparent PNG (MediaImage 47764595474712). The CDN filename still ends in .jpg, but the file is served as an RGBA PNG.
 - Comparison 1:1 image: the headline now matches the other gallery images (Poppins 700 at 60px, second line in leaf green #2f6b55, not italic, ending with a period). The background is #f4efe4, as in the flow image. Replaced in place, so the gallery position is unchanged.
 - Comparison 1:1 image: the headline is now "Why chews and powders didn't help. / They weren't made for the drain." at 52px. Replaced in place, with the alt text updated.
+- Comparison 1:1 image: the headline is now "Lymphur vs. / what you've already tried." at 62px, echoing the old vs-tried image. Replaced in place.
