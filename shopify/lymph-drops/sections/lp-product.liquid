@@ -258,7 +258,7 @@
                       <span class="lp-tier__mid">
                         <span class="lp-tier__name">{{ variant.title | escape }}{%- if save_pct > 0 %} <span class="lp-tier__save">Save {{ save_pct }}%</span>{%- endif -%}</span>
                         <span class="lp-tier__note">
-                          {%- if block.settings[note_key] != blank -%}{{ block.settings[note_key] | escape }}{%- else -%}{{ days }}-day supply · {{ variant.price | divided_by: days | money }}/day{%- endif -%}
+                          {%- if block.settings[note_key] != blank -%}{{ block.settings[note_key] | escape }}{%- else -%}{{ days }}-day supply{%- endif -%}
                         </span>
                         {%- unless variant.available -%}<span class="lp-tier__note">Sold out</span>{%- endunless -%}
                       </span>
@@ -266,6 +266,8 @@
                         <span class="lp-tier__now">{{ variant.price | money }}</span>
                         {%- if save_pct > 0 -%}
                           <s class="lp-tier__was"><span class="lp-visually-hidden">{{ was_label }}</span>{{ was | money }}</s>
+                        {%- endif -%}
+                        {%- if n > 1 or save_pct > 0 -%}<span class="lp-tier__per">{{ variant.price | times: 1.0 | divided_by: n | round | money }}/bottle</span>
                         {%- endif -%}
                       </span>
                     </label>
