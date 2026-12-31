@@ -528,10 +528,12 @@
         "heading": "Support the drain, [don’t just watch the lump]",
         "col_us": "Mirevia Pet Drops",
         "col_a": "Wait and see",
-        "col_b": "Chews & tablets",
+        "col_b": "Mushroom powder",
         "tone": "sage",
         "pad_top": 64,
-        "pad_bottom": 64
+        "pad_bottom": 64,
+        "img_a": "shopify://shop_images/lymphur-compare-prebiotic-v2.jpg",
+        "img_b": "shopify://shop_images/lymphur-compare-mushroom-v2.jpg"
       },
       "blocks": {
         "row_1": {

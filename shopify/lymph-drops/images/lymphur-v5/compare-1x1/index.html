@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;background:#f7f2e8;font-family:Poppins,sans-serif;color:#1d2b27;overflow:hidden}
+.wrap{padding:84px 54px 0}
+h1{font-weight:700;font-size:52px;line-height:1.08;letter-spacing:-.02em;color:#163f33;text-align:center}
+h1 em{font-family:Fraunces,serif;font-style:italic;font-weight:500;color:#b8922f;letter-spacing:-.01em}
+.card{margin-top:44px;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(22,63,51,.08);display:grid;grid-template-columns:1fr 192px 200px 214px}
+.hd{height:226px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;gap:12px;border-bottom:1.5px solid #ece5d6}
+.hd img{width:140px;height:140px;object-fit:cover;border-radius:22px;background:#f3ecdf}
+.hd span{font-weight:700;font-size:20px;white-space:nowrap;letter-spacing:-.01em;text-align:center;line-height:1.1}
+.us{background:#163f33;color:#fff}
+.us img{background:#fff}
+.f{font-weight:600;font-size:22.5px;line-height:1.25;letter-spacing:-.01em;padding:0 22px 0 32px;display:flex;align-items:center;height:112px;border-bottom:1.5px solid #ece5d6}
+.c{display:flex;align-items:center;justify-content:center;height:112px;border-bottom:1.5px solid #ece5d6}
+.c.u{background:#e9f3ec}
+.last{border-bottom:0}
+.y,.n{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.y{background:#163f33}.n{background:#d9d2c3}
+.y svg,.n svg{width:24px;height:24px}
+</style></head><body><div class="wrap">
+<h1>Support the drain,<br><em>don’t just watch the lump</em></h1>
+<div class="card" id="card"></div>
+</div>
+<script>
+const Y='<span class="y"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const N='<span class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></span>';
+const rows=[["Something you can start today",1,1,1],["Made to support lymph flow, the body’s drain",1,0,0],["A few drops on any food. Nothing to chew or hide",1,0,0],["Dosed by your dog’s weight",1,1,1],["Comes with a simple monthly measuring routine",1,0,0]];
+let h='<div class="hd"></div><div class="hd us"><img src="us.jpg"><span>Lymphur™</span></div><div class="hd"><img src="chews.jpg"><span>Prebiotic chews</span></div><div class="hd"><img src="mush.jpg"><span>Mushroom powder</span></div>';
+rows.forEach((r,i)=>{const l=i==rows.length-1?' last':'';h+=`<div class="f${l}">${r[0]}</div><div class="c u${l}">${r[1]?Y:N}</div><div class="c${l}">${r[2]?Y:N}</div><div class="c${l}">${r[3]?Y:N}</div>`});
+document.getElementById('card').innerHTML=h;
+</script></body></html>
