@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The 5-Minute Lymph Massage – Lymphur</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --g:#163f33; --leaf:#2f6b55; --cream:#f7f2e8; --gold:#c9a13b; --gold-lt:#e3c46f; --ink:#1d2b27; --mute:#5b6b65; --line:#e3dccd; --mint:#e4eee6; --rust:#a5482f; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Poppins, sans-serif; color: var(--ink); font-size: 11pt; line-height: 1.55; background: #ddd; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--cream); page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.pad { padding: 19mm 20mm 24mm; }
+h1 { font-weight: 700; color: var(--g); font-size: 30pt; line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-weight: 700; color: var(--g); font-size: 24pt; line-height: 1.15; letter-spacing: -0.015em; margin-bottom: 5mm; }
+h3 { font-weight: 600; color: var(--g); font-size: 13.5pt; line-height: 1.3; margin: 0 0 2mm; }
+p { margin: 0 0 3.6mm; }
+.serif { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 400; }
+.kicker { font-size: 9pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--leaf); margin-bottom: 3mm; }
+.lede { font-size: 12.4pt; line-height: 1.5; color: var(--ink); margin-bottom: 5mm; }
+.foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; color: var(--mute); border-top: 1px solid var(--line); padding-top: 3mm; }
+.foot img { height: 5.2mm; }
+ul.ticks, ul.dots, ul.cross { list-style: none; margin: 0 0 4mm; }
+ul.ticks li, ul.dots li, ul.cross li { position: relative; padding-left: 7.5mm; margin-bottom: 2.4mm; }
+ul.dots li::before { content: ""; position: absolute; left: 1mm; top: 2.3mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--gold); }
+ul.ticks li::before { content: "✓"; position: absolute; left: 0.5mm; top: 0; color: var(--leaf); font-weight: 700; }
+ul.cross li::before { content: "✕"; position: absolute; left: 0.5mm; top: 0; color: var(--rust); font-weight: 700; }
+.box { background: #fff; border-radius: 5mm; padding: 5mm 6mm; margin-bottom: 4mm; }
+.box.mint { background: var(--mint); }
+.box.green { background: var(--g); color: var(--cream); }
+.box.green h3 { color: var(--gold-lt); }
+.box.warn { background: #f6e6df; border-left: 2mm solid var(--rust); }
+.box.warn h3 { color: var(--rust); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.tip { display: flex; gap: 4mm; align-items: flex-start; background: var(--mint); border-radius: 4mm; padding: 4.5mm 6mm; font-size: 10.8pt; line-height: 1.5; }
+.tip b { color: var(--g); }
+.tip .t { flex: none; font-weight: 700; color: var(--cream); background: var(--leaf); border-radius: 99px; font-size: 8.5pt; letter-spacing: .08em; padding: 1mm 3mm; margin-top: .6mm; }
+
+/* cover */
+.cover { background: var(--g); }
+.cover .photo { position: absolute; inset: 0 0 auto 0; height: 182mm; background: url(img/cover.jpg) center 40%/cover; }
+.cover .photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30mm; background: linear-gradient(to bottom, rgba(22,63,51,0), var(--g)); }
+.cover .gift { position: absolute; top: 14mm; right: 14mm; background: var(--gold); color: var(--g); font-weight: 700; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; padding: 2.4mm 4.5mm; border-radius: 99px; }
+.cover .txt { position: absolute; left: 20mm; right: 20mm; top: 178mm; color: var(--cream); }
+.cover .txt img { height: 10mm; margin-bottom: 8mm; }
+.cover h1 { color: var(--cream); font-size: 38pt; line-height: 1.04; }
+.cover h1 .serif { color: var(--gold-lt); font-size: 36pt; }
+.cover .sub { margin-top: 6mm; font-size: 13.5pt; line-height: 1.5; color: #e9e3d3; max-width: 150mm; }
+
+/* toc */
+.toc { list-style: none; margin-top: 3mm; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+.toc li { display: flex; justify-content: space-between; padding: 2.4mm 0; font-size: 10pt; border-bottom: 1px solid var(--line); font-weight: 500; }
+.toc li span:last-child { color: var(--leaf); font-weight: 600; }
+
+/* step pages */
+.step .ph { height: 128mm; background-size: cover; background-position: center; position: relative; }
+.step .num { position: absolute; left: 20mm; bottom: -11mm; width: 22mm; height: 22mm; border-radius: 50%; background: var(--g); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 0 2mm var(--cream); }
+.step .num small { font-size: 6.8pt; letter-spacing: .16em; font-weight: 600; color: var(--gold-lt); line-height: 1; }
+.step .num b { font-size: 21pt; line-height: 1.05; }
+.step .body { padding: 17mm 20mm 0; }
+.step .meta { display: flex; gap: 3mm; margin: 0 0 4.5mm; }
+.chip { font-size: 9pt; font-weight: 600; color: var(--g); background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 1mm 3.4mm; }
+.step ol { margin: 0 0 4.5mm 5mm; padding-left: 2mm; }
+.step ol li { margin-bottom: 2.2mm; padding-left: 1mm; }
+.step ol li::marker { color: var(--leaf); font-weight: 700; }
+
+/* node map */
+.map { background: #fff; border-radius: 5mm; padding: 4mm; margin-bottom: 4mm; }
+.map img { width: 100%; max-height: 74mm; object-fit: contain; display: block; }
+.credit { font-size: 7.5pt; color: var(--mute); margin-top: 1.5mm; }
+table.nodes { width: 100%; border-collapse: collapse; font-size: 10.6pt; }
+table.nodes td { padding: 1.8mm 2mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.nodes td:first-child { width: 9mm; }
+.pin { display: inline-flex; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--g); color: var(--cream); font-size: 8.5pt; font-weight: 700; align-items: center; justify-content: center; }
+
+/* glance */
+.glance { list-style: none; counter-reset: s; }
+.glance li { display: grid; grid-template-columns: 15mm 1fr 22mm; gap: 4mm; align-items: center; background: #fff; border-radius: 4mm; padding: 4.2mm 5mm; margin-bottom: 3mm; }
+.glance li .n { width: 12mm; height: 12mm; border-radius: 50%; background: var(--g); color: var(--cream); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14pt; }
+.glance li h3 { margin: 0; font-size: 12.5pt; }
+.glance li p { margin: 0; font-size: 10pt; color: var(--mute); line-height: 1.45; }
+.glance li .tm { text-align: right; font-weight: 600; color: var(--leaf); font-size: 10.5pt; }
+
+/* trackers */
+table.track { width: 100%; border-collapse: collapse; font-size: 9.5pt; background: #fff; border-radius: 4mm; overflow: hidden; }
+table.track th { background: var(--g); color: var(--cream); font-weight: 600; text-align: left; padding: 2.6mm 3mm; font-size: 9pt; }
+table.track td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0 3mm; height: 11.6mm; }
+table.track td:last-child { border-right: 0; }
+table.log td { height: 6.5mm; text-align: center; }
+table.log td:first-child { text-align: left; font-weight: 500; color: var(--mute); }
+table.log tr.wk td { background: var(--mint); color: var(--g); font-weight: 700; text-align: left; height: 6mm; font-size: 9pt; letter-spacing: .06em; }
+.cb { display: inline-block; width: 4mm; height: 4mm; border: 1.3px solid #b9b19f; border-radius: 1mm; }
+
+/* back */
+.back { background: var(--g); color: var(--cream); }
+.back h2 { color: var(--cream); }
+.back .habit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin: 6mm 0 9mm; }
+.back .habit div { background: rgba(255,255,255,.07); border: 1px solid rgba(227,196,111,.35); border-radius: 5mm; padding: 6mm 5mm; text-align: center; }
+.back .habit b { display: block; color: var(--gold-lt); font-size: 22pt; line-height: 1; margin-bottom: 2mm; }
+.back .habit span { display: block; font-weight: 600; font-size: 12pt; }
+.back .habit small { display: block; color: #cfd8cf; font-size: 9.5pt; line-height: 1.45; margin-top: 1.5mm; }
+.back .disc { font-size: 8.6pt; line-height: 1.55; color: #bfcbc3; border-top: 1px solid rgba(247,242,232,.18); padding-top: 5mm; }
+.back .logo { height: 12mm; margin-bottom: 9mm; }
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="photo"></div>
+  <div class="gift">Free gift</div>
+  <div class="txt">
+    <img src="img/logo-light.svg" alt="Lymphur">
+    <h1>The 5-Minute<br><span class="serif">Lymph Massage</span></h1>
+    <p class="sub">A gentle nightly routine for your senior dog: six simple steps, safe pressure, and trackers to keep alongside his vet check-ups.</p>
+  </div>
+</section>
+
+<!-- 2 WELCOME -->
+<section class="page"><div class="pad">
+  <p class="kicker">Welcome</p>
+  <h2>Five quiet minutes, <span class="serif">every evening</span></h2>
+  <p class="lede">If you’re reading this, you probably already spend part of each evening with your hand on your dog’s side, feeling for the lumps you’ve been told to “just watch”.</p>
+  <p>This guide turns that moment into something you can <b>do</b>. It’s a gentle, step-by-step massage that works with your dog’s lymphatic system, the body’s drainage network, using the lightest touch. It takes about five minutes, fits neatly after dinner, and most dogs come to love it.</p>
+  <p>You don’t need any training or special equipment. Just your hands, a soft rug and a calm moment.</p>
+  <div class="box mint">
+    <h3>How to use this guide</h3>
+    <ul class="dots">
+      <li>Read <b>Safety first</b> (page 4) before you begin.</li>
+      <li>Learn the five lymph node spots (page 6). Every stroke flows towards them.</li>
+      <li>Try the six steps tonight. The one-page summary (page 13) is handy to print.</li>
+      <li>Use the lump tracker and the 4-week log to see the bigger picture, and take them to his check-ups.</li>
+    </ul>
+  </div>
+  <h3 style="margin-top:4mm">Contents</h3>
+  <ul class="toc">
+    <li><span>Why lymph needs a little help</span><span>3</span></li>
+    <li><span>Safety first</span><span>4</span></li>
+    <li><span>Getting ready</span><span>5</span></li>
+    <li><span>The five lymph node spots</span><span>6</span></li>
+    <li><span>The routine, step by step</span><span>7–12</span></li>
+    <li><span>The routine at a glance</span><span>13</span></li>
+    <li><span>Lump tracker</span><span>14</span></li>
+    <li><span>Your 4-week log</span><span>15</span></li>
+  </ul>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>2</span></div></section>
+
+<!-- 3 WHY -->
+<section class="page"><div class="pad">
+  <p class="kicker">The why</p>
+  <h2>Why lymph needs <span class="serif">a little help</span></h2>
+  <p class="lede">Your dog’s lymphatic system is a network of fine vessels and small filters (lymph nodes) that collect fluid, waste and immune cells from the tissues and carry them back into the bloodstream.</p>
+  <div class="box green">
+    <h3>Lymph has no pump</h3>
+    <p style="margin:0">Blood has the heart. Lymph doesn’t. It moves when the body moves: muscles squeezing as he walks, his chest rising as he breathes, his skin shifting as he stretches and rolls.</p>
+  </div>
+  <p>That’s why lymph flow tends to slow as dogs get older. Shorter walks, longer naps and stiffer joints all mean less of the everyday movement that keeps it going.</p>
+  <p>Gentle massage is a simple way to add some of that movement back. Light, slow strokes move the skin and the tissue just beneath it, the layer where the smallest lymph vessels sit, and guide fluid towards the nodes where it’s naturally filtered.</p>
+  <h3 style="margin-top:5mm">What a nightly massage can do</h3>
+  <ul class="ticks">
+    <li><b>Support healthy lymph flow</b>, especially on days he hasn’t moved much.</li>
+    <li><b>Help him relax</b>. Many dogs sigh, soften and drift off by step four.</li>
+    <li><b>Help you know his body</b>. Feeling the same areas every night makes it easier to spot anything new, so you can show your vet sooner.</li>
+    <li><b>Give you a calm routine together</b> at the end of the day.</li>
+  </ul>
+  <div class="tip"><span class="t">NOTE</span><span>Massage supports your dog’s natural processes. It isn’t a treatment for lumps or any condition, and it never replaces veterinary care.</span></div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>3</span></div></section>
+
+<!-- 4 SAFETY -->
+<section class="page"><div class="pad">
+  <p class="kicker">Before you begin</p>
+  <h2>Safety <span class="serif">first</span></h2>
+  <p class="lede">Lymphatic massage uses the lightest touch of any massage. Gentle is the whole point, and the rules below keep it that way.</p>
+  <div class="box warn">
+    <h3>Check with your vet before starting if your dog…</h3>
+    <ul class="dots" style="margin:0">
+      <li>has a heart condition, kidney disease or fluid build-up (swelling in the legs or belly)</li>
+      <li>has been diagnosed with cancer or any lump your vet hasn’t checked yet</li>
+      <li>has had surgery in the last few weeks, or has stitches or a drain</li>
+      <li>is pregnant, unwell, has a fever, or is on ongoing medication</li>
+    </ul>
+  </div>
+  <div class="grid2">
+    <div class="box">
+      <h3>Always</h3>
+      <ul class="ticks" style="margin:0">
+        <li>Use feather-light pressure</li>
+        <li>Stroke towards the nearest node spot</li>
+        <li>Go slowly, about one stroke every two seconds</li>
+        <li>Let him choose: stop if he moves away</li>
+        <li>Keep his water bowl nearby</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Never</h3>
+      <ul class="cross" style="margin:0">
+        <li>Press, knead or squeeze a lump</li>
+        <li>Massage over wounds, rashes or hot, swollen skin</li>
+        <li>Press hard on the node spots themselves</li>
+        <li>Massage straight after a big meal or hard exercise</li>
+        <li>Keep going if he flinches, growls or stiffens</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box mint" style="margin-bottom:0">
+    <h3>See your vet promptly if you notice</h3>
+    <p style="margin:0">a new lump; a lump that grows quickly, feels hard or fixed, changes shape, bleeds or bothers him; a whole leg or area that looks swollen; or a node spot that feels enlarged, firm or uneven. Only a vet can tell what a lump is, usually with a quick needle test.</p>
+  </div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>4</span></div></section>
+
+<!-- 5 GETTING READY -->
+<section class="page"><div class="pad">
+  <p class="kicker">Getting ready</p>
+  <h2>The right time, place <span class="serif">and touch</span></h2>
+  <div class="grid2">
+    <div class="box"><h3>When</h3><p style="margin:0">About an hour after dinner, when he’s naturally winding down. The same time every day helps him learn the routine, and he’ll start coming to find you.</p></div>
+    <div class="box"><h3>Where</h3><p style="margin:0">A soft rug or his bed, somewhere quiet and warm. Let him lie on his side, or however he’s comfortable. Sit or kneel beside him.</p></div>
+    <div class="box"><h3>How long</h3><p style="margin:0">About 5 minutes in total. Start with just steps 1 and 2 for the first few nights if he’s unsure, then build up.</p></div>
+    <div class="box"><h3>How often</h3><p style="margin:0">Once a day, at least five days a week. A short daily habit beats a long session once a week.</p></div>
+  </div>
+  <div class="box green">
+    <h3>The right pressure</h3>
+    <p>Imagine stroking a soap bubble without popping it, or use about the weight of a coin resting on your palm. You’re moving the <b>skin</b>, not the muscle underneath.</p>
+    <p style="margin:0">If you can feel bone or muscle under your fingers, ease off. Lymph vessels sit just under the skin, and too much pressure actually flattens them.</p>
+  </div>
+  <div class="box">
+    <h3>The right direction</h3>
+    <p style="margin:0">Every stroke flows <b>towards the nearest node spot</b>, and from the outside of the body towards the middle: from the face towards the neck, from the paws up towards the body, from the sides towards the armpits and groin. Lift your hand off and return to the start; don’t rub back and forth.</p>
+  </div>
+  <div class="tip"><span class="t">TIP</span><span><b>Read his signals.</b> Soft eyes, slow breathing, a big sigh or stretching out means “keep going”. Licking his lips, turning his head away or getting up means “that’s enough for tonight”.</span></div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>5</span></div></section>
+
+<!-- 6 NODES -->
+<section class="page"><div class="pad">
+  <p class="kicker">Know the map</p>
+  <h2>The five lymph <span class="serif">node spots</span></h2>
+  <p>A dog’s lymph drains through about ten regions of the body, each with its own nearby group of nodes. You don’t need to remember them all: for a home massage, five easy-to-find spots are enough. They’re where your strokes finish.</p>
+  <div class="map"><img src="img/lymphmap.jpg" alt="Map of a dog's lymphatic drainage regions">
+    <div class="credit">The coloured zones (1–10) are the drainage regions of the body. The five numbered spots below are the ones you’ll use. Illustration: H. Suami et al., <i>PLoS ONE</i> (2013), CC BY 4.0.</div></div>
+  <table class="nodes">
+    <tr><td><span class="pin">1</span></td><td><b>Under the jaw.</b> Just behind the corner of the jawbone, on each side. Drains the face and mouth.</td></tr>
+    <tr><td><span class="pin">2</span></td><td><b>In front of the shoulder.</b> In the soft dip where the neck meets the front of the shoulder blade. Drains the neck and front of the body.</td></tr>
+    <tr><td><span class="pin">3</span></td><td><b>The armpit.</b> Deep in the fold behind each front leg. Drains the chest, front legs and front half of the sides.</td></tr>
+    <tr><td><span class="pin">4</span></td><td><b>The groin.</b> In the fold where each back leg meets the belly. Drains the belly, back half of the sides and back legs.</td></tr>
+    <tr><td><span class="pin">5</span></td><td><b>Behind the knee.</b> In the hollow at the back of each hind knee. Drains the lower back legs and paws.</td></tr>
+  </table>
+  <div class="tip" style="margin-top:4mm"><span class="t">TIP</span><span>Healthy nodes are small, soft and hard to find, and that’s normal. Rest a hand over each spot rather than pressing. If one feels bigger, firmer or different from the other side, note it in your tracker and tell your vet.</span></div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>6</span></div></section>
+
+<!-- 7 STEP 1 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step1.jpg);background-position:center 45%"><div class="num"><small>STEP</small><b>1</b></div></div>
+  <div class="body">
+    <p class="kicker">Settle in</p>
+    <h2>Long, slow <span class="serif">welcome strokes</span></h2>
+    <div class="meta"><span class="chip">About 1 minute</span><span class="chip">Whole body</span></div>
+    <ol>
+      <li>Sit beside him and rest one flat, open hand on the back of his head for a few breaths.</li>
+      <li>Stroke slowly from the back of his head, along his neck and back, all the way to the base of his tail.</li>
+      <li>Lift your hand off, return to his head and repeat 6–8 times. Breathe slowly yourself. Dogs pick up on it.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>This step tells him what’s coming. Using the same words each night (“massage time”) helps him settle faster as the weeks go on.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>7</span></div>
+</section>
+
+<!-- 8 STEP 2 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step2.jpg);background-position:center 50%"><div class="num"><small>STEP</small><b>2</b></div></div>
+  <div class="body">
+    <p class="kicker">Neck and jaw</p>
+    <h2>Tiny circles, <span class="serif">then a sweep</span></h2>
+    <div class="meta"><span class="chip">About 1 minute</span><span class="chip">Node spots 1 and 2</span></div>
+    <ol>
+      <li>Rest your fingertips flat just behind the corner of his jaw (spot 1).</li>
+      <li>Make 5 tiny, slow circles that just move the skin, as light as stroking a soap bubble.</li>
+      <li>Then sweep gently down the side of his neck to the soft dip in front of his shoulder (spot 2).</li>
+      <li>Repeat 3 times. You’ll do the other side when he turns over after step 5.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>The neck is where many dogs relax the most. If he leans into your hand, slow down rather than pressing harder.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>8</span></div>
+</section>
+
+<!-- 9 STEP 3 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step3.jpg);background-position:center 45%"><div class="num"><small>STEP</small><b>3</b></div></div>
+  <div class="body">
+    <p class="kicker">Shoulders and chest</p>
+    <h2>Sweep towards <span class="serif">the armpit</span></h2>
+    <div class="meta"><span class="chip">About 1 minute</span><span class="chip">Node spots 2 and 3</span></div>
+    <ol>
+      <li>Place your flat palm just in front of his shoulder.</li>
+      <li>Sweep slowly down and back over the shoulder, finishing at the fold behind his front leg (spot 3).</li>
+      <li>Next, stroke from the middle of his chest outwards towards the same armpit.</li>
+      <li>Do 5 of each, lifting your hand between strokes.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>The chest and armpits are common places for soft lumps in older dogs. Stroke around any lump, never over it, and note anything new in your tracker.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>9</span></div>
+</section>
+
+<!-- 10 STEP 4 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step4.jpg);background-position:center 45%"><div class="num"><small>STEP</small><b>4</b></div></div>
+  <div class="body">
+    <p class="kicker">Sides and belly</p>
+    <h2>Split the body <span class="serif">in two</span></h2>
+    <div class="meta"><span class="chip">1–2 minutes</span><span class="chip">Node spots 3 and 4</span></div>
+    <ol>
+      <li>Imagine a line around his middle, just behind the ribs.</li>
+      <li><b>Front half:</b> with both hands flat, stroke along his ribs forwards, towards the armpit (spot 3).</li>
+      <li><b>Back half:</b> stroke backwards and down, towards the groin (spot 4).</li>
+      <li>Do 5 long strokes for each half. Add a few feather-light belly strokes only if he enjoys them.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>Keep strokes long and unhurried. If you have the Gentle Massage Brush, its soft flat side works beautifully here.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>10</span></div>
+</section>
+
+<!-- 11 STEP 5 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step5.jpg);background-position:center 55%"><div class="num"><small>STEP</small><b>5</b></div></div>
+  <div class="body">
+    <p class="kicker">Back legs</p>
+    <h2>From the paw, <span class="serif">upwards</span></h2>
+    <div class="meta"><span class="chip">About 1 minute</span><span class="chip">Node spots 4 and 5</span></div>
+    <ol>
+      <li>Work in short sections, starting close to the body: first stroke from his thigh up to the groin (spot 4).</li>
+      <li>Then from just below the knee up to the hollow behind it (spot 5), and on up to the groin.</li>
+      <li>Finally, from just above the paw all the way up. Each stroke ends higher than it started.</li>
+      <li>Do 3–4 strokes per section, then let him turn over and repeat steps 2–5 on his other side.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>Clearing the areas closest to the body first, then working outwards, is how lymph therapists do it. It makes room for fluid from further down the leg.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>11</span></div>
+</section>
+
+<!-- 12 STEP 6 -->
+<section class="page step">
+  <div class="ph" style="background-image:url(img/step6.jpg);background-position:center 40%"><div class="num"><small>STEP</small><b>6</b></div></div>
+  <div class="body">
+    <p class="kicker">Finish</p>
+    <h2>Stretch, drink <span class="serif">and move</span></h2>
+    <div class="meta"><span class="chip">About 1 minute</span><span class="chip">Whole body</span></div>
+    <ol>
+      <li>Finish with 3–5 slow welcome strokes from head to tail, just like step 1.</li>
+      <li>Let him get up in his own time. Many dogs have a big stretch.</li>
+      <li>Offer fresh water.</li>
+      <li>If he’s up for it, a gentle few minutes of walking, even around the garden, keeps lymph moving after the massage.</li>
+    </ol>
+    <div class="tip"><span class="t">TIP</span><span>Finish on a happy note: a calm word, a gentle ear rub. You want him looking forward to tomorrow night.</span></div>
+  </div>
+  <div class="foot"><span>The routine</span><span>12</span></div>
+</section>
+
+<!-- 13 GLANCE -->
+<section class="page"><div class="pad">
+  <p class="kicker">Print me</p>
+  <h2>The routine <span class="serif">at a glance</span></h2>
+  <p>Feather-light pressure. Slow strokes. Always towards the nearest node spot.</p>
+  <ul class="glance">
+    <li><span class="n">1</span><div><h3>Settle in</h3><p>Long, slow strokes from head to tail, 6–8 times.</p></div><span class="tm">1 min</span></li>
+    <li><span class="n">2</span><div><h3>Neck and jaw</h3><p>5 tiny circles behind the jaw, then sweep down to the front of the shoulder. ×3.</p></div><span class="tm">1 min</span></li>
+    <li><span class="n">3</span><div><h3>Shoulders and chest</h3><p>Sweep over the shoulder to the armpit; chest outwards to the armpit. 5 of each.</p></div><span class="tm">1 min</span></li>
+    <li><span class="n">4</span><div><h3>Sides and belly</h3><p>Front half towards the armpit, back half towards the groin. 5 long strokes each.</p></div><span class="tm">1–2 min</span></li>
+    <li><span class="n">5</span><div><h3>Back legs</h3><p>Thigh to groin, knee upwards, then paw all the way up. Turn over and repeat 2–5.</p></div><span class="tm">1 min</span></li>
+    <li><span class="n">6</span><div><h3>Finish</h3><p>3–5 welcome strokes, fresh water, and a gentle short walk if he’s keen.</p></div><span class="tm">1 min</span></li>
+  </ul>
+  <div class="box warn" style="margin-top:4mm">
+    <h3>Stop and call your vet if…</h3>
+    <p style="margin:0">he shows pain, a lump is new, growing, hard, hot or bleeding, or any area looks swollen.</p>
+  </div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>13</span></div></section>
+
+<!-- 14 LUMP TRACKER -->
+<section class="page"><div class="pad">
+  <p class="kicker">Tracker</p>
+  <h2>Lump <span class="serif">tracker</span></h2>
+  <p>Once a week, note each lump you know about. Measure it with a soft sewing tape, or photograph it next to a coin in the same light. Take this page to every check-up: it gives your vet the full picture.</p>
+  <table class="track">
+    <tr><th style="width:18%">Date</th><th style="width:24%">Where on his body</th><th style="width:16%">Size</th><th style="width:16%">Soft / firm</th><th>Notes and changes</th></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="tip" style="margin-top:5mm"><span class="t">TIP</span><span>Give each lump a name, like “chest left” or “behind right leg”, so you’re always comparing the same one.</span></div>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>14</span></div></section>
+
+<!-- 15 LOG -->
+<section class="page"><div class="pad" style="padding-top:18mm">
+  <p class="kicker">Tracker</p>
+  <h2 style="margin-bottom:3mm">Your 4-week <span class="serif">log</span></h2>
+  <p style="margin-bottom:4mm">Tick each one off as you go. After four weeks, look back at the notes: small changes in energy and comfort are easier to see on paper.</p>
+  <table class="track log">
+    <tr><th style="width:15%">Day</th><th style="width:14%;text-align:center">Drops</th><th style="width:14%;text-align:center">Massage</th><th style="width:14%;text-align:center">Walk</th><th>Energy, mood, notes</th></tr>
+    <tr class="wk"><td colspan="5">WEEK 1</td></tr>
+    <tr><td>Mon</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Tue</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Wed</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Thu</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Fri</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sat</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sun</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr class="wk"><td colspan="5">WEEK 2</td></tr>
+    <tr><td>Mon</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Tue</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Wed</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Thu</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Fri</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sat</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sun</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr class="wk"><td colspan="5">WEEK 3</td></tr>
+    <tr><td>Mon</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Tue</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Wed</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Thu</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Fri</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sat</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sun</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr class="wk"><td colspan="5">WEEK 4</td></tr>
+    <tr><td>Mon</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Tue</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Wed</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Thu</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Fri</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sat</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+    <tr><td>Sun</td><td><span class="cb"></span></td><td><span class="cb"></span></td><td><span class="cb"></span></td><td></td></tr>
+  </table>
+</div>
+<div class="foot"><span>The 5-Minute Lymph Massage</span><span>15</span></div></section>
+
+<!-- 16 BACK -->
+<section class="page back"><div class="pad" style="padding-top:30mm">
+  <img class="logo" src="img/logo-light.svg" alt="Lymphur">
+  <p class="kicker" style="color:var(--gold-lt)">Make it a habit</p>
+  <h2>One evening routine, <span class="serif" style="color:var(--gold-lt)">three small steps</span></h2>
+  <p style="color:#e9e3d3">The best routines are the ones you don’t have to think about. Tie the massage to dinner and it becomes part of every evening.</p>
+  <div class="habit">
+    <div><b>1</b><span>Drops at dinner</span><small>A few Lymphur drops on his food, every day.</small></div>
+    <div><b>2</b><span>Five-minute massage</span><small>When he winds down, about an hour later.</small></div>
+    <div><b>3</b><span>A gentle stroll</span><small>A few easy minutes of movement to finish.</small></div>
+  </div>
+  <div class="box" style="background:rgba(255,255,255,.07);color:var(--cream);border:1px solid rgba(227,196,111,.35)">
+    <h3 style="color:var(--gold-lt)">Questions?</h3>
+    <p style="margin:0">We’re happy to help. Reach us any time through the contact page at <b>lymphur.com</b>.</p>
+  </div>
+  <div style="position:absolute;left:20mm;right:20mm;bottom:16mm">
+    <p class="disc">This guide shares general information about gentle home massage for dogs. It is not veterinary advice and is not intended to diagnose, treat, cure or prevent any disease. Lymphur is a herbal supplement that supports healthy lymphatic function; individual results vary. Always have new or changing lumps checked by your vet, and check with your vet before starting massage if your dog has a health condition, has had recent surgery or is pregnant. Stop if your dog shows any discomfort. © Lymphur™.</p>
+  </div>
+</div></section>
+
+</body></html>
