@@ -165,3 +165,5 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - The local copy of templates/product.lymph-drops.json is stale; the theme copy is the source of truth.
 - Pre-lander v2 `image_pair_20` left image ("A few drops on dinner"): `lymphur-pl-drops-before.png`, an evening phone photo in the same kitchen as `lymphur-pl-bowl.jpg`, with Diane's hands adding drops while Buster waits. v1 still uses `lymphur-dropper-v5.png` there.
 - Pre-lander v2 disclaimer: the dramatised-story line is shortened to "Story and images are illustrative." (kept on purpose: the story and photos are not real customers).
+- Header and footer logo: the paw is replaced by the Labrador-head emblem, traced to vector from the v5 packaging. Shopify Files `lymphur-logo-v5.svg` and `lymphur-logo-light-v5.svg`; `sections/header.liquid` (lines 659 and 704) and `sections/lymphur-footer.liquid` (line 24) now use `| file_url`.
+- Pre-lander v2: the "what I tried" photo is now `lymphur-pl-tried-v5.jpg`, the user's photo. The masthead "Advertorial" badge is blanked (`masthead_badge: ""`). v1 is unchanged.

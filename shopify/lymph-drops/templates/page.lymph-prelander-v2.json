@@ -7,7 +7,7 @@
         "body_font": "poppins_n4",
         "cta_link": "/products/lymphur",
         "masthead_title": "Senior Dog Journal",
-        "masthead_badge": "Advertorial",
+        "masthead_badge": "",
         "eyebrow": "Senior dog care",
         "headline": "The Hidden Lymphatic Drainage Blockage Causing Your Dog’s Fatty Lumps (And Why Watching It or Cutting It Out Always Fails)",
         "subhead": "When I found the first soft lump on my 9-year-old Lab, watching and waiting felt like doing nothing. Here’s what I started to do that night instead.",
@@ -377,7 +377,7 @@
         "image_tried": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/lymphur-pl-tried.jpg",
+            "image": "shopify://shop_images/lymphur-pl-tried-v5.jpg",
             "alt": "Everything an owner tried for their dog’s lumps, each crossed out in red marker",
             "caption": ""
           }
