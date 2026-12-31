@@ -184,3 +184,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - New 1:1 gallery image `images/lymphur-v5/lymphur-compare-1x1.jpg`, headline "Support the drain, don't just watch the lump" (MediaImage 47764842184984, gallery position 5, after the flow GIF). Source is in compare-1x1/.
 - eBook product image replaced in place with a transparent PNG (MediaImage 47764595474712). The CDN filename still ends in .jpg, but the file is served as an RGBA PNG.
 - Comparison 1:1 image: the headline now matches the other gallery images (Poppins 700 at 60px, second line in leaf green #2f6b55, not italic, ending with a period). The background is #f4efe4, as in the flow image. Replaced in place, so the gallery position is unchanged.
+- Comparison 1:1 image: the headline is now "Why chews and powders didn't help. / They weren't made for the drain." at 52px. Replaced in place, with the alt text updated.
