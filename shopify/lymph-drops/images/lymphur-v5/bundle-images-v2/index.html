@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;overflow:hidden;font-family:Poppins,sans-serif;color:#163f33;position:relative;background:url(bg.png) center/cover}
+.o{position:absolute}
+.o img{display:block}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,45,30,.42) 0,rgba(40,45,30,.18) 45%,rgba(40,45,30,0) 72%);filter:blur(3px)}
+.prod{filter:drop-shadow(14px 10px 16px rgba(60,55,35,.20))}
+.kick{position:absolute;left:64px;top:64px}
+.kick b{display:block;font-size:42px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.kick span{display:block;margin-top:8px;font-size:22px;font-weight:600;color:#2f6b55;letter-spacing:.01em}
+.burst{position:absolute;right:48px;top:40px;width:200px;height:200px}
+.burst svg{position:absolute;inset:0}
+.burst div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4efe4;font-weight:800;font-size:38px;line-height:1.0;letter-spacing:.01em;text-align:center;transform:rotate(-8deg)}
+.gl{position:absolute;display:flex;align-items:center;gap:10px}
+.gl i{flex:none;width:50px;height:50px;border-radius:50%;background:#163f33;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.gl i svg{width:26px;height:26px}
+.gl em{font-style:normal;font-weight:800;font-size:23px;line-height:1.05;color:#163f33;text-transform:uppercase;letter-spacing:.01em}
+.pills{position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:14px}
+.pill{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);border-radius:99px;padding:12px 22px 12px 14px;font-weight:700;font-size:21px;box-shadow:0 4px 14px rgba(40,40,20,.08)}
+.pill i{width:34px;height:34px;border-radius:50%;background:#163f33;display:flex;align-items:center;justify-content:center}
+.pill i svg{width:19px;height:19px}
+</style></head><body>
+<div class="kick"><b id="k1"></b><span id="k2"></span></div>
+<div class="burst"><svg viewBox="0 0 100 100"><path id="star" fill="#163f33"/></svg><div id="bt"></div></div>
+<div id="scene"></div>
+<div class="pills">
+ <div class="pill"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e3c46f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></i>90-day money-back guarantee</div>
+ <div class="pill"><i><svg viewBox="0 0 24 24" fill="none" stroke="#e3c46f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></i>Free global shipping</div>
+</div>
+<script>
+const n=Number(new URLSearchParams(location.search).get('n')||2);
+// 16-point starburst
+let d='';for(let i=0;i<32;i++){const r=i%2?41:50,a=i*Math.PI/16-Math.PI/2;d+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(2)+','+(50+r*Math.sin(a)).toFixed(2);}
+document.getElementById('star').setAttribute('d',d+'Z');
+document.getElementById('bt').innerHTML = n===2?'FREE<br>GIFT':'FREE<br>GIFTS';
+document.getElementById('k1').innerHTML = n+' Bottles';
+document.getElementById('k2').textContent = (n*30)+'-day supply'+(n===3?' · best value':'');
+const S=document.getElementById('scene'); const add=h=>S.insertAdjacentHTML('beforeend',h);
+const gift='<i><svg viewBox="0 0 24 24" fill="none" stroke="#e3c46f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7.5h14V13M12 9v11.5M12 9c-1.6-3.8-5.6-4.3-5.6-1.6C6.4 9 9.6 9 12 9zM12 9c1.6-3.8 5.6-4.3 5.6-1.6C17.6 9 14.4 9 12 9z"/></svg></i>';
+const bw=h=>h*357/971;
+// bottle(x=left, base y, height, z)
+const bottle=(x,base,h,z)=>{add(`<div class="sh" style="left:${x-10}px;top:${base-22}px;width:${bw(h)+40}px;height:44px;z-index:${z}"></div><div class="o prod" style="left:${x}px;top:${base-h}px;z-index:${z}"><img src="bottle.png" style="height:${h}px"></div>`)};
+if(n===2){
+  bottle(120,905,640,2);
+  bottle(320,945,700,3);
+  add(`<div class="sh" style="left:610px;top:900px;width:420px;height:54px;z-index:2"></div><div class="o prod" style="left:590px;top:545px;z-index:2"><img src="ebook.png" style="width:445px;transform:rotate(-3deg)"></div>`);
+  add(`<div class="gl" style="left:640px;top:440px;z-index:6">${gift}<em>Free<br>massage eBook</em></div>`);
+}
+if(n===3){
+  add(`<div class="o prod" style="left:505px;top:318px;z-index:0"><img src="ebook.png" style="width:430px;transform:rotate(-2deg)"></div>`);
+  bottle(40,890,590,1);
+  bottle(318,890,590,1);
+  bottle(170,940,665,3);
+  add(`<div class="sh" style="left:745px;top:925px;width:250px;height:44px;z-index:4"></div><div class="o prod" style="left:745px;top:780px;z-index:4"><img src="brush.png" style="width:245px;transform:rotate(-8deg)"></div>`);
+  add(`<div class="gl" style="left:612px;top:250px;z-index:6">${gift}<em>Free<br>massage eBook</em></div>`);
+  add(`<div class="gl" style="left:770px;top:722px;z-index:6">${gift}<em>Free<br>massage brush</em></div>`);
+}
+</script></body></html>

@@ -75,6 +75,11 @@
           if (on) found = true;
         });
         bundleBox.hidden = !found;
+        if (!found) {
+          const tr = root.querySelector('[data-lp-track]');
+          const first = tr && tr.querySelector('.lp-gallery__slide');
+          if (tr && first) tr.scrollTo({ left: first.offsetLeft - tr.offsetLeft, behavior: 'smooth' });
+        }
       };
       root.querySelectorAll('[data-lp-tier]').forEach((input) => {
         input.addEventListener('change', () => showBundle(Number(input.dataset.tierIndex) || 1));
