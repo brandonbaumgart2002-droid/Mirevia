@@ -63,6 +63,32 @@
     };
     syncGifts();
 
+    // Bundle images: shown over the gallery when a bundle is picked
+    const bundleBox = root.querySelector('[data-lp-bundle]');
+    if (bundleBox) {
+      const hideBundle = () => { bundleBox.hidden = true; };
+      const showBundle = (i) => {
+        let found = false;
+        bundleBox.querySelectorAll('[data-lp-bundle-n]').forEach((el) => {
+          const on = el.dataset.lpBundleN === String(i);
+          el.hidden = !on;
+          if (on) found = true;
+        });
+        bundleBox.hidden = !found;
+      };
+      root.querySelectorAll('[data-lp-tier]').forEach((input) => {
+        input.addEventListener('change', () => showBundle(Number(input.dataset.tierIndex) || 1));
+      });
+      root.querySelectorAll('[data-lp-thumb]').forEach((t) => t.addEventListener('click', hideBundle));
+      const closeBtn = bundleBox.querySelector('[data-lp-bundle-close]');
+      if (closeBtn) closeBtn.addEventListener('click', hideBundle);
+      let startX = null;
+      bundleBox.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      bundleBox.addEventListener('touchmove', (e) => {
+        if (startX !== null && Math.abs(e.touches[0].clientX - startX) > 40) { startX = null; hideBundle(); }
+      }, { passive: true });
+    }
+
     root.querySelectorAll('[data-lp-tier]').forEach((input) => {
       input.addEventListener('change', () => {
         update(variants.find((v) => String(v.id) === input.value));

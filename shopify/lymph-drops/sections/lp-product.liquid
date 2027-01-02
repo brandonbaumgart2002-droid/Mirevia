@@ -70,6 +70,23 @@
           <figure class="lp-gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'lp-placeholder' }}</figure>
         {%- endfor -%}
       </div>
+      {%- assign lp_tiers_block = section.blocks | where: 'type', 'tiers' | first -%}
+      {%- if lp_tiers_block.settings.bundle_img_1 != blank or lp_tiers_block.settings.bundle_img_2 != blank or lp_tiers_block.settings.bundle_img_3 != blank -%}
+        <div class="lp-gallery__bundle" data-lp-bundle hidden>
+          {%- for i in (1..3) -%}
+            {%- assign bkey = 'bundle_img_' | append: i -%}
+            {%- assign bimg = lp_tiers_block.settings[bkey] -%}
+            {%- if bimg != blank -%}
+              <div class="lp-gallery__bundle-item" data-lp-bundle-n="{{ i }}" hidden>
+                {{ bimg | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600' }}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          <button type="button" class="lp-gallery__bundle-close" data-lp-bundle-close aria-label="Back to product photos">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
       {%- if product.media.size > 1 -%}
         <div class="lp-gallery__thumbs" role="group" aria-label="Choose image">
           {%- for media in product.media -%}
@@ -510,7 +527,12 @@
       { "type": "text", "id": "gifts_heading", "label": "Gifts heading", "default": "Unlock free gifts with bundles" },
       { "type": "text", "id": "ship_label", "label": "Free shipping tile", "default": "Free shipping", "info": "Shown unlocked on every bundle. Leave blank to hide." },
       { "type": "product", "id": "gift_2", "label": "Gift unlocked from bundle 2" },
-      { "type": "product", "id": "gift_3", "label": "Gift unlocked from bundle 3" }
+      { "type": "product", "id": "gift_3", "label": "Gift unlocked from bundle 3" },
+      { "type": "header", "content": "Bundle images" },
+      { "type": "paragraph", "content": "Shown over the gallery when a shopper picks that bundle. They are not part of the product gallery." },
+      { "type": "image_picker", "id": "bundle_img_1", "label": "Bundle 1 image" },
+      { "type": "image_picker", "id": "bundle_img_2", "label": "Bundle 2 image" },
+      { "type": "image_picker", "id": "bundle_img_3", "label": "Bundle 3 image" }
     ] },
     { "type": "price", "name": "Price", "limit": 1, "settings": [
       { "type": "text", "id": "save_text", "label": "Saving label", "default": "Save [percent]", "info": "Use [percent] or [amount]." },

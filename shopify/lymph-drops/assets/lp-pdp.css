@@ -692,3 +692,14 @@
 
 /* per-bottle price under the crossed-out price */
 .lp-product .lp-tier__per { display: block; font-size: 12.5px; font-weight: 600; color: #2d6a4f; margin-top: 2px; line-height: 1.2; white-space: nowrap; }
+
+/* Bundle images over the gallery (shown when a bundle tile is picked) */
+.lp-gallery { position: relative; }
+@media (min-width: 990px) { .lp-gallery { position: sticky; } }
+.lp-gallery__bundle { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: 1 / 1; z-index: 4; border-radius: var(--lp-radius); overflow: hidden; background: #f4efe4; animation: lp-bundle-in 0.28s ease; }
+.lp-gallery__bundle[hidden], .lp-gallery__bundle-item[hidden] { display: none; }
+.lp-gallery__bundle-item, .lp-gallery__bundle-item img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.lp-gallery__bundle-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #163f33; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.lp-gallery__bundle-close:focus-visible { outline: 2px solid #163f33; outline-offset: 2px; }
+@keyframes lp-bundle-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lp-gallery__bundle { animation: none; } }

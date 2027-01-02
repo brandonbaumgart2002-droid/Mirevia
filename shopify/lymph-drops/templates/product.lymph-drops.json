@@ -49,7 +49,10 @@
             "gifts_heading": "Bundle & unlock free gifts",
             "ship_label": "Global shipping",
             "gift_2": "the-5-minute-lymph-massage-guide-ebook",
-            "gift_3": "gentle-massage-brush"
+            "gift_3": "gentle-massage-brush",
+            "bundle_img_1": "shopify://shop_images/lymphur-bundle-1.jpg",
+            "bundle_img_2": "shopify://shop_images/lymphur-bundle-2.jpg",
+            "bundle_img_3": "shopify://shop_images/lymphur-bundle-3.jpg"
           }
         },
         "price_6": {

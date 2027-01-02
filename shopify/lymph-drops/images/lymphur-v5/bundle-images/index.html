@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1080px;overflow:hidden;background:#f4efe4;font-family:Poppins,sans-serif;color:#163f33}
+.wrap{padding:56px 60px 0}
+.kick{display:table;margin:0 auto 14px;background:#163f33;color:#f4efe4;font-weight:700;font-size:17px;letter-spacing:.14em;text-transform:uppercase;padding:8px 20px;border-radius:99px}
+h1{font-size:58px;line-height:1.08;font-weight:700;letter-spacing:-.02em;text-align:center}
+h1 em{font-style:normal;color:#2f6b55}
+.stage{position:relative;margin:30px 0 0;height:452px;border-radius:30px;background:radial-gradient(ellipse at 50% 60%,#fffdf8 0,#fbf7ef 45%,#efe7d6 100%);overflow:hidden}
+.stage .floor{position:absolute;left:8%;right:8%;bottom:46px;height:40px;border-radius:50%;background:radial-gradient(ellipse,rgba(22,63,51,.16),rgba(22,63,51,0) 70%)}
+.item{position:absolute;bottom:60px}
+.item img{display:block;filter:drop-shadow(0 14px 18px rgba(22,63,51,.18))}
+.tag{position:absolute;background:#c9a13b;color:#163f33;font-weight:800;font-size:17px;letter-spacing:.1em;padding:6px 14px;border-radius:99px;box-shadow:0 4px 10px rgba(0,0,0,.08);white-space:nowrap}
+.rows{display:grid;grid-template-columns:1fr 330px;gap:22px;margin-top:26px;align-items:stretch}
+ul{list-style:none;background:#fff;border-radius:24px;padding:20px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+li{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.005em}
+li .ck{flex:none;width:30px;height:30px;border-radius:50%;background:#163f33;display:flex;align-items:center;justify-content:center}
+li .ck svg{width:16px;height:16px}
+li b{color:#a8831f;font-weight:800}
+.guar{background:#163f33;color:#f4efe4;border-radius:24px;padding:22px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.seal{width:112px;height:112px}
+.guar strong{font-size:23px;line-height:1.15;font-weight:700}
+.guar span{font-size:15.5px;line-height:1.4;color:#d8e2da}
+</style></head><body>
+<div class="wrap">
+  <div class="kick">What’s included</div>
+  <h1 id="h"></h1>
+  <div class="stage" id="stage"><div class="floor"></div></div>
+  <div class="rows">
+    <ul id="list"></ul>
+    <div class="guar">
+      <svg class="seal" viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+        <circle cx="50" cy="50" r="48" fill="#c9a13b"/><circle cx="50" cy="50" r="42" fill="none" stroke="#163f33" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <text font-family="Poppins" font-weight="700" font-size="8.6" letter-spacing="1.6" fill="#163f33"><textPath href="#c" startOffset="0">MONEY-BACK GUARANTEE • MONEY-BACK GUARANTEE •</textPath></text>
+        <circle cx="50" cy="50" r="27" fill="#163f33"/>
+        <text x="50" y="52" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="21" fill="#e3c46f">90</text>
+        <text x="50" y="63" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="7" letter-spacing="1.2" fill="#f4efe4">DAYS</text>
+      </svg>
+      <strong>90-day money-back guarantee</strong>
+      <span>Not happy for any reason? Get a full refund within 90 days.</span>
+    </div>
+  </div>
+</div>
+<script>
+const n=Number(new URLSearchParams(location.search).get('n')||1);
+const ck='<span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+const days={1:30,2:60,3:90}[n];
+document.getElementById('h').innerHTML = n===1 ? 'Your 1-bottle supply<br><em>'+days+' days of daily drops.</em>' : 'Your '+n+'-bottle bundle<br><em>'+days+' days + free gifts.</em>';
+const L=[`${ck}<span>${n} × Lymphur drops <span style="font-weight:500;color:#5b6b65">(${days}-day supply)</span></span>`];
+if(n>=2) L.push(`${ck}<span><b>FREE</b> 5-Minute Lymph Massage eBook</span>`);
+if(n>=3) L.push(`${ck}<span><b>FREE</b> Gentle Massage Brush</span>`);
+L.push(`${ck}<span><b>FREE</b> global shipping</span>`);
+document.getElementById('list').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+const st=document.getElementById('stage');
+const add=(html)=>st.insertAdjacentHTML('beforeend',html);
+
+const bw=h=>Math.round(255*h/700);
+if(n===1){ const h=420; add(`<div class="item" style="left:${480-bw(h)/2}px;z-index:3"><img src="bottle.png" style="height:${h}px"></div>`); }
+if(n===2){ const h=400;
+  add(`<div class="item" style="left:190px;z-index:2"><img src="bottle.png" style="height:${h*0.94}px"></div>`);
+  add(`<div class="item" style="left:290px;z-index:3"><img src="bottle.png" style="height:${h}px"></div>`);
+  add(`<div class="item" style="left:500px;bottom:66px;z-index:2"><img src="ebook.png" style="width:370px;transform:rotate(-4deg)"></div>`);
+  add(`<span class="tag" style="left:610px;top:40px;z-index:5">FREE eBook</span>`); }
+if(n===3){ const h=370;
+  add(`<div class="item" style="left:60px;z-index:1"><img src="bottle.png" style="height:${h*0.92}px"></div>`);
+  add(`<div class="item" style="left:240px;z-index:1"><img src="bottle.png" style="height:${h*0.92}px"></div>`);
+  add(`<div class="item" style="left:148px;z-index:3"><img src="bottle.png" style="height:${h}px"></div>`);
+  add(`<div class="item" style="left:405px;bottom:66px;z-index:2"><img src="ebook.png" style="width:320px;transform:rotate(-4deg)"></div>`);
+  add(`<div class="item" style="left:700px;bottom:62px;z-index:4"><img src="brush.png" style="width:260px;transform:rotate(10deg)"></div>`);
+  add(`<span class="tag" style="left:490px;top:64px;z-index:5">FREE eBook</span>`);
+  add(`<span class="tag" style="left:760px;top:120px;z-index:5">FREE brush</span>`); }
+</script></body></html>
