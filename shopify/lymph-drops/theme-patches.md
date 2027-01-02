@@ -190,3 +190,4 @@ Studied lymphoria.co's product page (see source/lymphoria-pdp-teardown.md). Same
 - The eBook now has a $14.99 value (changed in admin), so the 3-bottle BXGY once again covers the eBook + brush (get 2). Cart test: 2 bottles makes the eBook $14.99 → $0; 3 bottles makes the brush $24.99 and the eBook $14.99 both → $0.
 - Pre-lander v2 "drain" text: now names processed kibble, medication, flea/tick treatments and lawn chemicals as the load the drain has to clear. It is framed as workload, not as the cause of lumps. v1 is unchanged.
 - Pre-lander v2 image_25: the notebook photo is replaced by lymphur-pl-routine-table.jpg (MediaImage 47793302372632). It is an iPhone-style shot of the daily checklist with the printed massage guide. v1 still uses the notebook photo.
+- Pre-lander v2: the paragraph above image_25 now describes the daily checklist (drops in dinner, five minutes of massage, a short walk) to match the new photo, and keeps the Sunday measuring and vet lines.
